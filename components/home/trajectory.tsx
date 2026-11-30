@@ -157,7 +157,7 @@ export function Trajectory() {
       <div ref={ref} className="mx-auto flex max-w-6xl flex-col items-center gap-16">
         <div className="flex justify-center">
           {/* La fibra que sale del final de Proceso llega a esta etiqueta */}
-          <SectionLabel index="03" thread={false} fiberTo="proceso">{t(COPY.about.label)}</SectionLabel>
+          <SectionLabel index="03" thread={false} fiberTo="proceso" fiberFrom="trayectoria">{t(COPY.about.label)}</SectionLabel>
         </div>
 
         {/* Experiencia */}

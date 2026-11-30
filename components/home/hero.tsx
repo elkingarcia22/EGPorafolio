@@ -537,6 +537,8 @@ export function Hero() {
             </div>
           </div>
         </div>
+        {/* En el teléfono, de aquí (al pie del hero, al centro) sale la fibra que baja en curva hasta el «00» de Enfoque */}
+        <span data-fiber-from="hero" aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 h-px w-px" />
       </div>
     </ToneSection>
   )

@@ -28,6 +28,8 @@ const CONTENT_SELECTOR = 'p, h1, h2, h3, h4, h5, li, img, figure, video, iframe,
 const CROSS_SAMPLES = 48
 /** Cerca de sus dos nodos la fibra sí puede tocar su propia etiqueta (px) */
 const NODE_CLEARANCE = 36
+/** Margen alrededor de la fibra donde se pinta su halo (px): más que el desenfoque, para no recortarlo */
+const GLOW_PAD = 24
 
 interface Point {
   x: number
@@ -97,13 +99,17 @@ interface SectionFiberProps {
   side?: FiberSide
   /**
    * En el teléfono, la fibra sale del borde inferior de la sección de origen y baja recta al nodo
-   * de destino, sin pasar sobre gráficos ni textos (por defecto, sí). En pantallas anchas no cambia.
+   * de destino, sin pasar sobre gráficos ni textos (por defecto, sí, cuando la curva pisaría
+   * contenido; con 'always', siempre). Con 'curve', sale del centro del borde inferior de la
+   * sección de origen y baja en una S hasta el nodo (como en los casos). En pantallas anchas no cambia.
    */
-  narrowFromBelow?: boolean
+  narrowFromBelow?: boolean | 'always' | 'curve'
+  /** Solo en el teléfono: en pantallas anchas la fibra no se dibuja (allí la conexión es otra) */
+  narrowOnly?: boolean
   children: React.ReactNode
 }
 
-export function SectionFiber({ id, side = 'left', narrowFromBelow = true, children }: SectionFiberProps) {
+export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrowOnly = false, children }: SectionFiberProps) {
   const { reducedMotion } = useA11y()
   const wrapRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
@@ -112,6 +118,9 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, childr
   const glowRef = useRef<SVGPathElement>(null)
   const pulseRef = useRef<SVGPathElement>(null)
   const headRef = useRef<SVGGElement>(null)
+  const gradientRef = useRef<SVGLinearGradientElement>(null)
+  const glowFilterRef = useRef<SVGFilterElement>(null)
+  const pulseFilterRef = useRef<SVGFilterElement>(null)
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -146,6 +155,12 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, childr
     }
 
     const show = (p: number) => {
+      // Sin trazo (fibra solo del teléfono, vista en pantalla ancha): no hay nada que mostrar.
+      if (total === 0) {
+        head.style.opacity = '0'
+        pulse.style.opacity = '0'
+        return
+      }
       drawn.style.strokeDashoffset = String(1 - p)
       if (glowRef.current) glowRef.current.style.strokeDashoffset = String(1 - p)
       const point = drawn.getPointAtLength(total * p)
@@ -165,6 +180,19 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, childr
       const section = source?.closest('[data-chapter]') ?? source?.closest('section')
       if (!section || !target || section.contains(target)) return null
       return section.getBoundingClientRect().bottom - wrap.getBoundingClientRect().top
+    }
+
+    /** En el teléfono, modo 'curve': el centro del borde inferior de la sección de origen (si no contiene el destino) */
+    const belowCenter = (): Point | null => {
+      if (narrowFromBelow !== 'curve' || !narrowQuery.matches) return null
+      const source = wrap.querySelector(`[data-fiber-from="${id}"]`)
+      const target = wrap.querySelector(`[data-fiber-to="${id}"]`)
+      // La sección entera (no una caja anidada con <section>): la de tono, o el capítulo.
+      const section = source?.closest('[data-section-tone]') ?? source?.closest('[data-chapter]') ?? source?.closest('section')
+      if (!section || !target || section.contains(target)) return null
+      const box = wrap.getBoundingClientRect()
+      const r = section.getBoundingClientRect()
+      return { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top }
     }
 
     /** ¿La curva pasa por encima de un texto, una pantalla o un gráfico? (coordenadas del contenedor) */
@@ -188,6 +216,11 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, childr
     }
 
     const measure = () => {
+      if (narrowOnly && !narrowQuery.matches) {
+        ;[base, drawn, pulse, glowRef.current].forEach((path) => path?.setAttribute('d', ''))
+        total = 0
+        return
+      }
       const a = centerOf(`[data-fiber-from="${id}"]`, true)
       const b = centerOf(`[data-fiber-to="${id}"]`)
       if (!a || !b) return
@@ -202,14 +235,36 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, childr
         ? { left: r.left - box.left, right: r.right - box.left, bottom: r.bottom - box.top }
         : { left: from.x - wrap.clientWidth / 3, right: from.x + wrap.clientWidth / 3, bottom: (from.y + to.y) / 2 }
       let d = fiberPath(from, to, text, wrap.clientWidth, side)
-      // En el teléfono, solo si la curva pisa contenido: sale por debajo del capítulo de origen y
-      // baja recta hasta el nodo de destino.
-      const below = belowSource()
-      if (below !== null && below < b.y && crossesContent(d, a, b)) {
+      // En el teléfono, si la curva pisa contenido (o siempre, con 'always'): sale por debajo del
+      // capítulo de origen y baja recta hasta el nodo de destino.
+      const center = belowCenter()
+      const below = center ? null : belowSource()
+      if (center && center.y < b.y) {
+        // Del centro de abajo de la sección, una S larga hasta el nodo.
+        from = center
+        d = fiberPath(from, to, text, wrap.clientWidth, 'down')
+      } else if (below !== null && below < b.y && (narrowFromBelow === 'always' || crossesContent(d, a, b))) {
         from = { x: b.x, y: below }
         d = `M${from.x},${from.y} L${to.x},${to.y}`
       }
       ;[base, drawn, pulse, glowRef.current].forEach((path) => path?.setAttribute('d', d))
+      // El degradado va de arriba abajo en coordenadas de la página, no de la caja de la línea: una
+      // fibra recta y vertical (la del teléfono) tiene caja de ancho cero y, medido sobre ella, el
+      // degradado no se pinta y la fibra quedaba sin brillo.
+      const gradient = gradientRef.current
+      if (gradient) {
+        gradient.setAttribute('y1', String(Math.min(from.y, to.y)))
+        gradient.setAttribute('y2', String(Math.max(from.y, to.y)))
+      }
+      // Lo mismo con el halo y el brillo de los impulsos: su zona se fija alrededor de la fibra (si
+      // se midiera sobre su caja, en la recta vertical no se verían).
+      const area = drawn.getBBox()
+      ;[glowFilterRef.current, pulseFilterRef.current].forEach((filter) => {
+        filter?.setAttribute('x', String(area.x - GLOW_PAD))
+        filter?.setAttribute('y', String(area.y - GLOW_PAD))
+        filter?.setAttribute('width', String(area.width + GLOW_PAD * 2))
+        filter?.setAttribute('height', String(area.height + GLOW_PAD * 2))
+      })
       total = drawn.getTotalLength()
     }
     measure()
@@ -258,23 +313,29 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, childr
       window.clearTimeout(pending)
       ctx.revert()
     }
-  }, [reducedMotion, id, side, narrowFromBelow])
+  }, [reducedMotion, id, side, narrowFromBelow, narrowOnly])
 
   return (
     <div ref={wrapRef} className="relative">
       {/* Detrás del contenido: la fibra pasa por debajo de los textos, no por encima */}
       <svg ref={svgRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible">
         <defs>
-          <linearGradient id={`section-fiber-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient ref={gradientRef} id={`section-fiber-${id}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="white" stopOpacity="0.7" />
             <stop offset="0.5" stopColor="white" stopOpacity="0.35" />
             <stop offset="1" stopColor="white" stopOpacity="0.7" />
           </linearGradient>
+          <filter ref={glowFilterRef} id={`section-fiber-glow-${id}`} filterUnits="userSpaceOnUse">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+          <filter ref={pulseFilterRef} id={`section-fiber-pulse-${id}`} filterUnits="userSpaceOnUse">
+            <feDropShadow dx="0" dy="0" stdDeviation="2.5" floodColor="white" />
+          </filter>
         </defs>
         {/* Rastro tenue de toda la conexión */}
         <path ref={baseRef} fill="none" stroke="white" strokeOpacity={0.06} strokeWidth={1} />
         {/* Halo suave bajo lo ya conectado: la fibra brilla, no es solo una línea */}
-        <path ref={glowRef} pathLength={1} strokeDasharray="1" strokeDashoffset={1} fill="none" stroke="white" strokeOpacity={0.12} strokeWidth={6} strokeLinecap="round" style={{ filter: 'blur(4px)' }} />
+        <path ref={glowRef} pathLength={1} strokeDasharray="1" strokeDashoffset={1} fill="none" stroke="white" strokeOpacity={0.12} strokeWidth={6} strokeLinecap="round" filter={`url(#section-fiber-glow-${id})`} />
         {/* Lo ya conectado */}
         <path ref={drawnRef} pathLength={1} strokeDasharray="1" strokeDashoffset={1} fill="none" stroke={`url(#section-fiber-${id})`} strokeWidth={1.2} strokeLinecap="round" />
         {/* Impulsos que la recorren cuando está completa */}
@@ -286,7 +347,8 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, childr
           stroke="white"
           strokeWidth={2}
           strokeLinecap="round"
-          className="opacity-0 transition-opacity duration-700 [animation:fiber-impulse_3.2s_cubic-bezier(.65,0,.35,1)_infinite] [filter:drop-shadow(0_0_5px_white)]"
+          filter={`url(#section-fiber-pulse-${id})`}
+          className="opacity-0 transition-opacity duration-700 [animation:fiber-impulse_3.2s_cubic-bezier(.65,0,.35,1)_infinite]"
         />
         {/* Punta: una neurona que avanza buscando la siguiente */}
         <g ref={headRef} className="opacity-0 transition-opacity duration-300">

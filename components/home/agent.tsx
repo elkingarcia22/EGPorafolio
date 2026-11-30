@@ -314,7 +314,7 @@ export function Agent({ projects }: { projects: readonly Project[] }) {
   return (
     <ToneSection tone="dark" id="agent" className="px-[var(--gutter)] py-[clamp(5rem,3rem+8vw,10rem)]">
       <div ref={rootRef} className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <SectionLabel index="04" thread={false} className="mb-8">{t(COPY.agent.label)}</SectionLabel>
+        <SectionLabel index="04" thread={false} fiberTo="trayectoria" fiberFrom="agente" className="mb-8">{t(COPY.agent.label)}</SectionLabel>
         <h2 ref={titleRef} className="text-[clamp(2.4rem,1rem+5vw,5.5rem)] font-light leading-[0.9] tracking-tight">{title}</h2>
 
         {/* La caja del chat: aquí llegan las fibras de Trayectoria */}

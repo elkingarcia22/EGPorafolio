@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger } from '@/lib/motion'
 import { useA11y } from '@/lib/a11y'
 import { useRiseIn } from '@/components/home/use-rise-in'
@@ -27,6 +27,27 @@ interface SectionLabelProps {
    * de detrás del chat del agente y baja hasta el nodo.
    */
   threadFrom?: string
+  /**
+   * El hilo dorado también en el teléfono (por defecto, sí). En false, allí no se dibuja: llega
+   * otra conexión (p. ej. una fibra en curva) y el nodo se enciende al entrar la etiqueta.
+   */
+  threadNarrow?: boolean
+}
+
+/** Teléfono: donde el hilo puede omitirse (ver `threadNarrow`) */
+const NARROW_QUERY = '(max-width: 767px)'
+
+/** ¿Pantalla angosta? Arranca en false (igual en el servidor y al hidratar) y se ajusta al montar. */
+function useIsNarrow(): boolean {
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia(NARROW_QUERY)
+    const update = () => setNarrow(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return narrow
 }
 
 /** Margen para que el hilo no toque el borde exacto de la sección */
@@ -43,8 +64,10 @@ const THREAD_TUCK_PX = 40
  * nítidos. Así cada sección queda conectada
  * con la anterior.
  */
-export function SectionLabel({ index, children, className = '', nodeRef, thread: withThread = true, fiberFrom, fiberTo, riser = false, threadFrom }: SectionLabelProps) {
+export function SectionLabel({ index, children, className = '', nodeRef, thread, fiberFrom, fiberTo, riser = false, threadFrom, threadNarrow = true }: SectionLabelProps) {
   const { reducedMotion } = useA11y()
+  const narrow = useIsNarrow()
+  const withThread = (thread ?? true) && (threadNarrow || !narrow)
   const rootRef = useRef<HTMLDivElement>(null)
   const threadRef = useRef<HTMLSpanElement>(null)
   const indexRef = useRef<HTMLSpanElement>(null)

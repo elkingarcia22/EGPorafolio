@@ -38,6 +38,10 @@ export const metadata: Metadata = {
   description:
     'Portafolio de Elkin Garcia: Design Engineer. De ideas desconectadas a producto: investigación, diseño, sistemas y productos construidos con IA.',
   authors: [{ name: 'Elkin Garcia' }],
+  // En el iPhone el navegador convierte por su cuenta teléfonos, fechas y direcciones en enlaces
+  // (y les añade atributos) antes de que React tome la página: eso rompe la hidratación. Los
+  // enlaces de contacto del sitio ya están hechos a mano.
+  formatDetection: { telephone: false, date: false, email: false, address: false },
 }
 
 export const viewport: Viewport = {
