@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ToneSection } from '@/components/ui/tone-section'
 import { SectionLabel } from '@/components/ui/section-label'
 import { gsap, ScrollTrigger, getLenis } from '@/lib/motion'
@@ -9,6 +9,7 @@ import { useLocale } from '@/lib/i18n'
 import { PROCESS_STAGES } from '@/lib/content/process'
 import { COPY } from '@/lib/content/copy'
 import { ProcessPath } from './process/process-path'
+import { ProcessSteps } from './process/process-steps'
 import { backdropQuiet } from './backdrop-journey'
 
 /** Tiempo que se queda cada etapa en el avance automático (ms): ágil, se lee de un vistazo */
@@ -56,11 +57,21 @@ export function ProcessFlow() {
   const [narrow, setNarrow] = useState(false)
   /** En el teléfono la línea ya se completó una vez: desde ahí solo cambia al tocar una neurona */
   const [swept, setSwept] = useState(false)
+  /**
+   * Pantallas anchas: el recorrido etapa por etapa con el scroll ya se hizo una vez (se llegó al
+   * final). Desde ahí la sección mide una sola pantalla: al volver no hay que pasar por todas las
+   * etapas, y se navega con los pines de abajo o tocando las neuronas.
+   */
+  const [done, setDone] = useState(false)
+  /** Alto del recorrido justo antes de acortarse (para que la página no salte) */
+  const collapseFrom = useRef(0)
   const stage = PROCESS_STAGES[active]
   const last = PROCESS_STAGES.length - 1
-  /** Sección fija con una etapa por tramo de scroll: solo en pantallas anchas */
-  const pinScroll = !reducedMotion && !narrow
-  const autoplay = built && inView && !reducedMotion && pausedUntil === 0 && !ending && !(narrow && swept)
+  /** Pantallas anchas: la vista fija con la cámara sobre la neurona activa */
+  const wide = !reducedMotion && !narrow
+  /** Una etapa por tramo de scroll: solo en la primera pasada (ver `done`) */
+  const pinScroll = wide && !done
+  const autoplay = built && inView && !reducedMotion && pausedUntil === 0 && !ending && !done && !(narrow && swept)
   const stepMs = narrow ? SWEEP_MS : STAGE_MS
 
   useEffect(() => {
@@ -94,6 +105,16 @@ export function ProcessFlow() {
           start: 'top top',
           end: 'bottom bottom',
           onToggle: (self) => setPinned(self.isActive),
+          // Terminada la primera pasada (se sale por abajo, o se entra desde abajo sin haberla hecho),
+          // el recorrido se acorta a una pantalla.
+          onLeave: () => {
+            collapseFrom.current = track.offsetHeight
+            setDone(true)
+          },
+          onEnterBack: () => {
+            collapseFrom.current = track.offsetHeight
+            setDone(true)
+          },
           onUpdate: (self) => {
             setEnding(self.progress >= END_AT)
             const index = Math.min(PROCESS_STAGES.length - 1, Math.floor((self.progress / END_AT) * PROCESS_STAGES.length))
@@ -119,6 +140,22 @@ export function ProcessFlow() {
       ctx.revert()
     }
   }, [reducedMotion, pinScroll])
+
+  // Al acortarse el recorrido, lo de abajo sube: el scroll se corrige lo mismo para que la vista no salte.
+  useLayoutEffect(() => {
+    const track = trackRef.current
+    if (!done || !track) return
+    setPinned(false)
+    setEnding(false)
+    const delta = collapseFrom.current - track.offsetHeight
+    if (delta > 0 && track.getBoundingClientRect().top < 0) {
+      const y = Math.max(0, window.scrollY - delta)
+      const lenis = getLenis()
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true })
+      else window.scrollTo(0, y)
+    }
+    ScrollTrigger.refresh()
+  }, [done])
 
   // Avance automático: pasa a la siguiente etapa hasta la última.
   useEffect(() => {
@@ -148,6 +185,8 @@ export function ProcessFlow() {
       setSwept(true)
       return
     }
+    // Ya hecha la primera pasada, la sección es una sola pantalla: cambia la etapa sin mover la página.
+    if (done) return
     const track = trackRef.current
     if (!track || reducedMotion) return
     const top = track.getBoundingClientRect().top + window.scrollY
@@ -156,7 +195,7 @@ export function ProcessFlow() {
     const lenis = getLenis()
     if (lenis) lenis.scrollTo(y, { duration: JUMP_S })
     else window.scrollTo({ top: y, behavior: 'smooth' })
-  }, [reducedMotion, narrow])
+  }, [reducedMotion, narrow, done])
   const onBuilt = useCallback(() => setBuilt(true), [])
   // En el teléfono no hay fibra horizontal que armar: la columna está lista al llegar.
   useEffect(() => {
@@ -179,14 +218,14 @@ export function ProcessFlow() {
       {/* Sin título visible: la etiqueta y la fibra hablan solas (queda para lectores de pantalla) */}
       <h2 className="sr-only">{t(COPY.process.title)}</h2>
       {/* Recorrido de scroll: la parte de adentro queda fija mientras se pasa de etapa en etapa */}
-      <div ref={trackRef} className="relative" style={!pinScroll ? undefined : { height: `calc(100svh + ${PROCESS_STAGES.length * STEP_VH}vh)` }}>
+      <div ref={trackRef} className="relative" style={!wide ? undefined : { height: done ? '100svh' : `calc(100svh + ${PROCESS_STAGES.length * STEP_VH}vh)` }}>
       <div
         ref={rootRef}
         data-sticky-end
-        className={`mx-auto flex max-w-6xl flex-col items-center ${pinScroll ? 'sticky top-0 h-[100svh] justify-center pb-[4svh]' : ''}`}
+        className={`mx-auto flex max-w-6xl flex-col items-center ${wide ? 'sticky top-0 h-[100svh] justify-center pb-[4svh]' : ''}`}
       >
         {/* La fibra que viene de Proyectos llega a esta etiqueta; queda arriba mientras se recorre */}
-        <div className={`flex justify-center ${!pinScroll ? '' : 'absolute inset-x-0 top-[clamp(5.5rem,11svh,8rem)]'}`}>
+        <div className={`flex justify-center ${!wide ? '' : 'absolute inset-x-0 top-[clamp(5.5rem,11svh,8rem)]'}`}>
           <SectionLabel index="02" thread={false} fiberTo="proyectos" riser={pinned}>{t(COPY.process.label)}</SectionLabel>
         </div>
 
@@ -217,12 +256,20 @@ export function ProcessFlow() {
             build={build}
             onBuilt={onBuilt}
             autoplayMs={autoplay && !narrow && active < last ? STAGE_MS : null}
-            zoom={pinScroll ? ZOOM.wide : 1}
+            zoom={wide ? ZOOM.wide : 1}
             fiberFrom="proceso"
-            fiberFromCenter={pinScroll}
+            fiberFromCenter={wide}
             reducedMotion={reducedMotion}
           />
         </div>
+
+        {/* Las seis etapas a la vista: tocar un pin lleva a esa etapa */}
+        <ProcessSteps
+          labels={PROCESS_STAGES.map((s) => t(s.title))}
+          active={active}
+          onSelect={select}
+          label={t({ es: 'Etapas del proceso', en: 'Process stages' })}
+        />
           </>
         )}
       </div>

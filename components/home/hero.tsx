@@ -12,7 +12,7 @@ import { ScrollCue } from './scroll-cue'
 import { HoverTuneLabel } from './hover-tune-label'
 import { useMonogramCycle } from './use-monogram-cycle'
 import { useHeroSnap, type HeroSnap } from './use-hero-snap'
-import { gsap, scrollToHeroSignature, HERO_SIGNATURE_AT } from '@/lib/motion'
+import { gsap, ScrollTrigger, scrollToHeroSignature, HERO_SIGNATURE_AT } from '@/lib/motion'
 import { useA11y } from '@/lib/a11y'
 import { useLocale } from '@/lib/i18n'
 import { COPY } from '@/lib/content/copy'
@@ -50,7 +50,18 @@ const LATE_BOOT_MS = 2500
  * lenta. Cuando el código llega, quita esta regla (clase `boot-js`) y sigue desde ahí.
  */
 const BOOT_FALLBACK_CSS =
-  '@keyframes boot-fallback{to{opacity:1}}html:not(.boot-js) [data-boot]{animation:boot-fallback .8s ease 1.5s forwards}html:not(.boot-js) [data-boot-counter]{animation:boot-fallback-out .6s ease 1.5s forwards}@keyframes boot-fallback-out{to{opacity:0;visibility:hidden}}'
+  '@keyframes boot-fallback{to{opacity:1}}html:not(.boot-js) [data-site-header]{opacity:0;animation:boot-fallback .8s ease 1.5s forwards}html:not(.boot-js) [data-boot]{animation:boot-fallback .8s ease 1.5s forwards}html:not(.boot-js) [data-boot-counter]{animation:boot-fallback-out .6s ease 1.5s forwards}@keyframes boot-fallback-out{to{opacity:0;visibility:hidden}}'
+
+/** Cuánto baja el header al aparecer (px) */
+const HEADER_DROP_PX = 16
+/** Si al terminar la entrada la firma no avisó que terminó de leerse, el header aparece igual tras esto (ms) */
+const HEADER_FALLBACK_MS = 3000
+
+/** El header (con el menú) aparece: en la primera entrada, solo cuando la firma terminó de salir. */
+function showHeader(): void {
+  const header = document.querySelector<HTMLElement>('[data-site-header]')
+  if (header) gsap.to(header, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', overwrite: true })
+}
 
 /** ¿Red lenta o modo de ahorro de datos? (cuando el navegador lo informa) */
 function isSlowConnection(): boolean {
@@ -159,7 +170,8 @@ function useBoot(
     const counter = { v: 0 }
     const dissolve = { v: 0 }
     loaderProgress.current = 0
-    if (header) gsap.set(header, { opacity: 0 })
+    // Oculto de verdad (sin clics ni foco) hasta que termine la entrada: ver showHeader.
+    if (header) gsap.set(header, { autoAlpha: 0, y: -HEADER_DROP_PX })
 
     const tl = gsap.timeline({ paused: true })
     // 1 · Carga: la cámara entra a la red; los nodos en primer plano buscan
@@ -193,7 +205,8 @@ function useBoot(
         { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.9, stagger: WORD_STAGGER_S, ease: 'expo.out', clearProps: 'filter' },
         HEADLINE_AT,
       )
-      .to(header ? [header] : [], { opacity: 1, duration: 0.8 }, HEADLINE_AT + 0.9)
+    // Sin entrada automática, el header llega con el titular; con ella, cuando termina de salir la firma.
+    if (!autoplay && header) tl.to(header, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out' }, HEADLINE_AT + 0.9)
     // Con entrada automática, «Desliza para conectar» aparece solo cuando termina
     // (o cuando la persona toma el control): mientras tanto no hay nada que deslizar.
     if (!autoplay) {
@@ -229,7 +242,7 @@ function useBoot(
       window.removeEventListener('scroll', finishIfScrolled)
       window.clearTimeout(fallback)
       tl.kill()
-      if (header) gsap.set(header, { opacity: 1 })
+      if (header) gsap.set(header, { autoAlpha: 1, y: 0 })
     }
   }, [root, headline, loaderProgress, reducedMotion, skipLoading, onIntroRead, autoplay])
 }
@@ -295,16 +308,24 @@ export function Hero() {
   const [isReturn] = useState(arrivedFromAnotherPage)
   // Primera visita: después del titular, la entrada baja sola hasta el EG y la firma.
   const autoplay = !reducedMotion && !isReturn
+  const headerFallback = useRef(0)
+  useEffect(() => () => window.clearTimeout(headerFallback.current), [])
   const showCue = useCallback(() => {
     // Terminó la entrada: la página vuelve a deslizarse.
     introLock.unlock()
+    // El header aparece cuando la firma termina de leerse; si eso no llega a pasar, aparece igual.
+    window.clearTimeout(headerFallback.current)
+    headerFallback.current = window.setTimeout(showHeader, HEADER_FALLBACK_MS)
     const cue = sectionRef.current?.querySelector('[data-boot="cue"]')
     if (cue) gsap.fromTo(cue, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' })
   }, [])
   const startIntro = useIntroAutoplay(snap, autoplay, showCue)
   const introRef = useRef<() => void>(() => {})
   introRef.current = () => {
-    if (window.location.hash || !startIntro()) showCue()
+    if (window.location.hash || !startIntro()) {
+      showCue()
+      showHeader()
+    }
   }
   useBoot(sectionRef, headline, loaderProgress, reducedMotion, isReturn, introRef, autoplay)
 
@@ -371,7 +392,8 @@ export function Hero() {
         { autoAlpha: 0, yPercent: 55, filter: 'blur(10px)' },
         { autoAlpha: 1, yPercent: 0, filter: 'blur(0px)', duration: 0.9, stagger: WORD_STAGGER_S, ease: 'expo.out' },
       )
-      const nameRead = gsap.timeline({ paused: true })
+      // Cuando la firma («elkin GARCIA» y su rol) terminó de salir, aparece el header con el menú.
+      const nameRead = gsap.timeline({ paused: true, onComplete: showHeader })
         .fromTo(q('[data-read-char]'), { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.045, ease: 'expo.out' })
         .fromTo(q('[data-read-meta]'), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'expo.out' }, '-=0.7')
       let signalShown = false
@@ -399,6 +421,10 @@ export function Hero() {
           nameRead.pause(0)
         }
       })
+
+      // Pasada la entrada (el hero ya se va), el menú está siempre: pase lo que pase con la entrada
+      // (se recargó a mitad de página, se cortó…), nunca se queda escondido más abajo.
+      ScrollTrigger.create({ trigger: section, start: 'bottom bottom', onEnter: showHeader, onLeave: showHeader })
 
       // Al irse el hero, la firma sube y se desvanece antes de llegar al menú (no se cruza con él).
       gsap.fromTo(
