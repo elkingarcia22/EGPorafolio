@@ -88,7 +88,7 @@ export function ContactMenu({ onContactClick }: ContactMenuProps) {
         }}
         aria-expanded={open}
         aria-controls={panelId}
-        className="mono-label flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100 aria-expanded:opacity-100"
+        className="nav-link mono-label flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100 aria-expanded:opacity-100"
       >
         {t(COPY.nav.contact)}
         <svg viewBox="0 0 10 6" className={`h-1.5 w-2.5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
@@ -119,7 +119,7 @@ export function ContactMenu({ onContactClick }: ContactMenuProps) {
                   rel={channel.external ? 'noopener noreferrer' : undefined}
                   tabIndex={open ? 0 : -1}
                   onClick={hide}
-                  className={`group relative flex items-center gap-4 rounded-xl px-3 py-2.5 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.05] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'}`}
+                  className={`group relative flex items-center gap-4 rounded-xl px-3 py-2.5 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.09] hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'}`}
                   style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
                 >
                   {/* El canal en una neurona que se enciende al pasar */}

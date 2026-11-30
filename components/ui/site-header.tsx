@@ -122,9 +122,10 @@ function LanguageToggle() {
 function Monogram() {
   return (
     <span className="relative flex h-10 items-center pl-3 pr-1 font-semibold tracking-tight" aria-hidden="true">
-      <span className="absolute left-0 top-0 h-5 w-px bg-current" />
-      <span className="text-lg">EG</span>
-      <span className="absolute bottom-0 right-0 h-4 w-px bg-current" />
+      {/* Al pasar el cursor, las dos líneas se estiran y las letras toman la señal */}
+      <span className="absolute left-0 top-0 h-5 w-px origin-top bg-current transition-transform duration-500 ease-expo group-hover:scale-y-[1.6] group-focus-visible:scale-y-[1.6]" />
+      <span className="text-lg transition-colors duration-300 group-hover:text-signal group-focus-visible:text-signal">EG</span>
+      <span className="absolute bottom-0 right-0 h-4 w-px origin-bottom bg-current transition-transform duration-500 ease-expo group-hover:scale-y-[2] group-focus-visible:scale-y-[2]" />
     </span>
   )
 }
@@ -216,6 +217,7 @@ export function SiteHeader() {
           aria-label="Elkin Garcia — inicio"
           transitionLabel="EG"
           onClick={goHome}
+          className="group"
         >
           <Monogram />
         </TransitionLink>
@@ -225,7 +227,7 @@ export function SiteHeader() {
             {NAV.map((item) =>
               item.id === 'home' ? (
                 <li key={item.id}>
-                  <TransitionLink href="/" transitionLabel="EG" onClick={goHome} className="mono-label opacity-70 transition-opacity hover:opacity-100">
+                  <TransitionLink href="/" transitionLabel="EG" onClick={goHome} className="nav-link mono-label opacity-70 transition-opacity hover:opacity-100">
                     {t(item.label)}
                   </TransitionLink>
                 </li>
@@ -240,7 +242,7 @@ export function SiteHeader() {
                     onClick={openCv}
                     data-cv-trigger
                     aria-haspopup="dialog"
-                    className="mono-label opacity-70 transition-opacity hover:opacity-100"
+                    className="nav-link mono-label opacity-70 transition-opacity hover:opacity-100"
                   >
                     {t(item.label)}
                   </button>
@@ -250,7 +252,7 @@ export function SiteHeader() {
                   <TransitionLink
                     href={`/#${item.id}`}
                     onClick={goTo(item.id)}
-                    className="mono-label opacity-70 transition-opacity hover:opacity-100"
+                    className="nav-link mono-label opacity-70 transition-opacity hover:opacity-100"
                   >
                     {t(item.label)}
                   </TransitionLink>

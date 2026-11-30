@@ -232,7 +232,7 @@ export function ObjetivosAi() {
                   type="button"
                   onClick={() => setPicked((p) => (p === i ? null : i))}
                   aria-pressed={picked === i}
-                  className={`rounded-2xl bg-white px-4 py-2.5 text-left text-[#161a2c] shadow-[0_24px_50px_-25px_rgba(0,0,0,0.9)] transition-[transform,opacity,box-shadow] duration-700 ease-expo ${on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'} ${picked === i ? 'ring-2 ring-[#ff5ca8]' : ''}`}
+                  className={`rounded-2xl bg-white px-4 py-2.5 text-left text-[#161a2c] shadow-[0_24px_50px_-25px_rgba(0,0,0,0.9)] transition-[transform,opacity,box-shadow] duration-700 ease-expo ${on ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'} ${picked === i ? 'ring-2 ring-[#ff5ca8]' : 'hover:ring-2 hover:ring-[#ff5ca8]/45'} hover:-translate-y-0.5 hover:shadow-[0_28px_60px_-24px_rgba(255,92,168,0.55)]`}
                 >
                   <span className="block text-[13px] font-medium leading-snug">{o.title}</span>
                   <span className="mt-1 flex items-center gap-2 text-[11px] text-black/60">

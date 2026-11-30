@@ -83,7 +83,7 @@ export function ProjectsMenu({ onWorkClick }: ProjectsMenuProps) {
         }}
         aria-expanded={open}
         aria-controls={panelId}
-        className="mono-label flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100 aria-expanded:opacity-100"
+        className="nav-link mono-label flex items-center gap-1.5 opacity-70 transition-opacity hover:opacity-100 aria-expanded:opacity-100"
       >
         {t(COPY.nav.work)}
         <svg viewBox="0 0 10 6" className={`h-1.5 w-2.5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
@@ -115,7 +115,7 @@ export function ProjectsMenu({ onWorkClick }: ProjectsMenuProps) {
                   tabIndex={open ? 0 : -1}
                   onClick={hide}
                   aria-expanded={hasParts ? sub === project.slug : undefined}
-                  className={`group relative flex items-center gap-4 rounded-xl px-3 py-3 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.05] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'}`}
+                  className={`group relative flex items-center gap-4 rounded-xl px-3 py-3 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.09] hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'}`}
                   style={{ transitionDelay: open ? `${i * 45}ms` : '0ms' }}
                 >
                   {/* La marca del caso, en una neurona que se enciende con su color */}
@@ -177,7 +177,7 @@ function PartsFlyout({ open, onNavigate }: { open: boolean; onNavigate: () => vo
                 transitionLabel={`${part.index} · ${t(part.title)}`}
                 tabIndex={open ? 0 : -1}
                 onClick={onNavigate}
-                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.05] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0'}`}
+                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.09] hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0'}`}
                 style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
               >
                 <span className="font-mono text-[10px] tabular-nums text-paper/40">{part.index}</span>

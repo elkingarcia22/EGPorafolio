@@ -254,7 +254,7 @@ export function SellUpSketches() {
               if (e.key === 'ArrowRight') setPos((p) => Math.min(100, p + 5))
               setHeldUntil(performance.now() + RESUME_MS)
             }}
-            className="absolute left-0 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full border border-white bg-[#0b0d16]/80 text-paper shadow-[0_0_0_6px_rgb(var(--signal)/0.25),0_0_24px_rgb(var(--signal)/0.7)] backdrop-blur outline-none focus-visible:ring-2 focus-visible:ring-signal"
+            className="absolute left-0 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full border border-white bg-[#0b0d16]/80 text-paper shadow-[0_0_0_6px_rgb(var(--signal)/0.25),0_0_24px_rgb(var(--signal)/0.7)] backdrop-blur outline-none transition-[transform,box-shadow] duration-300 hover:scale-110 hover:shadow-[0_0_0_8px_rgb(var(--signal)/0.35),0_0_32px_rgb(var(--signal)/0.9)] focus-visible:ring-2 focus-visible:ring-signal"
           >
             <span aria-hidden="true" className="font-mono text-[13px]">‹ ›</span>
           </button>

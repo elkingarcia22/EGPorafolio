@@ -100,7 +100,7 @@ export function EncSurfaces() {
                 aria-label={t(sf.name)}
                 aria-pressed={on}
                 tabIndex={-1}
-                className="absolute inset-0 overflow-hidden rounded-xl bg-white outline-none transition-[opacity,filter] duration-700"
+                className={`absolute inset-0 overflow-hidden rounded-xl bg-white outline-none transition-[opacity,filter] duration-700 ${on ? '' : 'hover:!opacity-75 hover:![filter:none]'}`}
                 style={{
                   transform: `rotateY(${i * STEP_DEG}deg) translateZ(${radius}px)`,
                   opacity: on ? 1 : 0.38,

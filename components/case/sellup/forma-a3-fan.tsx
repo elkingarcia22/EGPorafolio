@@ -93,7 +93,7 @@ export function FanScene({ u, onChannel }: { u: number; onChannel?: (c: Channel)
             type="button"
             onClick={() => setPick((st) => ({ ...st, c: id }))}
             aria-label={`Ver ${label}`}
-            className="absolute text-left transition-[transform,opacity,filter] duration-[380ms] ease-[cubic-bezier(.2,.9,.2,1.1)]"
+            className={`absolute text-left transition-[transform,opacity,filter] duration-[380ms] ease-[cubic-bezier(.2,.9,.2,1.1)] ${fanned && !active ? 'hover:!opacity-95' : ''}`}
             style={{
               left: s.x,
               top: s.y,

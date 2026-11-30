@@ -132,7 +132,7 @@ export function AppGallery() {
                 onClick={() => go(i)}
                 aria-label={t(shot.name)}
                 aria-current={front}
-                className="absolute left-1/2 top-[30px] overflow-hidden rounded-xl border border-white/15 bg-[#0a0a0a] outline-none"
+                className={`absolute left-1/2 top-[30px] overflow-hidden rounded-xl border bg-[#0a0a0a] outline-none ${front ? 'border-white/15 hover:border-white/40' : 'border-white/15 hover:border-white/30 hover:!opacity-90'}`}
                 style={{
                   width: cardW,
                   height: cardH,
@@ -142,7 +142,7 @@ export function AppGallery() {
                   pointerEvents: visible ? 'auto' : 'none',
                   transform: `translateX(${d * shift}px) translateZ(${-a * 160}px) rotateY(${d === 0 ? 0 : d > 0 ? -38 : 38}deg)`,
                   boxShadow: front ? '0 40px 90px -30px rgb(var(--signal) / 0.6)' : 'none',
-                  transition: reducedMotion ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1), opacity .9s, box-shadow .9s',
+                  transition: reducedMotion ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1), opacity .6s, box-shadow .9s, border-color .3s',
                 }}
               >
                 {/* Mientras baja, la silueta de una pantalla con un brillo que pasa (nunca una caja vacía) */}
@@ -189,8 +189,8 @@ export function AppGallery() {
       </p>
       <div className="mx-auto mt-4 flex max-w-[90%] flex-wrap justify-center gap-1">
         {SHOTS.map((shot, i) => (
-          <button key={shot.src} type="button" onClick={() => go(i)} aria-label={t(shot.name)} className="grid h-5 w-4 place-items-center outline-none">
-            <span className={`block rounded-full transition-all duration-500 ${i === active ? 'h-2 w-4 bg-signal' : 'h-1.5 w-1.5 bg-white/30 hover:bg-white/60'}`} />
+          <button key={shot.src} type="button" onClick={() => go(i)} aria-label={t(shot.name)} className="group grid h-5 w-4 place-items-center outline-none">
+            <span className={`block rounded-full transition-all duration-500 ${i === active ? 'h-2 w-4 bg-signal' : 'h-1.5 w-1.5 bg-white/30 group-hover:scale-125 group-hover:bg-white/70'}`} />
           </button>
         ))}
       </div>

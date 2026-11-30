@@ -9,6 +9,8 @@ const isTransitioning = (): boolean => document.documentElement.dataset.transiti
 
 /** Largo máximo (px) que se estira la fibra antes de volverse casi invisible */
 const FIBER_MAX_PX = 140
+/** Lo que se puede tocar: sobre esto el anillo crece y se enciende */
+const INTERACTIVE = 'a, button, input, textarea, select, summary, label[for], [data-cursor], [role="button"], [role="tab"], [role="menuitem"], [role="link"], [data-zoomable], main img[src*="/cases/"]'
 /** Separación de la etiqueta respecto del puntero, para no tapar lo que se señala */
 const BADGE_OFFSET_PX = 22
 
@@ -97,7 +99,7 @@ export function Cursor() {
     }
     const onOver = (e: PointerEvent) => {
       if (isTransitioning()) return
-      const target = (e.target as HTMLElement).closest<HTMLElement>('a, button, [data-cursor], input, textarea')
+      const target = (e.target as HTMLElement).closest<HTMLElement>(INTERACTIVE)
       apply(target, target?.dataset.cursor ?? '')
     }
     // Al seguir un enlace, la cortina tapa la página: el cursor vuelve a su forma simple.

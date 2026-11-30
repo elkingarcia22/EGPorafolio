@@ -103,9 +103,9 @@ export function ThemaIdea() {
             type="button"
             onClick={() => pick(i)}
             aria-label={t(p.title)}
-            className="relative grid h-6 w-6 place-items-center outline-none focus-visible:ring-2 focus-visible:ring-signal rounded-full"
+            className="group relative grid h-6 w-6 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-signal"
           >
-            <span className={`h-2.5 w-2.5 rounded-full border transition-all duration-500 ${i === active ? 'scale-125 border-white bg-[#fffaf0] shadow-[0_0_0_4px_rgb(var(--signal)/0.25),0_0_14px_3px_rgb(var(--signal)/0.7)]' : i < active ? 'border-white/60 bg-signal' : 'border-white/35 bg-void'}`} />
+            <span className={`h-2.5 w-2.5 rounded-full border transition-all duration-500 ${i === active ? 'scale-125 border-white bg-[#fffaf0] shadow-[0_0_0_4px_rgb(var(--signal)/0.25),0_0_14px_3px_rgb(var(--signal)/0.7)]' : i < active ? 'border-white/60 bg-signal group-hover:scale-125 group-hover:border-white' : 'border-white/35 bg-void group-hover:scale-125 group-hover:border-white group-hover:shadow-[0_0_10px_2px_rgb(var(--signal)/0.5)]'}`} />
             {i === idea.principles.length - 1 && <span data-fiber-from="th-bocetos" aria-hidden="true" className="absolute left-1/2 top-1/2 h-px w-px" />}
           </button>
         ))}

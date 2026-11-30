@@ -64,10 +64,10 @@ function Metric({ i, start, hot, onPick }: { i: number; start: boolean; hot: boo
       onClick={onPick}
       aria-pressed={hot}
       aria-label={`${m.value} ${t(m.label)}`}
-      className={`absolute -translate-x-1/2 -translate-y-full pb-4 text-center transition-opacity duration-500 ${start ? 'opacity-100' : 'opacity-0'}`}
+      className={`group absolute -translate-x-1/2 -translate-y-full pb-4 text-center transition-opacity duration-500 ${start ? 'opacity-100' : 'opacity-0'}`}
       style={{ left: `${(PEAKS[i] / W) * 100}%`, top: `${((MID - AMP) / H) * 100}%` }}
     >
-      <span className={`block whitespace-nowrap text-[clamp(1.5rem,0.9rem+2.6vw,3.4rem)] font-light leading-none tabular-nums transition-colors ${hot ? 'text-white' : ''}`} style={hot ? undefined : { color: AI[i] }}>
+      <span className={`block whitespace-nowrap text-[clamp(1.5rem,0.9rem+2.6vw,3.4rem)] font-light leading-none tabular-nums transition-[color,transform,filter] duration-300 ease-expo origin-bottom group-hover:scale-105 group-hover:brightness-125 ${hot ? 'text-white' : ''}`} style={hot ? undefined : { color: AI[i] }}>
         {shown}
       </span>
     </button>

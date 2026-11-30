@@ -15,6 +15,11 @@ const MIN_WIDTH = 100
 const THUMB_MAX_WIDTH = 220
 /** Opacidad mínima para considerar que una pantalla se está viendo */
 const VISIBLE_OPACITY = 0.3
+/**
+ * Las partes de una página: el visor solo pasa entre las piezas de la parte donde se abrió (p. ej.
+ * «La plataforma» de SellUp), de la más chica a la más grande. `data-zoom-group` marca una a mano.
+ */
+const PART = '[data-zoom-group], section, [data-chapter]'
 /** Lo que se puede tocar encima de una pantalla (flechas, botones): esos toques no la abren */
 const INTERACTIVE = 'button, a, input, select, textarea, [role="tab"], [role="button"]'
 
@@ -24,6 +29,8 @@ export type Shot = { kind: 'img'; src: string; alt: string } | { kind: 'node'; n
 /** Una pieza de la galería: `key` la identifica (la ruta de la imagen o el tablero) y `shot` la prepara al mostrarla */
 export interface GalleryItem {
   key: string | HTMLElement
+  /** Dónde está en la página (para saber de qué parte es) */
+  el: HTMLElement
   /** Cómo se nombra al mostrarla (el texto alternativo de la imagen o el nombre del tablero) */
   alt: string
   shot: () => Shot
@@ -117,13 +124,14 @@ function boardCopy(board: HTMLElement): HTMLElement {
 function imageItem(img: HTMLImageElement): GalleryItem {
   const src = originalSrc(img)
   const alt = img.alt
-  return { key: src, alt, shot: () => ({ kind: 'img', src, alt }) }
+  return { key: src, el: img, alt, shot: () => ({ kind: 'img', src, alt }) }
 }
 
 function boardItem(board: HTMLElement): GalleryItem {
   const alt = board.getAttribute('aria-label') ?? ''
   return {
     alt,
+    el: board,
     // Un mismo boceto puede salir dos veces (en grande y en la miniatura de su selector): se reconoce por su nombre.
     key: board.getAttribute('aria-label') || board,
     shot: () => ({
@@ -160,13 +168,13 @@ function inGallery(el: HTMLElement): GalleryItem | null {
 }
 
 /**
- * Todo lo ampliable de la página, en el orden en que aparece y sin repetir (una pantalla que sale
+ * Todo lo ampliable de `scope`, en el orden en que aparece y sin repetir (una pantalla que sale
  * en el carrusel y en su miniatura cuenta una vez). Incluye las láminas de un carrusel que no
  * están al frente, para poder recorrerlas todas desde el visor.
  */
-export function collectGallery(current: GalleryItem): { items: GalleryItem[]; index: number } {
+function itemsIn(scope: ParentNode): GalleryItem[] {
   const found = new Map<GalleryItem['key'], { item: GalleryItem; width: number }>()
-  document.querySelectorAll<HTMLElement>(`main img, main ${ZOOMABLE}`).forEach((el) => {
+  scope.querySelectorAll<HTMLElement>(`img, ${ZOOMABLE}`).forEach((el) => {
     const item = inGallery(el)
     if (!item) return
     const width = el.offsetWidth
@@ -174,7 +182,23 @@ export function collectGallery(current: GalleryItem): { items: GalleryItem[]; in
     // Si se repite, vale la versión más grande, pero en el lugar donde apareció primero.
     if (!prev || width > prev.width) found.set(item.key, { item, width })
   })
-  const items = Array.from(found.values(), ({ item }) => item)
+  return Array.from(found.values(), ({ item }) => item)
+}
+
+/**
+ * La parte de la página a la que pertenece una pieza: la más chica que la contiene y tiene al
+ * menos otra pieza para pasar. Nunca sale de su capítulo (ni de la parte marcada a mano).
+ */
+function partOf(el: HTMLElement): ParentNode {
+  for (let part = el.parentElement?.closest(PART); part; part = part.parentElement?.closest(PART)) {
+    if (part.matches('[data-zoom-group], [data-chapter]') || itemsIn(part).length > 1) return part
+  }
+  return document.querySelector('main') ?? document
+}
+
+/** Las piezas de la parte donde se abrió el visor, y en cuál de ellas se está */
+export function collectGallery(current: GalleryItem): { items: GalleryItem[]; index: number } {
+  const items = itemsIn(partOf(current.el))
   const index = items.findIndex((item) => item.key === current.key)
   return index === -1 ? { items: [current], index: 0 } : { items, index }
 }

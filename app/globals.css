@@ -141,6 +141,7 @@ body {
 
 /* Ocultar el cursor nativo solo cuando el cursor propio está activo */
 html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+html.has-cursor :is([role='button'], [role='tab'], [role='menuitem'], summary, label[for], .cursor-pointer) { cursor: none; }
 /* Con un modal abierto vuelve el puntero del sistema: el cursor propio queda debajo del modal
    y no puede seguir al mouse dentro del iframe de la demo. */
 /* Igual mientras el mouse está fuera de la página o la ventana perdió el foco: hasta que se mueva
@@ -350,6 +351,31 @@ html[data-motion='reduced'] [style*='node-link'], html[data-motion='reduced'] [s
 @media (prefers-reduced-motion: reduce) {
   .showcase-float { animation: none; }
 }
+
+/* Enlaces del menú principal: al pasar el cursor (o con el foco, o con su panel abierto) una
+   línea de la señal crece debajo, para que se lea que se pueden tocar */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  height: 1px;
+  background: rgb(var(--signal));
+  box-shadow: 0 0 8px rgb(var(--signal) / 0.8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[aria-expanded='true']::after { transform: scaleX(1); }
+
+/* Los nodos de los diagramas que se pueden tocar (un <g role="button"> dentro de un SVG): al pasar
+   el cursor o con el foco se encienden, como el resto de lo que se puede tocar */
+svg [role='button'] { transition: filter 300ms ease; }
+svg [role='button']:hover,
+svg [role='button']:focus-visible { filter: drop-shadow(0 0 6px rgb(var(--signal) / 0.85)) brightness(1.25); }
 
 /* Las pantallas de los productos se amplían con un clic (ver ScreenshotZoom) */
 main img[src*='cases'] {
