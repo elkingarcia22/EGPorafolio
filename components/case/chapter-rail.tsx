@@ -11,7 +11,7 @@ const READ_LINE = '45%'
 const SHOW_AT = '22%'
 
 /** Por defecto el índice lleva de vuelta a la lista de proyectos de la portada. */
-const TO_PROJECTS: RailBack = { href: '/#work', label: { es: 'Proyectos', en: 'Projects' } }
+const TO_PROJECTS: RailBack = { href: '/#work', label: { es: 'Trabajo', en: 'Work' } }
 
 interface ChapterRailProps {
   chapters: readonly ChapterMeta[]

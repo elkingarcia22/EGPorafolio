@@ -4,7 +4,7 @@ import type { L } from '@/lib/i18n'
 export const COPY = {
   skip: { es: 'Saltar al contenido', en: 'Skip to content' },
   nav: {
-    work: { es: 'Proyectos', en: 'Work' },
+    work: { es: 'Trabajo', en: 'Work' },
     process: { es: 'Proceso', en: 'Process' },
     about: { es: 'Trayectoria', en: 'Journey' },
     agent: { es: 'Agente', en: 'Agent' },
@@ -43,7 +43,7 @@ export const COPY = {
   },
   work: {
     label: { es: 'Nodos', en: 'Nodes' },
-    title: { es: 'Proyectos seleccionados', en: 'Selected work' },
+    title: { es: 'Lo que he construido', en: 'What I’ve built' },
     open: { es: 'Ver caso', en: 'View case' },
     prev: { es: 'Proyecto anterior', en: 'Previous project' },
     next: { es: 'Proyecto siguiente', en: 'Next project' },

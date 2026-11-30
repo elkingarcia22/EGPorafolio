@@ -15,7 +15,7 @@ import { homePaletteVars } from '@/lib/palettes'
 
 /** El encabezado no cambia de color con la paleta de cada proyecto: siempre la del inicio */
 const HEADER_PALETTE = homePaletteVars() as React.CSSProperties
-import { ScrollTrigger, scrollToHeroSignature, scrollToTarget } from '@/lib/motion'
+import { gsap, ScrollTrigger, scrollToHeroSignature, scrollToTarget } from '@/lib/motion'
 
 const NAV = [
   { id: 'home', label: { es: 'Inicio', en: 'Home' } },
@@ -140,6 +140,15 @@ export function SiteHeader() {
   const closeA11y = useCallback(() => setA11yOpen(false), [])
   const scrolled = useScrolled()
   const solid = scrolled || menuOpen || quickOpen
+  const headerRef = useRef<HTMLElement>(null)
+  // Fuera del inicio el menú se ve siempre. Es el mismo header en todas las páginas y la entrada del
+  // inicio lo esconde hasta que sale la firma: si se pasa a otra página antes, aquí se devuelve.
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header || pathname === '/') return
+    gsap.killTweensOf(header)
+    gsap.set(header, { clearProps: 'opacity,visibility,transform' })
+  }, [pathname])
   const [cvOpen, setCvOpen] = useState(false)
   const [cvMode, setCvMode] = useState<CvMode>('light')
   /** La hoja de vida entra y sale con la misma transición de nodo a nodo que las páginas. */
@@ -195,7 +204,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header data-site-header style={HEADER_PALETTE} className="fixed inset-x-0 top-0 z-50 text-fg transition-colors duration-700">
+    <header ref={headerRef} data-site-header style={HEADER_PALETTE} className="fixed inset-x-0 top-0 z-50 text-fg transition-colors duration-700">
       {/* Fondo que toma el tono de la sección (oscuro/papel) y desenfoca lo de atrás */}
       <div
         aria-hidden="true"

@@ -71,7 +71,7 @@ export function ObjetivosHero() {
 
         <div className="relative mb-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-2" data-hero-fade>
           <TransitionLink href="/#work" transitionLabel={t({ es: 'Trabajo', en: 'Work' })} className="mono-label opacity-60 hover:opacity-100">
-            ← {t({ es: 'Proyectos', en: 'Projects' })}
+            ← {t({ es: 'Trabajo', en: 'Work' })}
           </TransitionLink>
           <span className="mono-label opacity-60">{t(OBJ_CASE.eyebrow)}</span>
         </div>
