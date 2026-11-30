@@ -53,6 +53,12 @@ html[data-contrast='high'] {
 html[data-contrast='high'][data-tone='dark'] { --signal: 140 170 255; --on-signal: 10 11 13; }
 html[data-contrast='high'] .grain { display: none; }
 
+/* Mientras la red de la transición tapa la pantalla, lo de debajo no se pinta: el teléfono queda
+   libre para armar la página nueva y mover la red sin trabarse (ver page-transition.tsx) */
+html[data-transition-covered] main,
+html[data-transition-covered] [data-site-header],
+html[data-transition-covered] .grain { visibility: hidden; }
+
 html[data-links='underline'] a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 html[data-motion='reduced'] *,

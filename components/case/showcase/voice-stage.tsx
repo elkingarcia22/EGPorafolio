@@ -25,6 +25,8 @@ const THINK_MS = 900
 const SPEAK_WHEN_VISIBLE = 0.55
 
 type Line = 'greeting' | 'reply'
+/** Por dónde va la conversación con sonido */
+type Step = 'idle' | 'greeting' | 'heard' | 'think' | 'reply' | 'done'
 interface Talk {
   /** Lo que se ve: qué dice Clipper ahora y hasta qué letra va */
   line: Line
@@ -55,10 +57,14 @@ export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
     reducedMotion ? { line: 'reply', spoken: reply.length, heard: heard.length, wave: 'idle' } : { line: 'greeting', spoken: -1, heard: 0, wave: 'idle' },
   )
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  /** En qué va la conversación con sonido, para retomarla donde quedó si se interrumpe */
+  const stepRef = useRef<Step>('idle')
+  const heardRef = useRef(0)
   const playingRef = useRef(false)
+  const timersRef = useRef<number[]>([])
   const phones = screens.filter((s) => s.h > s.w * 1.3).slice(0, 2)
 
-  // Con el scroll: la conversación avanza con el recorrido (mientras no suene la voz real).
+  // Con el scroll: la conversación avanza con el recorrido (mientras no haya empezado con sonido).
   useEffect(() => {
     const root = rootRef.current
     if (!root || reducedMotion) return
@@ -67,7 +73,7 @@ export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
       start: 'top 80%',
       end: 'bottom 40%',
       onUpdate: (self) => {
-        if (playingRef.current) return
+        if (stepRef.current !== 'idle') return
         const p = self.progress
         const inReply = p >= SCRIPT.reply[0]
         const text = inReply ? reply : greeting
@@ -84,79 +90,121 @@ export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
     return () => trigger.kill()
   }, [reducedMotion, greeting, reply, heard.length])
 
-  useEffect(() => () => audioRef.current?.pause(), [])
-
-  /** Una línea con la voz real; las palabras se encienden al ritmo de la grabación. `blocked`: el navegador no dejó sonar. */
-  const say = useCallback(
-    (line: Line, text: string, then: () => void, blocked: () => void) => {
-      const audio = new Audio(`${AUDIO_DIR}/clipper-voice-${line}-${locale === 'en' ? 'en' : 'es'}.mp3`)
-      audioRef.current = audio
-      let clock = 0
-      const done = () => {
-        window.clearInterval(clock)
-        if (audioRef.current !== audio) return
-        setTalk((s) => ({ ...s, spoken: text.length, wave: 'idle' }))
-        then()
-      }
-      audio.onplaying = () => {
-        clock = window.setInterval(() => {
-          if (audio.duration) setTalk((s) => ({ ...s, line, spoken: Math.floor((audio.currentTime / audio.duration) * text.length), wave: 'speaking' }))
-        }, 80)
-      }
-      audio.onended = done
-      audio.onerror = done
-      audio.play().catch((error: unknown) => {
-        if (audioRef.current !== audio) return
-        if (error instanceof DOMException && error.name === 'NotAllowedError') blocked()
-        else done()
-      })
-    },
-    [locale],
-  )
-
-  /** Calla lo que esté sonando y deja que la conversación vuelva a seguir al scroll */
-  const stop = useCallback(() => {
-    audioRef.current?.pause()
-    audioRef.current = null
-    playingRef.current = false
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((id) => {
+      window.clearInterval(id)
+      window.clearTimeout(id)
+    })
+    timersRef.current = []
+  }, [])
+  const later = useCallback((fn: () => void, ms: number, repeat = false) => {
+    timersRef.current.push(repeat ? window.setInterval(fn, ms) : window.setTimeout(fn, ms))
   }, [])
 
-  /** La conversación con sonido: saluda, el cliente pide su cita y Clipper responde */
-  const converse = useCallback(
+  /** Pausa la conversación donde va (la frase queda a medias, sin ondas) para retomarla luego */
+  const pause = useCallback(() => {
+    if (!playingRef.current) return
+    playingRef.current = false
+    clearTimers()
+    audioRef.current?.pause()
+    setTalk((s) => ({ ...s, wave: 'idle' }))
+  }, [clearTimers])
+
+  /** Calla del todo y olvida la conversación (al salir de la página o cambiar de idioma) */
+  const reset = useCallback(() => {
+    pause()
+    audioRef.current = null
+    stepRef.current = 'idle'
+    heardRef.current = 0
+  }, [pause])
+
+  /**
+   * La conversación con sonido, desde donde quedó: saluda, el cliente pide su cita, Clipper piensa y
+   * responde. Cada frase suena con la voz real y sus palabras se encienden al ritmo de la grabación.
+   * `blocked`: el navegador no dejó sonar.
+   */
+  const play = useCallback(
     (blocked: () => void) => {
-      playingRef.current = true
-      setTalk({ line: 'greeting', spoken: -1, heard: 0, wave: 'speaking' })
-      const onBlocked = () => {
-        playingRef.current = false
-        blocked()
+      if (playingRef.current || stepRef.current === 'done') return
+      if (stepRef.current === 'idle') {
+        stepRef.current = 'greeting'
+        heardRef.current = 0
+        setTalk({ line: 'greeting', spoken: -1, heard: 0, wave: 'idle' })
       }
-      say('greeting', greeting, () => {
-        setTalk((s) => ({ ...s, wave: 'listening' }))
-        let n = 0
-        const id = window.setInterval(() => {
-          if (!playingRef.current) return window.clearInterval(id)
-          n += 1
-          setTalk((s) => ({ ...s, heard: n }))
-          if (n < heard.length) return
-          window.clearInterval(id)
-          setTalk((s) => ({ ...s, wave: 'thinking' }))
-          window.setTimeout(() => {
-            if (!playingRef.current) return
-            setTalk((s) => ({ ...s, line: 'reply', spoken: -1, wave: 'speaking' }))
-            say('reply', reply, () => (playingRef.current = false), onBlocked)
-          }, THINK_MS)
-        }, HEARD_WORD_MS)
-      }, onBlocked)
+      playingRef.current = true
+
+      const say = (line: Line, text: string, next: Step) => {
+        const audio = audioRef.current ?? new Audio(`${AUDIO_DIR}/clipper-voice-${line}-${locale === 'en' ? 'en' : 'es'}.mp3`)
+        audioRef.current = audio
+        const finish = () => {
+          if (audioRef.current !== audio || !playingRef.current) return
+          clearTimers()
+          audioRef.current = null
+          stepRef.current = next
+          setTalk((s) => ({ ...s, spoken: text.length, wave: 'idle' }))
+          advance()
+        }
+        audio.onplaying = () => {
+          clearTimers()
+          later(() => {
+            if (audio.duration) setTalk((s) => ({ ...s, line, spoken: Math.floor((audio.currentTime / audio.duration) * text.length), wave: 'speaking' }))
+          }, 80, true)
+        }
+        audio.onended = finish
+        audio.onerror = finish
+        audio.play().catch((error: unknown) => {
+          // Una pausa a propósito (al salir de la vista) también corta el play(): no es un error.
+          if (audioRef.current !== audio || !playingRef.current) return
+          if (!(error instanceof DOMException && error.name === 'NotAllowedError')) return finish()
+          playingRef.current = false
+          // Si ni siquiera empezó, la conversación vuelve a seguir al scroll mientras tanto.
+          if (stepRef.current === 'greeting' && audio.currentTime === 0) {
+            stepRef.current = 'idle'
+            audioRef.current = null
+          }
+          blocked()
+        })
+      }
+
+      const advance = () => {
+        if (!playingRef.current) return
+        switch (stepRef.current) {
+          case 'greeting':
+            return say('greeting', greeting, 'heard')
+          case 'heard':
+            setTalk((s) => ({ ...s, wave: 'listening' }))
+            return later(() => {
+              heardRef.current = Math.min(heard.length, heardRef.current + 1)
+              setTalk((s) => ({ ...s, heard: heardRef.current }))
+              if (heardRef.current < heard.length) return
+              clearTimers()
+              stepRef.current = 'think'
+              advance()
+            }, HEARD_WORD_MS, true)
+          case 'think':
+            setTalk((s) => ({ ...s, wave: 'thinking' }))
+            return later(() => {
+              stepRef.current = 'reply'
+              setTalk((s) => ({ ...s, line: 'reply', spoken: -1 }))
+              advance()
+            }, THINK_MS)
+          case 'reply':
+            return say('reply', reply, 'done')
+          default:
+            playingRef.current = false
+        }
+      }
+      advance()
     },
-    [say, greeting, reply, heard.length],
+    [locale, greeting, reply, heard.length, clearTimers, later],
   )
 
-  // Clipper habla solo al llegar a esta parte (una vez por visita) y se calla al salir. Si el
-  // navegador todavía no deja sonar (nadie ha tocado la página), empieza al primer toque o tecla.
+  // Clipper habla solo al llegar a esta parte (una vez por visita). Si se sale de la vista antes de
+  // que termine, se pausa y, al volver, retoma donde quedó. Si el navegador todavía no deja sonar
+  // (nadie ha tocado la página), empieza al primer toque o tecla.
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
-    let spoke = false
     let visible = false
     let waiting: (() => void) | null = null
     const unwait = () => {
@@ -166,12 +214,10 @@ export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
       waiting = null
     }
     const start = () => {
-      if (spoke || !visible) return
-      spoke = true
+      if (!visible || document.hidden) return
       unwait()
-      converse(() => {
+      play(() => {
         // Sin permiso para sonar: se reintenta con el primer toque o tecla.
-        spoke = false
         waiting = () => {
           unwait()
           start()
@@ -184,33 +230,31 @@ export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
       ([entry]) => {
         visible = entry.isIntersecting
         if (visible) start()
-        else if (playingRef.current) stop()
+        else pause()
       },
       { threshold: SPEAK_WHEN_VISIBLE },
     )
     observer.observe(root)
     // La voz es solo de esta parte de Clipper: se calla en cuanto se va a otra página (al tocar un
-    // enlace, antes de que termine la transición), al volver atrás o al cambiar de pestaña.
+    // enlace, antes de que termine la transición) o al volver atrás; al cambiar de pestaña se pausa.
     const onLink = (e: MouseEvent) => {
-      if (e.target instanceof Element && e.target.closest('a[href]')) stop()
+      if (e.target instanceof Element && e.target.closest('a[href]')) pause()
     }
-    const onHidden = () => {
-      if (document.hidden) stop()
-    }
+    const onVisibility = () => (document.hidden ? pause() : start())
     document.addEventListener('click', onLink, true)
-    window.addEventListener('popstate', stop)
-    window.addEventListener('pagehide', stop)
-    document.addEventListener('visibilitychange', onHidden)
+    window.addEventListener('popstate', pause)
+    window.addEventListener('pagehide', pause)
+    document.addEventListener('visibilitychange', onVisibility)
     return () => {
       observer.disconnect()
       unwait()
       document.removeEventListener('click', onLink, true)
-      window.removeEventListener('popstate', stop)
-      window.removeEventListener('pagehide', stop)
-      document.removeEventListener('visibilitychange', onHidden)
-      stop()
+      window.removeEventListener('popstate', pause)
+      window.removeEventListener('pagehide', pause)
+      document.removeEventListener('visibilitychange', onVisibility)
+      reset()
     }
-  }, [converse, stop])
+  }, [play, pause, reset])
 
   const text = talk.line === 'reply' ? reply : greeting
   return (

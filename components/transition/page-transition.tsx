@@ -53,6 +53,10 @@ const HOP_S = 0.6
 const HOP_DOT_PX = 18
 /** Espera breve tras el 100 %: la red guarda dónde quedó la última neurona */
 const SEED_MEASURE_S = 0.06
+/** El círculo que se abre se dibuja pequeño y se agranda (solo transform: no se repinta en cada cuadro) (px) */
+const LENS_PX = 200
+/** Mientras la red tapa la pantalla, la página de debajo no se pinta (ver globals.css) */
+const COVERED_ATTR = 'transitionCovered'
 /** Aviso a la página nueva: la carga se está yendo y ya puede armarse (ver `onPageReveal`) */
 export const PAGE_REVEAL_EVENT = 'eg:page-reveal'
 
@@ -90,6 +94,9 @@ export function TransitionOverlay() {
   const pathname = usePathname()
   const { reducedMotion } = useA11y()
   const rootRef = useRef<HTMLDivElement>(null)
+  /** El fondo entero de la red y el círculo que se abre desde el nodo hasta cubrirlo */
+  const backdropRef = useRef<HTMLDivElement>(null)
+  const lensRef = useRef<HTMLDivElement>(null)
   const seedRef = useRef<HTMLDivElement>(null)
   /** Capa de las fibras de luz que dibuja la neurona al viajar */
   const fiberRef = useRef<SVGSVGElement>(null)
@@ -136,22 +143,27 @@ export function TransitionOverlay() {
     syncCounter()
     setNetKey((k) => k + 1)
     setShowNet(true)
-    setCovered(true)
     isCovering.current = true
     document.documentElement.dataset.transitioning = 'true'
     // Puntos de salida: la neurona los recorre (p. ej. de la hoja a la barra) y la red se abre desde el último.
     const path = sourcePath(trigger)
     const from = path[path.length - 1]
-    const lens = { r: 0 }
     const reach = Math.hypot(Math.max(from.x, window.innerWidth - from.x), Math.max(from.y, window.innerHeight - from.y))
-    const openLens = () => { root.style.clipPath = `circle(${lens.r}px at ${from.x}px ${from.y}px)` }
-    openLens()
+    // Un círculo del color de la red que crece desde el nodo (antes era un clip-path que repintaba
+    // toda la pantalla en cada cuadro y en el teléfono se trababa). La red aparece cuando ya cubre.
+    const lens = lensRef.current
+    const backdrop = backdropRef.current
+    if (backdrop) gsap.set(backdrop, { autoAlpha: 0 })
+    if (lens) gsap.set(lens, { x: from.x - LENS_PX / 2, y: from.y - LENS_PX / 2, scale: 0, autoAlpha: 1 })
     gsap.set(root, { visibility: 'visible' })
     const seed = seedRef.current
     const tl = gsap.timeline({
       onComplete: () => {
         if (seed) gsap.set(seed, { autoAlpha: 0 })
-        root.style.clipPath = ''
+        if (backdrop) gsap.set(backdrop, { autoAlpha: 1 })
+        if (lens) gsap.set(lens, { autoAlpha: 0 })
+        document.documentElement.dataset[COVERED_ATTR] = 'true'
+        setCovered(true)
         coveredAt.current = performance.now()
         loadTween.current = gsap.to(counter.current, { v: WAIT_CAP * 100, duration: LOAD_S, ease: 'power2.out', onUpdate: syncCounter })
         onCovered()
@@ -179,7 +191,7 @@ export function TransitionOverlay() {
       tl.to(seed, { scale: from.size ? 1.25 : 1.6, duration: ZOOM_S * 0.45, ease: 'power2.out' }, at)
         .to(seed, { scale: from.size ? 3 : 5, autoAlpha: 0, duration: ZOOM_S * 0.55, ease: 'power2.in' }, at + ZOOM_S * 0.45)
     }
-    tl.to(lens, { r: reach, duration: ZOOM_S * 0.75, ease: 'expo.in', onUpdate: openLens }, at + ZOOM_S * 0.25)
+    if (lens) tl.to(lens, { scale: (reach * 2) / LENS_PX, duration: ZOOM_S * 0.75, ease: 'expo.in' }, at + ZOOM_S * 0.25)
   }, [])
 
   /**
@@ -188,7 +200,9 @@ export function TransitionOverlay() {
    */
   const uncover = useCallback((fallback?: Element | null): (() => void) => {
     const root = rootRef.current
+    const showPage = () => { delete document.documentElement.dataset[COVERED_ATTR] }
     if (!isCovering.current || !root) {
+      showPage()
       setCovered(false)
       return () => {}
     }
@@ -201,6 +215,7 @@ export function TransitionOverlay() {
     const warp = () => gsap.to(dissolve, { v: 0, duration: DISSOLVE_S, ease: 'power2.in', onUpdate: () => { loadProgress.current = dissolve.v } })
     const reveal = (seeded: boolean) => { window.dispatchEvent(new CustomEvent<PageRevealInfo>(PAGE_REVEAL_EVENT, { detail: { seeded } })) }
     const finish = () => {
+      showPage()
       setCovered(false)
       gsap.set(root, { visibility: 'hidden', opacity: 1 })
       if (seedRef.current) gsap.set(seedRef.current, { autoAlpha: 0 })
@@ -213,6 +228,8 @@ export function TransitionOverlay() {
       .to(counter.current, { v: 100, duration: FINISH_S, ease: 'power1.out', onUpdate: syncCounter })
       .to({}, { duration: SEED_MEASURE_S })
     tl.call(() => {
+      // La red se va: la página de debajo vuelve a pintarse antes de que se vea.
+      showPage()
       const seed = seedRef.current
       const fibers = fiberRef.current
       const hops = landingPath(fallback)
@@ -329,8 +346,9 @@ export function TransitionOverlay() {
       className="pointer-events-none fixed inset-0 z-[95] flex"
       style={{ visibility: 'hidden' }}
     >
-      {/* El fondo de la red: se abre en círculo desde el nodo de salida */}
-      <div className="absolute inset-0 bg-void" />
+      {/* El fondo de la red: un círculo se abre desde el nodo de salida y, al cubrir, queda el fondo entero */}
+      <div ref={backdropRef} className="absolute inset-0 bg-void" />
+      <div ref={lensRef} className="absolute left-0 top-0 rounded-full bg-void will-change-transform" style={{ width: LENS_PX, height: LENS_PX, visibility: 'hidden' }} />
       {/* La misma carga del inicio: solo la red armándose en primer plano */}
       <div className={`absolute inset-0 transition-opacity duration-300 ${covered ? 'opacity-100 delay-150' : 'opacity-0'}`}>
         {showNet && <NeuralFlight key={netKey} progress={loadProgress} anchor={anchorRef} className="absolute inset-0 h-full w-full" />}
@@ -341,14 +359,14 @@ export function TransitionOverlay() {
       ref={fiberRef}
       data-palette-scope
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[96] h-full w-full [&_path]:fill-none [&_path]:[stroke-linecap:round] [&_path]:[stroke-width:1.5] [&_path]:[stroke:rgb(var(--ice))] [&_path]:[filter:drop-shadow(0_0_4px_rgb(var(--signal)))_drop-shadow(0_0_12px_rgb(var(--signal)/0.6))]"
+      className="pointer-events-none fixed inset-0 z-[96] h-full w-full [&_path]:fill-none [&_path]:[stroke-linecap:round] [&_path]:[stroke-width:1.5] [&_path]:[stroke:rgb(var(--ice))] [&_path]:[filter:drop-shadow(0_0_4px_rgb(var(--signal)))_drop-shadow(0_0_12px_rgb(var(--signal)/0.6))] max-md:[&_path]:[filter:drop-shadow(0_0_3px_rgb(var(--signal)))]"
     />
     {/* La última neurona de la carga: viaja al destino de la página nueva y se vuelve su anillo */}
     <div
       ref={seedRef}
       data-palette-scope
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[96] rounded-full border border-white/70 shadow-[0_0_30px_6px_rgb(var(--signal)/0.55),inset_0_0_20px_rgb(var(--signal)/0.4)]"
+      className="pointer-events-none fixed left-0 top-0 z-[96] rounded-full will-change-transform border border-white/70 shadow-[0_0_30px_6px_rgb(var(--signal)/0.55),inset_0_0_20px_rgb(var(--signal)/0.4)]"
       style={{ visibility: 'hidden' }}
     >
       <div data-seed-core className="absolute inset-0 rounded-full bg-[radial-gradient(circle,#fff_0%,rgb(var(--signal))_35%,rgb(var(--signal)/0)_70%)]" />

@@ -52,10 +52,14 @@ function releaseWorker(canvas: HTMLCanvasElement): void {
   }, RELEASE_MS)
 }
 
+/** Hasta este ancho se trata como teléfono (px) */
+const PHONE_MAX_W = 768
+
 const sizeOf = (canvas: HTMLCanvasElement) => ({
   width: canvas.clientWidth,
   height: canvas.clientHeight,
-  dpr: Math.min(window.devicePixelRatio || 1, 2),
+  // En el teléfono, menos píxeles por cuadro: la red se ve igual y no se traba
+  dpr: Math.min(window.devicePixelRatio || 1, window.innerWidth < PHONE_MAX_W ? 1.5 : 2),
 })
 
 /**

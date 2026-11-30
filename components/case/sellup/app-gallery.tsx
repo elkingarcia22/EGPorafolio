@@ -15,6 +15,10 @@ const RESUME_MS = 9000
 const RATIO = 1.45
 /** Cuántas pantallas se ven a cada lado de la del frente */
 const SIDE = 3
+/** Con cuánta anticipación (antes de llegar) empiezan a bajar las capturas */
+const PRELOAD_MARGIN = '150% 0px'
+/** Las que bajan primero: la del frente y sus vecinas (en el teléfono la conexión es lenta y la del frente manda) */
+const EAGER = 2
 
 interface Shot {
   src: string
@@ -59,6 +63,9 @@ export function AppGallery() {
   const rootRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(900)
   const [inView, setInView] = useState(false)
+  /** Ya está cerca: las capturas empiezan a bajar antes de que se vea, para no llegar a cajas vacías */
+  const [near, setNear] = useState(false)
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set())
   const [active, setActive] = useState(0)
   const [pickedAt, setPickedAt] = useState(0)
 
@@ -69,18 +76,29 @@ export function AppGallery() {
     ro.observe(root)
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '0px 0px -20% 0px' })
     io.observe(root)
+    const ahead = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        setNear(true)
+        ahead.disconnect()
+      },
+      { rootMargin: PRELOAD_MARGIN },
+    )
+    ahead.observe(root)
     return () => {
       ro.disconnect()
       io.disconnect()
+      ahead.disconnect()
     }
   }, [])
 
   useEffect(() => {
-    if (!inView || reducedMotion) return
+    // No pasa a la siguiente mientras la del frente sigue cargando
+    if (!inView || reducedMotion || !loaded.has(SHOTS[active].src)) return
     const wait = Math.max(STEP_MS, pickedAt + RESUME_MS - Date.now())
     const id = window.setTimeout(() => setActive((a) => (a + 1) % N), wait)
     return () => window.clearTimeout(id)
-  }, [inView, reducedMotion, active, pickedAt])
+  }, [inView, reducedMotion, active, pickedAt, loaded])
 
   const go = (i: number) => {
     setActive(((i % N) + N) % N)
@@ -127,7 +145,30 @@ export function AppGallery() {
                   transition: reducedMotion ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1), opacity .9s, box-shadow .9s',
                 }}
               >
-                {a <= SIDE + 1 && <Image src={shot.src} alt="" fill sizes="(min-width: 1024px) 680px, 80vw" className="object-cover object-top" />}
+                {/* Mientras baja, la silueta de una pantalla con un brillo que pasa (nunca una caja vacía) */}
+                {!loaded.has(shot.src) && (
+                  <span aria-hidden="true" className="su-shot-skeleton absolute inset-0 grid place-items-center">
+                    {front && (
+                      <span className="flex flex-col items-center gap-3">
+                        <span className="su-spinner h-9 w-9 rounded-full border-2 border-white/15 border-t-signal" />
+                        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/60">{t({ es: 'Cargando pantalla', en: 'Loading screen' })}</span>
+                      </span>
+                    )}
+                  </span>
+                )}
+                {near && (
+                  <Image
+                    src={shot.src}
+                    alt=""
+                    fill
+                    loading={a <= EAGER ? 'eager' : 'lazy'}
+                    fetchPriority={front ? 'high' : 'auto'}
+                    // Se sirven tal cual (ya son livianas, 30–120 KB): sin esperar a que el servidor las redimensione
+                    unoptimized
+                    onLoad={() => setLoaded((set) => (set.has(shot.src) ? set : new Set(set).add(shot.src)))}
+                    className={`object-cover object-top transition-opacity duration-700 ${loaded.has(shot.src) ? 'opacity-100' : 'opacity-0'}`}
+                  />
+                )}
               </button>
             )
           })}
