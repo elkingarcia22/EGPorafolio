@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { BARBERLYTICS_PARTS } from '@/lib/content/cases/barberlytics/parts'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ToneSection } from '@/components/ui/tone-section'
 import { TransitionLink } from '@/components/transition/page-transition'
@@ -59,20 +60,14 @@ function ThemaFan() {
 
 const PROJECTS: readonly HubProject[] = [
   {
-    slug: 'thema',
-    index: '01',
-    title: { es: 'Thema', en: 'Thema' },
-    what: { es: 'Sistema de diseño', en: 'Design system' },
+    ...BARBERLYTICS_PARTS[0],
     body: { es: 'De un legado con cuatro fuentes de tokens a 218 componentes, 10 temas y reglas que la IA también sigue.', en: 'From a legacy with four token sources to 218 components, 10 themes and rules the AI follows too.' },
     stat: { es: '218 componentes · 22 familias', en: '218 components · 22 families' },
     ready: true,
     visual: <ThemaFan />,
   },
   {
-    slug: 'reserva',
-    index: '02',
-    title: { es: 'Reserva en línea', en: 'Online booking' },
-    what: { es: 'Booking flow', en: 'Booking flow' },
+    ...BARBERLYTICS_PARTS[1],
     body: { es: 'Quince productos comparados, cuatro versiones y un flujo que reserva «lo de siempre» en un toque.', en: 'Fifteen products compared, four versions and a flow that books “the usual” in one tap.' },
     stat: { es: '4 versiones · demo en vivo', en: '4 versions · live demo' },
     ready: true,
@@ -87,20 +82,14 @@ const PROJECTS: readonly HubProject[] = [
     ),
   },
   {
-    slug: 'plataforma',
-    index: '03',
-    title: { es: 'Calendario', en: 'Calendar' },
-    what: { es: 'El calendario, en el centro', en: 'The calendar, at the center' },
+    ...BARBERLYTICS_PARTS[2],
     body: { es: 'Un calendario que se adapta a la barbería y lleva cada cita de agendada a cobrada sin salir de la rejilla.', en: 'A calendar that adapts to the shop and takes every visit from booked to paid without leaving the grid.' },
     stat: { es: '22 calendarios comparados · 6 etapas en vivo', en: '22 calendars compared · 6 live stages' },
     ready: true,
     visual: <LiveCalendarCard />,
   },
   {
-    slug: 'clipper',
-    index: '04',
-    title: { es: 'Clipper', en: 'Clipper' },
-    what: { es: 'La IA y su identidad', en: 'The AI and its identity' },
+    ...BARBERLYTICS_PARTS[3],
     body: { es: 'El poste de barbería hecho esfera: un asistente que consulta antes de responder y propone antes de actuar.', en: 'The barber pole turned sphere: an assistant that looks things up before answering and proposes before acting.' },
     stat: { es: '18 herramientas · 60 evaluaciones', en: '18 tools · 60 evaluations' },
     ready: true,

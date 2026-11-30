@@ -8,6 +8,10 @@ import { useLocale } from '@/lib/i18n'
 import { COPY } from '@/lib/content/copy'
 import { PROJECTS } from '@/lib/content/projects'
 import { ProjectGlyph } from '@/components/home/work-orbit/orbit-node'
+import { BARBERLYTICS_PARTS, partHref } from '@/lib/content/cases/barberlytics/parts'
+
+/** El caso que tiene proyectos propios dentro: en el menú los despliega */
+const WITH_PARTS = 'barberlytics'
 
 /** Pausa antes de cerrar al sacar el cursor: deja cruzar el hueco entre el enlace y el panel. */
 const CLOSE_DELAY_MS = 140
@@ -23,6 +27,8 @@ export function ProjectsMenu({ onWorkClick }: ProjectsMenuProps) {
   const pathname = usePathname()
   const panelId = useId()
   const [open, setOpen] = useState(false)
+  /** El caso cuyos proyectos se ven al lado (Barberlytics), o ninguno */
+  const [sub, setSub] = useState<string | null>(null)
   const closeTimer = useRef<number | null>(null)
   const rootRef = useRef<HTMLLIElement>(null)
 
@@ -41,6 +47,7 @@ export function ProjectsMenu({ onWorkClick }: ProjectsMenuProps) {
   const hide = useCallback(() => {
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current)
     setOpen(false)
+    setSub(null)
   }, [])
 
   // Se cierra al cambiar de página y con Esc.
@@ -89,17 +96,25 @@ export function ProjectsMenu({ onWorkClick }: ProjectsMenuProps) {
         id={panelId}
         className={`absolute -left-6 top-full w-[30rem] pt-4 transition-[opacity,transform] duration-300 ease-expo ${open ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'}`}
       >
-        <div className="relative overflow-hidden rounded-2xl border border-white/12 bg-[rgb(var(--void)/0.82)] p-2 text-fg shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8),0_0_60px_-20px_rgb(var(--signal)/0.35)] backdrop-blur-xl">
+        <div className="relative rounded-2xl border border-white/12 bg-[rgb(var(--void)/0.82)] p-2 text-fg shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8),0_0_60px_-20px_rgb(var(--signal)/0.35)] backdrop-blur-xl">
           {/* La fibra que une los casos, detrás de sus marcas */}
           <span aria-hidden="true" className="pointer-events-none absolute bottom-9 left-[2.15rem] top-9 w-px bg-gradient-to-b from-white/5 via-white/25 to-white/5" />
           <ul className="relative">
-            {PROJECTS.map((project, i) => (
-              <li key={project.slug}>
+            {PROJECTS.map((project, i) => {
+              const hasParts = project.slug === WITH_PARTS
+              return (
+              <li
+                key={project.slug}
+                className="relative"
+                onMouseEnter={() => setSub(hasParts ? project.slug : null)}
+                onFocus={() => setSub(hasParts ? project.slug : null)}
+              >
                 <TransitionLink
                   href={`/proyectos/${project.slug}`}
                   transitionLabel={`N° ${project.frequency} · ${t(project.title)}`}
                   tabIndex={open ? 0 : -1}
                   onClick={hide}
+                  aria-expanded={hasParts ? sub === project.slug : undefined}
                   className={`group relative flex items-center gap-4 rounded-xl px-3 py-3 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.05] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'}`}
                   style={{ transitionDelay: open ? `${i * 45}ms` : '0ms' }}
                 >
@@ -122,16 +137,61 @@ export function ProjectsMenu({ onWorkClick }: ProjectsMenuProps) {
                       <span className="mono-label tabular-nums">N° {project.frequency}</span>
                     </span>
                   </span>
-                  <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-sm opacity-50 transition-[transform,opacity,border-color] duration-500 ease-expo group-hover:rotate-45 group-hover:border-white/30 group-hover:opacity-100">
-                    ↗
+                  <span
+                    aria-hidden="true"
+                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-sm opacity-50 transition-[transform,opacity,border-color] duration-500 ease-expo group-hover:border-white/30 group-hover:opacity-100 ${hasParts ? '' : 'group-hover:rotate-45'}`}
+                  >
+                    {hasParts ? '→' : '↗'}
                   </span>
                 </TransitionLink>
+                {hasParts && <PartsFlyout open={open && sub === project.slug} onNavigate={hide} />}
               </li>
-            ))}
+              )
+            })}
           </ul>
         </div>
       </div>
     </li>
+  )
+}
+
+/**
+ * Los proyectos de Barberlytics, en un panel al lado de su caso (escritorio): aparece al pasar el
+ * cursor o al enfocar el caso con el teclado. El relleno izquierdo es puente para el cursor.
+ */
+function PartsFlyout({ open, onNavigate }: { open: boolean; onNavigate: () => void }) {
+  const { t } = useLocale()
+  return (
+    <div
+      className={`absolute left-full top-[-0.5rem] z-10 w-[19rem] pl-3 transition-[opacity,transform] duration-300 ease-expo ${open ? 'pointer-events-auto translate-x-0 opacity-100' : 'pointer-events-none -translate-x-2 opacity-0'}`}
+    >
+      <div className="rounded-2xl border border-white/12 bg-[rgb(var(--void)/0.92)] p-2 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8),0_0_50px_-20px_rgb(var(--signal)/0.35)] backdrop-blur-xl">
+        <p className="mono-label px-3 pb-1 pt-2 text-paper/45">{t({ es: 'Proyectos de Barberlytics', en: 'Barberlytics projects' })}</p>
+        <ul>
+          {BARBERLYTICS_PARTS.map((part, i) => (
+            <li key={part.slug}>
+              <TransitionLink
+                href={partHref(part.slug)}
+                transitionLabel={`${part.index} · ${t(part.title)}`}
+                tabIndex={open ? 0 : -1}
+                onClick={onNavigate}
+                className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-[background-color,opacity,transform] duration-500 ease-expo hover:bg-white/[0.05] focus-visible:bg-white/[0.07] focus-visible:outline-none ${open ? 'translate-x-0 opacity-100' : '-translate-x-1 opacity-0'}`}
+                style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
+              >
+                <span className="font-mono text-[10px] tabular-nums text-paper/40">{part.index}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-base font-light leading-tight tracking-tight transition-transform duration-500 ease-expo group-hover:translate-x-1">{t(part.title)}</span>
+                  <span className="mt-0.5 block truncate text-[11px] text-paper/50">{t(part.what)}</span>
+                </span>
+                <span aria-hidden="true" className="text-sm opacity-40 transition-[transform,opacity] duration-500 ease-expo group-hover:rotate-45 group-hover:opacity-100">
+                  ↗
+                </span>
+              </TransitionLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   )
 }
 

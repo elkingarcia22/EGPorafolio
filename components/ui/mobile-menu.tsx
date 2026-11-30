@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { useState } from 'react'
 import { TransitionLink } from '@/components/transition/page-transition'
 import { ProjectGlyph } from '@/components/home/work-orbit/orbit-node'
 import { ContactIcon, useContactChannels, type ContactIconName } from './contact-channels'
@@ -8,6 +9,10 @@ import { PROJECTS } from '@/lib/content/projects'
 import { projectTone } from '@/lib/palettes'
 import { useLocale, type L } from '@/lib/i18n'
 import { COPY } from '@/lib/content/copy'
+import { BARBERLYTICS_PARTS, partHref } from '@/lib/content/cases/barberlytics/parts'
+
+/** El caso que tiene proyectos propios: al tocarlo los despliega en el menú */
+const WITH_PARTS = 'barberlytics'
 
 /** En el celular lo primero es llamar */
 const CONTACT_ORDER: readonly ContactIconName[] = ['phone', 'whatsapp', 'mail', 'linkedin']
@@ -43,6 +48,8 @@ export function MobileMenu({ items, onHome, onSection, onCv, onClose }: MobileMe
   const channels = [...useContactChannels()].sort((a, b) => CONTACT_ORDER.indexOf(a.icon) - CONTACT_ORDER.indexOf(b.icon))
   const inProject = pathname.startsWith('/proyectos/')
   const activeId = pathname === '/' ? 'home' : inProject ? 'work' : null
+  // Si se está en una parte de Barberlytics, sus proyectos ya se ven desplegados.
+  const [expanded, setExpanded] = useState<string | null>(pathname.startsWith(`/proyectos/${WITH_PARTS}/`) ? WITH_PARTS : null)
   let row = 0
 
   return (
@@ -84,15 +91,11 @@ export function MobileMenu({ items, onHome, onSection, onCv, onClose }: MobileMe
                   {PROJECTS.map((project) => {
                     const here = pathname === `/proyectos/${project.slug}` || pathname.startsWith(`/proyectos/${project.slug}/`)
                     const tone = projectTone(project.slug)
-                    return (
-                      <li key={project.slug} style={enter(row++)}>
-                        <TransitionLink
-                          href={`/proyectos/${project.slug}`}
-                          transitionLabel={`N° ${project.frequency} · ${t(project.title)}`}
-                          onClick={onClose}
-                          aria-current={here ? 'page' : undefined}
-                          className={`flex items-center gap-3 rounded-2xl border px-2.5 py-2 transition-colors active:bg-white/[0.06] ${here ? 'border-white/20 bg-white/[0.05]' : 'border-transparent'}`}
-                        >
+                    const hasParts = project.slug === WITH_PARTS
+                    const isOpen = expanded === project.slug
+                    const rowClass = `flex w-full items-center gap-3 rounded-2xl border px-2.5 py-2 text-left transition-colors active:bg-white/[0.06] ${here ? 'border-white/20 bg-white/[0.05]' : 'border-transparent'}`
+                    const body = (
+                      <>
                           <span className="relative grid h-9 w-9 shrink-0 place-items-center">
                             <span aria-hidden="true" className="absolute inset-[-4px] rounded-full blur-md" style={{ background: `rgb(${tone} / ${here ? 0.5 : 0.22})` }} />
                             <ProjectGlyph project={project} className="relative h-9 w-9" />
@@ -103,6 +106,60 @@ export function MobileMenu({ items, onHome, onSection, onCv, onClose }: MobileMe
                               {project.client} · {project.year.slice(-4)}
                             </span>
                           </span>
+                      </>
+                    )
+                    // Barberlytics: tocarlo despliega sus proyectos ahí mismo (y su índice, primero).
+                    if (hasParts)
+                      return (
+                        <li key={project.slug} style={enter(row++)}>
+                          <button type="button" onClick={() => setExpanded(isOpen ? null : project.slug)} aria-expanded={isOpen} aria-controls="mobile-menu-parts" className={rowClass}>
+                            {body}
+                            <svg viewBox="0 0 10 6" className={`ml-auto mr-1 h-1.5 w-2.5 text-paper/50 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                              <path d="M1 1l4 4 4-4" />
+                            </svg>
+                          </button>
+                          <div id="mobile-menu-parts" className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                            <ul className="relative ml-[1.6rem] overflow-hidden border-l border-white/12 pl-5" aria-hidden={!isOpen}>
+                              <li>
+                                <TransitionLink href={`/proyectos/${project.slug}`} transitionLabel={`N° ${project.frequency} · ${t(project.title)}`} onClick={onClose} tabIndex={isOpen ? 0 : -1} aria-current={pathname === `/proyectos/${project.slug}` ? 'page' : undefined} className="block py-2 text-sm text-signal active:opacity-70">
+                                  {t({ es: 'Ver todo Barberlytics', en: 'See all of Barberlytics' })} →
+                                </TransitionLink>
+                              </li>
+                              {BARBERLYTICS_PARTS.map((part) => {
+                                const current = pathname === partHref(part.slug)
+                                return (
+                                  <li key={part.slug}>
+                                    <TransitionLink
+                                      href={partHref(part.slug)}
+                                      transitionLabel={`${part.index} · ${t(part.title)}`}
+                                      onClick={onClose}
+                                      tabIndex={isOpen ? 0 : -1}
+                                      aria-current={current ? 'page' : undefined}
+                                      className={`flex items-baseline gap-3 rounded-xl px-2 py-2 transition-colors active:bg-white/[0.06] ${current ? 'bg-white/[0.06]' : ''}`}
+                                    >
+                                      <span className="font-mono text-[10px] tabular-nums text-paper/40">{part.index}</span>
+                                      <span className="flex min-w-0 flex-col">
+                                        <span className={`text-[15px] leading-tight ${current ? 'text-paper' : 'text-paper/85'}`}>{t(part.title)}</span>
+                                        <span className="mt-0.5 truncate text-[11px] text-paper/45">{t(part.what)}</span>
+                                      </span>
+                                    </TransitionLink>
+                                  </li>
+                                )
+                              })}
+                            </ul>
+                          </div>
+                        </li>
+                      )
+                    return (
+                      <li key={project.slug} style={enter(row++)}>
+                        <TransitionLink
+                          href={`/proyectos/${project.slug}`}
+                          transitionLabel={`N° ${project.frequency} · ${t(project.title)}`}
+                          onClick={onClose}
+                          aria-current={here ? 'page' : undefined}
+                          className={rowClass}
+                        >
+                          {body}
                           <span aria-hidden="true" className="ml-auto text-paper/35">↗</span>
                         </TransitionLink>
                       </li>
