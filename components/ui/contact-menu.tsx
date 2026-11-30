@@ -130,7 +130,7 @@ export function ContactMenu({ onContactClick }: ContactMenuProps) {
                     <span className="block text-[0.95rem] leading-tight">{t(channel.label)}</span>
                     <span className="mt-0.5 block truncate text-xs text-paper/55 group-hover:text-paper/80">{channel.value}</span>
                   </span>
-                  <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-xs opacity-50 transition-[transform,opacity,border-color] duration-500 ease-expo group-hover:rotate-45 group-hover:border-white/30 group-hover:opacity-100">
+                  <span aria-hidden="true" className="btn-ghost-dot btn-ghost--light grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-xs opacity-50 transition-[transform,opacity,border-color,background-color,color,box-shadow] duration-500 ease-expo group-hover:rotate-45 group-hover:opacity-100 group-focus-visible:opacity-100">
                     ↗
                   </span>
                 </a>

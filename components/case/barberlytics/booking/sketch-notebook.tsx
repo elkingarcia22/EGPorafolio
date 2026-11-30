@@ -146,15 +146,15 @@ export function SketchNotebook() {
 
       {/* Las páginas: ir a cualquiera */}
       <div className="mt-6 flex items-center gap-4">
-        <button type="button" onClick={() => setPage((p) => (p - 1 + N) % N)} aria-label={t({ es: 'Página anterior', en: 'Previous page' })} className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-white/40 hover:text-paper">←</button>
+        <button type="button" onClick={() => setPage((p) => (p - 1 + N) % N)} aria-label={t({ es: 'Página anterior', en: 'Previous page' })} className="btn-ghost grid h-8 w-8 place-items-center rounded-full border border-white/15 text-paper/70 transition-[border-color,background-color,color,box-shadow] duration-300">←</button>
         <ol className="flex items-center gap-2.5">
           {NOTEBOOK_PAGES.map((p, i) => (
             <li key={p.title.es}>
-              <button type="button" onClick={() => setPage(i)} aria-current={i === page ? 'page' : undefined} aria-label={t(p.title)} title={t(p.title)} className={`block rounded-full transition-all duration-500 ${i === page ? 'h-2.5 w-6 bg-[rgb(var(--bk))] shadow-[0_0_10px_rgb(var(--bk)/0.7)]' : 'h-2 w-2 bg-white/25 hover:bg-white/50'}`} />
+              <button type="button" onClick={() => setPage(i)} aria-current={i === page ? 'page' : undefined} aria-label={t(p.title)} title={t(p.title)} className={`block rounded-full transition-all duration-500 ${i === page ? 'h-2.5 w-6 bg-[rgb(var(--bk))] shadow-[0_0_10px_rgb(var(--bk)/0.7)]' : 'h-2 w-2 bg-white/25 hover:scale-150 hover:bg-white/80'}`} />
             </li>
           ))}
         </ol>
-        <button type="button" onClick={() => setPage((p) => (p + 1) % N)} aria-label={t({ es: 'Página siguiente', en: 'Next page' })} className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-paper/70 transition-colors hover:border-white/40 hover:text-paper">→</button>
+        <button type="button" onClick={() => setPage((p) => (p + 1) % N)} aria-label={t({ es: 'Página siguiente', en: 'Next page' })} className="btn-ghost grid h-8 w-8 place-items-center rounded-full border border-white/15 text-paper/70 transition-[border-color,background-color,color,box-shadow] duration-300">→</button>
       </div>
     </div>
   )

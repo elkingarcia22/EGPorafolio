@@ -13,7 +13,7 @@ const MAX_DOTS = 10
 
 /** Botón redondo del visor (cerrar, anterior, siguiente) */
 const ROUND_BUTTON =
-  'grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/30 bg-white/[0.14] text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)] backdrop-blur-md transition-[background-color,border-color,color,transform] duration-150 hover:border-signal/70 hover:bg-white/20 hover:text-signal active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal'
+  'btn-ghost btn-ghost--light grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/30 bg-white/[0.14] text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.8)] backdrop-blur-md transition-[background-color,border-color,color,box-shadow] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal'
 
 interface Gallery {
   items: GalleryItem[]
@@ -183,7 +183,7 @@ function Progress({ total, index, onJump }: ProgressProps) {
         >
           <span
             className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-expo group-focus-visible:ring-2 group-focus-visible:ring-signal ${
-              i === index ? 'w-6 bg-signal' : 'w-1.5 bg-white/35 group-hover:bg-white/70'
+              i === index ? 'w-6 bg-signal' : 'w-1.5 bg-white/35 group-hover:w-3 group-hover:bg-white'
             }`}
           />
         </button>

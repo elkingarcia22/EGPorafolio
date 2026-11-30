@@ -14,7 +14,7 @@ const BUILD = { node: 0.16, segment: 0.24 }
 /** Color de la señal: del azul eléctrico al rosa de los impulsos, a lo largo de la fibra */
 const SIGNAL = { from: 'var(--signal)', to: 'var(--spark)' }
 /** Cuánto tarda el impulso en recorrer un tramo al cambiar de etapa (s) */
-const TRAVEL_S = 0.75
+const TRAVEL_S = 1.05
 
 interface Point {
   x: number
@@ -171,7 +171,7 @@ export function ProcessPath({ labels, active, onSelect, build, onBuilt, autoplay
     <div ref={rootRef} className="relative h-[clamp(6rem,4.5rem+5vw,10rem)] w-full">
       {/* Lo que se acerca y se desplaza para enfocar la neurona activa */}
       <div
-        className="absolute inset-0 transition-transform duration-[900ms] ease-expo motion-reduce:transition-none"
+        className="absolute inset-0 transition-transform duration-[1100ms] ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
         style={{ transform: focusTransform }}
       >
       <svg viewBox={`0 0 ${size.w} ${size.h}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
@@ -266,8 +266,8 @@ export function ProcessPath({ labels, active, onSelect, build, onBuilt, autoplay
                     current
                       ? `${zoom > 1 ? 'scale-150' : 'scale-[2.2]'} bg-white shadow-[0_0_0_4px_rgb(var(--signal)/0.25),0_0_16px_4px_rgb(var(--signal)/0.65),0_0_30px_8px_rgb(var(--spark)/0.25)]`
                       : on
-                        ? 'scale-100 bg-white/90 shadow-[0_0_10px_2px_rgb(var(--signal)/0.45)]'
-                        : 'scale-75 bg-white/35 group-hover:scale-100 group-hover:bg-white/70'
+                        ? 'scale-100 bg-white/90 shadow-[0_0_10px_2px_rgb(var(--signal)/0.45)] group-hover:scale-125'
+                        : 'scale-75 bg-white/35 group-hover:scale-125 group-hover:bg-white group-hover:shadow-[0_0_12px_2px_rgb(var(--signal)/0.6)]'
                   }`}
                 />
               </button>

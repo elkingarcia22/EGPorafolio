@@ -239,7 +239,7 @@ export function Agent({ projects }: { projects: readonly Project[] }) {
                     data-ag-starter
                     onClick={() => ask(t(s.q))}
                     disabled={busy}
-                    className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-left text-xs text-paper/80 transition-[border-color,background-color,color] duration-300 hover:border-white/40 hover:bg-white/10 hover:text-paper disabled:opacity-40"
+                    className="btn-ghost btn-ghost--light rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-left text-xs text-paper/80 transition-[border-color,background-color,color,box-shadow] duration-300 disabled:opacity-40"
                   >
                     {t(s.q)}
                   </button>

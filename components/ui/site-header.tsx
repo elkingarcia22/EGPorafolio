@@ -271,7 +271,7 @@ export function SiteHeader() {
             aria-expanded={a11yOpen}
             aria-label={t(COPY.a11y.open)}
             onClick={() => setA11yOpen((v) => !v)}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] transition-[border-color,background-color,box-shadow] duration-300 hover:border-white/50 hover:bg-white/10 hover:shadow-[0_0_18px_rgb(var(--signal)/0.4)]"
+            className="btn-ghost flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] transition-[border-color,background-color,color,box-shadow] duration-300"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <circle cx="12" cy="4.5" r="1.8" />

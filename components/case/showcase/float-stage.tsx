@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/motion'
-import { isPortrait, ShowcaseFrame, stageHeight, StageGlow, type StageProps } from './shared'
+import { isPortrait, ShowcaseFrame, stageBoxHeight, StageGlow, type StageProps } from './shared'
 
 /**
  * Dónde flota cada pantalla secundaria (escritorio): posición, ancho (apaisada / de teléfono),
@@ -28,7 +28,7 @@ const POINTER_TILT = 5
  * distinta profundidad. Con el scroll el conjunto se endereza y cada una se mueve a su ritmo; en
  * escritorio también se inclina hacia el puntero.
  */
-export function FloatStage({ screens, narrow, reducedMotion }: StageProps) {
+export function FloatStage({ screens, narrow, reducedMotion, height, lazy = false }: StageProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const rigRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<HTMLDivElement>(null)
@@ -74,12 +74,12 @@ export function FloatStage({ screens, narrow, reducedMotion }: StageProps) {
 
   const mainPortrait = isPortrait(main)
   return (
-    <div ref={rootRef} className="relative mx-auto [perspective:2200px]" style={{ height: stageHeight(narrow) }}>
+    <div ref={rootRef} className="relative mx-auto [perspective:2200px]" style={{ height: stageBoxHeight({ narrow, height }) }}>
       <StageGlow />
       <div ref={rigRef} className="absolute inset-0 [transform-style:preserve-3d]" style={reducedMotion ? { transform: `rotateX(${TILT.to.x}deg) rotateY(${TILT.to.y}deg)` } : undefined}>
         <div ref={tiltRef} className="absolute inset-0 [transform-style:preserve-3d]">
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ width: mainPortrait ? (narrow ? '44%' : '24%') : narrow ? '88%' : '64%' }}>
-            <ShowcaseFrame screen={main} priority />
+            <ShowcaseFrame screen={main} priority={!lazy} />
           </div>
           {floating.map((screen, i) => {
             const slot = slots[i]

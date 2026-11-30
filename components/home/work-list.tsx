@@ -186,7 +186,7 @@ function OrbitArrow({ label, onClick, direction }: { label: string; onClick: () 
       data-info-btn
       aria-label={label}
       onClick={onClick}
-      className="group grid h-11 w-11 place-items-center rounded-full border border-fg/15 transition-[border-color,background-color] duration-500 ease-expo hover:border-fg/40 hover:bg-fg/5 active:scale-90"
+      className="btn-ghost group grid h-11 w-11 place-items-center rounded-full border border-fg/15 transition-[border-color,background-color,color,box-shadow] duration-500 ease-expo"
     >
       {/* La flecha se adelanta hacia donde gira la órbita */}
       <span aria-hidden="true" className={`transition-transform duration-500 ease-expo ${direction < 0 ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`}>

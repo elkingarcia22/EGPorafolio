@@ -228,7 +228,7 @@ export function ClipperSketches() {
                     aria-current={current ? 'step' : undefined}
                     aria-label={t(b.title)}
                     title={t(b.title)}
-                    className={`block rounded-full transition-all duration-500 ease-expo ${current ? 'h-3 w-3' : 'h-2 w-2 border border-white/40 bg-[rgb(var(--void))] hover:border-white'}`}
+                    className={`block rounded-full transition-all duration-500 ease-expo ${current ? 'h-3 w-3' : 'h-2 w-2 border border-white/40 bg-[rgb(var(--void))] hover:scale-150 hover:border-white hover:bg-white/70'}`}
                     style={current ? { background: GOLD, boxShadow: `0 0 12px 2px ${GOLD}b3` } : undefined}
                   />
                 </li>

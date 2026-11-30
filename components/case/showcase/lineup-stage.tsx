@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { isPortrait, ShowcaseFrame, stageHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
+import { isPortrait, ShowcaseFrame, stageBoxHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
 
 /**
  * Dónde se para cada dispositivo sobre el piso: la web al centro, la tableta detrás a un lado y
@@ -16,7 +16,7 @@ const SPOTS = {
  * Los dispositivos en fila (Reserva): la reserva en la web, la tableta del local y los teléfonos,
  * que suben uno tras otro con el scroll y se paran juntos sobre el mismo piso.
  */
-export function LineupStage({ screens, narrow, reducedMotion }: StageProps) {
+export function LineupStage({ screens, narrow, reducedMotion, height, lazy = false }: StageProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const spots = narrow ? SPOTS.narrow : SPOTS.wide
   const [main, ...rest] = screens
@@ -41,13 +41,13 @@ export function LineupStage({ screens, narrow, reducedMotion }: StageProps) {
   )
 
   return (
-    <div ref={rootRef} className="relative mx-auto [perspective:1800px]" style={{ height: stageHeight(narrow) }}>
+    <div ref={rootRef} className="relative mx-auto [perspective:1800px]" style={{ height: stageBoxHeight({ narrow, height }) }}>
       <StageGlow />
       {items.map(({ screen, spot }) => {
         const { z, ...pos } = spot
         return (
           <div key={screen.src} data-lineup-item className="absolute" style={{ ...pos, zIndex: z }}>
-            <ShowcaseFrame screen={screen} priority={screen === main} />
+            <ShowcaseFrame screen={screen} priority={!lazy && screen === main} />
           </div>
         )
       })}

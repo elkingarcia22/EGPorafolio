@@ -57,7 +57,7 @@ export function NextProject({ project }: { project: Project }) {
         {/* Entrar: el mismo botón redondo del menú de proyectos */}
         <span
           aria-hidden="true"
-          className="mt-8 grid h-12 w-12 place-items-center rounded-full border border-white/15 text-lg transition-[transform,border-color,background-color] duration-500 ease-expo group-hover:rotate-45 group-hover:border-white/40 group-hover:bg-white/[0.06]"
+          className="btn-ghost-dot mt-8 grid h-12 w-12 place-items-center rounded-full border border-white/15 text-lg transition-[transform,border-color,background-color,color,box-shadow] duration-500 ease-expo group-hover:rotate-45"
         >
           ↗
         </span>

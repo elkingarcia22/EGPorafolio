@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { gsap } from '@/lib/motion'
-import { ShowcaseFrame, stageHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
+import { ShowcaseFrame, stageBoxHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
 
 /** Cuánto se abre el abanico: giro de las de los lados (grados), cuánto se apartan y cuánto sube la de atrás (% de su ancho/alto) */
 const SPREAD = { wide: { rot: 15, x: 36, back: -18 }, narrow: { rot: 9, x: 22, back: -12 } }
@@ -11,7 +11,7 @@ const SPREAD = { wide: { rot: 15, x: 36, back: -18 }, narrow: { rot: 9, x: 22, b
  * Abanico (Encuestas): las pantallas llegan apiladas como un mazo y, con el scroll, se abren en
  * abanico desde abajo; la principal queda al frente, al centro.
  */
-export function FanStage({ screens, narrow, reducedMotion }: StageProps) {
+export function FanStage({ screens, narrow, reducedMotion, height, lazy = false }: StageProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const [main, ...rest] = screens
   // De atrás hacia adelante: la de atrás, la de la izquierda, la de la derecha y, al frente, la principal.
@@ -35,11 +35,11 @@ export function FanStage({ screens, narrow, reducedMotion }: StageProps) {
   )
 
   return (
-    <div ref={rootRef} className="relative mx-auto" style={{ height: stageHeight(narrow) }}>
+    <div ref={rootRef} className="relative mx-auto" style={{ height: stageBoxHeight({ narrow, height }) }}>
       <StageGlow />
       {cards.map((screen, i) => (
         <div key={screen.src} data-fan-card className="absolute left-1/2 top-1/2" style={{ width: narrow ? '74%' : '50%', zIndex: i + 1 }}>
-          <ShowcaseFrame screen={screen} priority={screen === main} />
+          <ShowcaseFrame screen={screen} priority={!lazy && screen === main} />
         </div>
       ))}
     </div>

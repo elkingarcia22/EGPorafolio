@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import { gsap } from '@/lib/motion'
 import { useLocale } from '@/lib/i18n'
-import { stageHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
+import { stageBoxHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
 
 /**
  * Dónde está cada cita en la captura de la agenda (cal-color-service.webp, 2000×1250): columna del
@@ -45,7 +45,7 @@ const BOARD = { from: { x: 42, z: -10, scale: 0.9 }, to: { x: 12, z: -3, scale: 
  * scroll cada cita llega desde el espacio, girando, y cae justo en su horario. Al terminar la
  * agenda se enciende entera. Cada cita es un recorte de la misma captura: encaja exacta.
  */
-export function CalendarStage({ screens, narrow, reducedMotion }: StageProps) {
+export function CalendarStage({ screens, narrow, reducedMotion, height }: StageProps) {
   const { t } = useLocale()
   const rootRef = useRef<HTMLDivElement>(null)
   const screen = screens[0]
@@ -70,7 +70,7 @@ export function CalendarStage({ screens, narrow, reducedMotion }: StageProps) {
   )
 
   return (
-    <div ref={rootRef} className="relative mx-auto [perspective:2200px]" style={{ height: stageHeight(narrow) }}>
+    <div ref={rootRef} className="relative mx-auto [perspective:2200px]" style={{ height: stageBoxHeight({ narrow, height }) }}>
       <StageGlow />
       <div data-cal-board className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]" style={{ width: narrow ? '100%' : '90%', aspectRatio: `${screen.w} / ${screen.h}` }}>
         {/* La agenda del día, apagada hasta que llegan sus citas */}

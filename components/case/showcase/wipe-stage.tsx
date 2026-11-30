@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { ShowcaseFrame, stageHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
+import { ShowcaseFrame, stageBoxHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
 
 /** Proporción de la pantalla donde se cambian los temas */
 const ASPECT = '16 / 10'
@@ -10,7 +10,7 @@ const ASPECT = '16 / 10'
  * Cortina de temas (Thema): una sola pantalla en la que, con el scroll, una línea de luz barre de
  * derecha a izquierda y deja ver el tema siguiente, uno tras otro, hasta volver al principal.
  */
-export function WipeStage({ screens, narrow, reducedMotion }: StageProps) {
+export function WipeStage({ screens, narrow, reducedMotion, height, lazy = false }: StageProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   // Se empieza por las secundarias y la principal es la última en aparecer (queda a la vista).
   const [main, ...rest] = screens
@@ -34,12 +34,12 @@ export function WipeStage({ screens, narrow, reducedMotion }: StageProps) {
   )
 
   return (
-    <div ref={rootRef} className="relative mx-auto grid place-items-center [perspective:2000px]" style={{ height: stageHeight(narrow) }}>
+    <div ref={rootRef} className="relative mx-auto grid place-items-center [perspective:2000px]" style={{ height: stageBoxHeight({ narrow, height }) }}>
       <StageGlow />
       <div data-wipe-frame className="relative" style={{ width: narrow ? '94%' : '76%', aspectRatio: ASPECT }}>
         {sequence.map((screen, i) => (
           <div key={screen.src} data-wipe-layer className="absolute inset-0" style={i > 0 ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}>
-            <ShowcaseFrame screen={screen} cover priority={screen === main} sizes="(max-width: 767px) 94vw, 76vw" />
+            <ShowcaseFrame screen={screen} cover priority={!lazy && screen === main} sizes="(max-width: 767px) 94vw, 76vw" />
           </div>
         ))}
         {/* La línea de luz que va dejando ver el tema siguiente */}

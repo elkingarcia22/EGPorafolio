@@ -113,7 +113,7 @@ export function AppGallery() {
   const cardH = cardW / RATIO
   /** Cuánto se corre cada vecina hacia el costado */
   const shift = cardW * (narrow ? 0.42 : 0.5)
-  const arrow = 'absolute top-1/2 z-[60] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0b0d16]/70 text-paper/80 backdrop-blur transition-all duration-300 hover:scale-105 hover:border-white/50 hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal'
+  const arrow = 'btn-ghost btn-ghost--light absolute top-1/2 z-[60] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-[#0b0d16]/70 text-paper/80 backdrop-blur transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal'
 
   return (
     <div ref={rootRef} className="relative">

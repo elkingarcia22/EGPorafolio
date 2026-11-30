@@ -36,7 +36,7 @@ export function BackToTop() {
       aria-label={t(COPY.backToTop.aria)}
       tabIndex={isVisible ? 0 : -1}
       aria-hidden={!isVisible}
-      className={`group fixed bottom-6 right-[var(--gutter)] z-40 flex items-center gap-2 rounded-full border border-fg/20 bg-bg/80 py-2.5 pl-3.5 pr-4 text-fg shadow-lg backdrop-blur-md transition-[opacity,transform,border-color] duration-300 hover:border-fg/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg ${
+      className={`btn-ghost group fixed bottom-6 right-[var(--gutter)] z-40 flex items-center gap-2 rounded-full border border-fg/20 bg-bg/80 py-2.5 pl-3.5 pr-4 text-fg shadow-lg backdrop-blur-md transition-[opacity,transform,border-color,background-color,color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg ${
         isVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >

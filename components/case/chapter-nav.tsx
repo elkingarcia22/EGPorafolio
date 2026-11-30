@@ -81,7 +81,7 @@ export function ChapterNav({ chapters, label, back = TO_PROJECTS }: ChapterNavPr
         <TransitionLink
           href={back.href}
           transitionLabel={t(back.label)}
-          className="group mb-10 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md transition-colors duration-300 hover:border-white/30"
+          className="btn-ghost btn-ghost--light group mb-10 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md transition-[border-color,background-color,color,box-shadow] duration-300"
         >
           <span className="transition-transform duration-500 ease-expo group-hover:-translate-x-1" aria-hidden="true">←</span>
           <span className="mono-label opacity-70 group-hover:opacity-100">{t(back.label)}</span>
@@ -110,12 +110,12 @@ export function ChapterNav({ chapters, label, back = TO_PROJECTS }: ChapterNavPr
                   >
                     {/* Nodo: apagado, ya recorrido o encendido (con su anillo que late) */}
                     <span data-nav-node className="relative grid h-[11px] w-[11px] shrink-0 place-items-center" aria-hidden="true">
-                      <span className="absolute inset-0 rounded-full border border-white/30 bg-void transition-all duration-500 ease-expo group-data-[state=past]/node:border-white/50 group-data-[state=past]/node:bg-white/50 group-data-[state=active]/node:scale-125 group-data-[state=active]/node:border-signal group-data-[state=active]/node:bg-signal group-data-[state=active]/node:shadow-[0_0_0_5px_rgb(var(--signal)/0.18),0_0_18px_3px_rgb(var(--signal)/0.7)] group-hover/node:border-white/80" />
+                      <span className="absolute inset-0 rounded-full border border-white/30 bg-void transition-all duration-500 ease-expo group-data-[state=past]/node:border-white/50 group-data-[state=past]/node:bg-white/50 group-data-[state=active]/node:scale-125 group-data-[state=active]/node:border-signal group-data-[state=active]/node:bg-signal group-data-[state=active]/node:shadow-[0_0_0_5px_rgb(var(--signal)/0.18),0_0_18px_3px_rgb(var(--signal)/0.7)] group-hover/node:scale-150 group-hover/node:border-white group-hover/node:shadow-[0_0_0_4px_rgb(var(--signal)/0.2),0_0_14px_2px_rgb(var(--signal)/0.6)]" />
                       <span className="absolute inset-[-6px] rounded-full border border-signal/60 opacity-0 group-data-[state=active]/node:animate-[nav-node-ping_2.4s_cubic-bezier(0,0,.2,1)_infinite]" />
                     </span>
-                    <span className="mono-label tabular-nums opacity-40 transition-opacity duration-300 group-hover/node:opacity-80 group-data-[state=active]/node:opacity-100">{c.index}</span>
+                    <span className="mono-label tabular-nums opacity-40 transition-opacity duration-300 group-hover/node:opacity-100 group-data-[state=active]/node:opacity-100">{c.index}</span>
                     {/* Solo el capítulo en lectura muestra su nombre; los demás, al pasar el cursor */}
-                    <span className="brand-title -translate-x-2 whitespace-nowrap text-[11px] opacity-0 transition-all duration-500 ease-expo group-hover/node:translate-x-0 group-hover/node:opacity-60 group-data-[state=active]/node:translate-x-0 group-data-[state=active]/node:opacity-100">
+                    <span className="brand-title -translate-x-2 whitespace-nowrap text-[11px] opacity-0 transition-all duration-500 ease-expo group-hover/node:translate-x-0 group-hover/node:opacity-90 group-data-[state=active]/node:translate-x-0 group-data-[state=active]/node:opacity-100">
                       {c.title}
                     </span>
                   </a>

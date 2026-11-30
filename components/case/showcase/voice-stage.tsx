@@ -7,7 +7,7 @@ import { CLIPPER_CASE } from '@/lib/content/cases/barberlytics/clipper-case'
 import { ClipperOrb } from '../barberlytics/clipper-orb'
 import { AI } from '../barberlytics/clipper/clp-kit'
 import { VoiceWaves, type WaveState } from '../barberlytics/clipper/clp-voice-waves'
-import { ShowcaseFrame, stageHeight, type StageProps } from './shared'
+import { ShowcaseFrame, stageBoxHeight, type StageProps } from './shared'
 
 const VOICE = CLIPPER_CASE.voice
 const GRADIENT = `linear-gradient(90deg,${AI.join(',')})`
@@ -47,7 +47,7 @@ const span = (p: number, [a, b]: readonly [number, number]) => Math.min(1, Math.
  * con las palabras que se encienden a medida que habla: saluda, el cliente pide su cita y Clipper
  * responde. Al llegar a esta parte habla solo, con su voz real; sin sonido, la conversación sigue al scroll.
  */
-export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
+export function VoiceStage({ screens, narrow, reducedMotion, height }: StageProps) {
   const { t, locale } = useLocale()
   const rootRef = useRef<HTMLDivElement>(null)
   const greeting = t(VOICE.greeting)
@@ -259,7 +259,7 @@ export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
   const text = talk.line === 'reply' ? reply : greeting
   return (
     // Arriba deja sitio a las ondas, que son más anchas y altas que el orbe: así no tapan la etiqueta
-    <div ref={rootRef} className="relative mx-auto flex flex-col items-center justify-center pt-[clamp(4rem,2.5rem+5vw,6rem)]" style={{ minHeight: stageHeight(narrow) }}>
+    <div ref={rootRef} className="relative mx-auto flex flex-col items-center justify-center pt-[clamp(4rem,2.5rem+5vw,6rem)]" style={{ minHeight: stageBoxHeight({ narrow, height }) }}>
       {/* De fondo, a los lados, Clipper en el teléfono (escritorio) */}
       {!narrow &&
         phones.map((screen, i) => (

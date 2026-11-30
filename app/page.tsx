@@ -2,7 +2,7 @@ import { Hero } from '@/components/home/hero'
 import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { Manifesto } from '@/components/home/manifesto'
 import { ProcessFlow } from '@/components/home/process-flow'
-import { WorkList } from '@/components/home/work-list'
+import { WorkCards } from '@/components/home/work-cards'
 import { SectionFiber } from '@/components/home/section-fiber'
 import { ConvergeFibers } from '@/components/home/converge-fibers'
 import { Trajectory } from '@/components/home/trajectory'
@@ -31,7 +31,7 @@ export default async function HomePage() {
       <SectionFiber id="enfoque" narrowFromBelow="curve">
         <Manifesto />
         <SectionFiber id="proyectos" side="right" narrowFromBelow="curve">
-          <WorkList projects={projects} />
+          <WorkCards projects={projects} />
           <SectionFiber id="proceso" side="right" narrowFromBelow="curve">
             <ProcessFlow />
             <SectionFiber id="trayectoria" side="down" narrowFromBelow="curve" narrowOnly>

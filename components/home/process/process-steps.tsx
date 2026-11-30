@@ -42,20 +42,21 @@ export function ProcessSteps({ labels, active, onSelect, label }: ProcessStepsPr
                 className="group flex flex-col items-center gap-2.5 rounded-md px-1 pb-1 outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--signal))] focus-visible:ring-offset-4 focus-visible:ring-offset-[rgb(var(--void))]"
               >
                 <span className="relative grid h-[15px] w-[15px] place-items-center" aria-hidden="true">
-                  {current && <span className="absolute inset-[-7px] rounded-full bg-[rgb(var(--signal)/0.22)]" />}
+                  {/* El halo: fijo en la etapa actual; en las demás aparece al pasar el cursor */}
+                  <span className={`absolute inset-[-7px] rounded-full bg-[rgb(var(--signal)/0.22)] transition-[opacity,transform] duration-300 ease-expo ${current ? 'opacity-100' : 'scale-50 opacity-0 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100'}`} />
                   <span
                     className={`relative rounded-full border transition-all duration-300 ease-expo ${
                       current
                         ? 'h-[15px] w-[15px] border-white bg-white shadow-[0_0_14px_3px_rgb(var(--signal)/0.75)]'
                         : passed
-                          ? 'h-2.5 w-2.5 border-white/70 bg-[rgb(var(--signal))] group-hover:scale-125'
-                          : 'h-2.5 w-2.5 border-white/40 bg-[rgb(var(--void))] group-hover:scale-125 group-hover:border-white/80'
+                          ? 'h-2.5 w-2.5 border-white/70 bg-[rgb(var(--signal))] group-hover:scale-150 group-hover:border-white group-hover:shadow-[0_0_12px_2px_rgb(var(--signal)/0.7)]'
+                          : 'h-2.5 w-2.5 border-white/40 bg-[rgb(var(--void))] group-hover:scale-150 group-hover:border-white group-hover:bg-white/80 group-hover:shadow-[0_0_12px_2px_rgb(var(--signal)/0.7)]'
                     }`}
                   />
                 </span>
-                <span className="font-mono text-[10px] tabular-nums tracking-[0.14em] text-paper/40">{pad(i + 1)}</span>
+                <span className="font-mono text-[10px] tabular-nums tracking-[0.14em] text-paper/40 transition-colors duration-300 group-hover:text-paper/80">{pad(i + 1)}</span>
                 <span
-                  className={`whitespace-nowrap text-xs transition-colors duration-300 ${current ? 'text-paper' : 'text-paper/50 group-hover:text-paper/85'}`}
+                  className={`whitespace-nowrap text-xs transition-colors duration-300 ${current ? 'text-paper' : 'text-paper/50 group-hover:text-paper'}`}
                 >
                   {name}
                 </span>

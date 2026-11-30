@@ -106,7 +106,7 @@ export function EncOrbitChain() {
       {/* Los pasos, para volver a uno */}
       <div className="mt-10 flex justify-center gap-2">
         {Array.from({ length: STEPS }, (_, i) => (
-          <button key={i} type="button" onClick={() => go(i)} aria-label={`${t({ es: 'Paso', en: 'Step' })} ${i + 1}`} className={`h-1.5 rounded-full transition-all duration-500 ${i === step ? 'w-8 bg-signal' : 'w-1.5 bg-white/25 hover:bg-white/50'}`} />
+          <button key={i} type="button" onClick={() => go(i)} aria-label={`${t({ es: 'Paso', en: 'Step' })} ${i + 1}`} className={`h-1.5 rounded-full transition-all duration-500 ${i === step ? 'w-8 bg-signal' : 'w-1.5 bg-white/25 hover:w-3 hover:bg-white/80'}`} />
         ))}
       </div>
 

@@ -37,7 +37,7 @@ const isTyping = (target: EventTarget | null): boolean =>
     target.closest("[role='combobox'], [role='listbox'], [role='menu']") !== null)
 
 const ICON_BTN =
-  'inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/15 text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:pointer-events-none disabled:opacity-35'
+  'btn-ghost btn-ghost--light inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/15 text-white/80 transition-[border-color,background-color,color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:pointer-events-none disabled:opacity-35'
 
 function Chevron({ dir }: { dir: 'left' | 'right' }) {
   return (

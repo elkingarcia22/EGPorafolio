@@ -17,7 +17,14 @@ export interface StageProps {
   screens: readonly ShowcaseScreen[]
   narrow: boolean
   reducedMotion: boolean
+  /** Alto propio (p. ej. dentro de una tarjeta del inicio); por defecto el de la vitrina del caso */
+  height?: string
+  /** Sin prioridad de carga: las pantallas bajan cuando se acercan (p. ej. en el inicio) */
+  lazy?: boolean
 }
+
+/** El alto del escenario de un diseño: el propio si lo trae, o el de la vitrina */
+export const stageBoxHeight = ({ narrow, height }: Pick<StageProps, 'narrow' | 'height'>): string => height ?? stageHeight(narrow)
 
 interface FrameProps {
   screen: ShowcaseScreen

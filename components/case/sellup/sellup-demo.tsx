@@ -47,7 +47,7 @@ export function SellUpDemo() {
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.04] py-2.5 pl-3 pr-5 text-sm text-paper/85 transition-colors duration-300 hover:border-white/40 hover:text-paper"
+          className="btn-ghost btn-ghost--light inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.04] py-2.5 pl-3 pr-5 text-sm text-paper/85 transition-[border-color,background-color,color,box-shadow] duration-300"
         >
           <ContactIcon name="whatsapp" className="h-5 w-5" />
           {t({ es: 'Escribirme por WhatsApp', en: 'Message me on WhatsApp' })}

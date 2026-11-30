@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { ShowcaseFrame, stageHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
+import { ShowcaseFrame, stageBoxHeight, StageGlow, useStageTimeline, type StageProps } from './shared'
 
 /** Separación entre capas al llegar y ya abiertas (px) */
 const GAP = { wide: { from: 10, to: 120 }, narrow: { from: 6, to: 64 } }
@@ -14,7 +14,7 @@ const ISO = { tilt: 56, turn: { from: -42, to: -32 } }
  * Capas que se separan (SellUp): las pantallas apiladas en vista isométrica, como un plano por
  * pisos; con el scroll se abren hacia arriba, la principal en lo más alto.
  */
-export function LayersStage({ screens, narrow, reducedMotion }: StageProps) {
+export function LayersStage({ screens, narrow, reducedMotion, height, lazy = false }: StageProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   // De abajo hacia arriba: la principal queda arriba del todo.
   const layers = [...screens].reverse()
@@ -34,7 +34,7 @@ export function LayersStage({ screens, narrow, reducedMotion }: StageProps) {
   )
 
   return (
-    <div ref={rootRef} className="relative mx-auto [perspective:2400px]" style={{ height: stageHeight(narrow) }}>
+    <div ref={rootRef} className="relative mx-auto [perspective:2400px]" style={{ height: stageBoxHeight({ narrow, height }) }}>
       <StageGlow />
       {/* Al abrirse, las capas crecen hacia arriba: el conjunto baja lo mismo para quedar centrado
           y no tapar la etiqueta de arriba */}
@@ -46,7 +46,7 @@ export function LayersStage({ screens, narrow, reducedMotion }: StageProps) {
         >
           {layers.map((screen, i) => (
             <div key={screen.src} data-layer className="absolute inset-0" style={{ transform: `translateZ(${i * gap.to}px)` }}>
-              <ShowcaseFrame screen={screen} cover priority={i === layers.length - 1} className={i < layers.length - 1 ? 'opacity-90' : ''} />
+              <ShowcaseFrame screen={screen} cover priority={!lazy && i === layers.length - 1} className={i < layers.length - 1 ? 'opacity-90' : ''} />
             </div>
           ))}
         </div>

@@ -343,7 +343,7 @@ function SketchWall() {
                 aria-current={i === active && !overview ? 'step' : undefined}
                 aria-label={t(b.title)}
                 title={t(b.title)}
-                className={`block rounded-full transition-all duration-500 ease-expo ${i === active && !overview ? 'h-3 w-3 bg-signal shadow-[0_0_12px_2px_rgb(var(--signal)/0.7)]' : 'h-2 w-2 border border-white/40 bg-void hover:border-white'}`}
+                className={`block rounded-full transition-all duration-500 ease-expo ${i === active && !overview ? 'h-3 w-3 bg-signal shadow-[0_0_12px_2px_rgb(var(--signal)/0.7)]' : 'h-2 w-2 border border-white/40 bg-void hover:scale-150 hover:border-white hover:bg-white/70'}`}
               />
             </li>
           ))}

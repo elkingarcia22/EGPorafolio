@@ -352,6 +352,32 @@ html[data-motion='reduced'] [style*='node-link'], html[data-motion='reduced'] [s
   .showcase-float { animation: none; }
 }
 
+/* ───────── Botón secundario ─────────
+   Borde fino; al pasar el cursor (o con el foco) se llena del color del texto de la sección (blanco
+   sobre oscuro), como el principal «Ver caso». `.btn-ghost` es el botón entero; `.btn-ghost-dot` es
+   el círculo de la flecha dentro de un enlace o botón más grande, y se llena al pasar sobre ese.
+   `.btn-ghost--light`: siempre blanco (paneles y visores que son oscuros en cualquier sección). */
+@layer components {
+  .btn-ghost,
+  .btn-ghost-dot {
+    --ghost-fill: var(--fg);
+    --ghost-ink: var(--bg);
+  }
+  .btn-ghost--light {
+    --ghost-fill: var(--paper);
+    --ghost-ink: var(--void);
+  }
+  .btn-ghost:is(:hover, :focus-visible):not(:disabled),
+  :is(a, button):is(:hover, :focus-visible) .btn-ghost-dot {
+    background-color: rgb(var(--ghost-fill));
+    border-color: rgb(var(--ghost-fill));
+    color: rgb(var(--ghost-ink));
+    box-shadow: 0 0 26px -6px rgb(var(--ghost-fill) / 0.55);
+  }
+  /* `scale` (no `transform`): así no pisa el translate con que se posicionan algunas flechas */
+  .btn-ghost:active:not(:disabled) { scale: 0.94; }
+}
+
 /* Enlaces del menú principal: al pasar el cursor (o con el foco, o con su panel abierto) una
    línea de la señal crece debajo, para que se lea que se pueden tocar */
 .nav-link { position: relative; }

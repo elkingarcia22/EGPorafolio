@@ -62,6 +62,8 @@ function nearestSectionNode(): Element | null {
 export function sourcePoint(trigger?: Element | null): Source {
   const candidates = [
     trigger?.closest('[data-transition-source]'),
+    // Una tarjeta que lleva su propio nodo de salida dentro (p. ej. la marca del proyecto)
+    trigger?.querySelector('[data-transition-source]'),
     trigger?.closest('section, [data-section-tone]')?.querySelector('[data-transition-source][aria-current="true"]'),
     trigger?.closest('section, [data-section-tone]')?.querySelector('[data-section-node]'),
     document.querySelector('[data-transition-source="page"]'),

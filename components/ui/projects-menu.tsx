@@ -139,7 +139,7 @@ export function ProjectsMenu({ onWorkClick }: ProjectsMenuProps) {
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-sm opacity-50 transition-[transform,opacity,border-color] duration-500 ease-expo group-hover:border-white/30 group-hover:opacity-100 ${hasParts ? '' : 'group-hover:rotate-45'}`}
+                    className={`btn-ghost-dot btn-ghost--light grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-sm opacity-50 transition-[transform,opacity,border-color,background-color,color,box-shadow] duration-500 ease-expo group-hover:opacity-100 group-focus-visible:opacity-100 ${hasParts ? '' : 'group-hover:rotate-45'}`}
                   >
                     {hasParts ? '→' : '↗'}
                   </span>
