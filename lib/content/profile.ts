@@ -52,7 +52,7 @@ export const PROFILE = {
   phone: '573202172738',
   phoneDisplay: '+57 320 217 2738',
   /** URL completa del perfil de LinkedIn; si está vacía, no se muestra */
-  linkedin: 'https://www.linkedin.com/in/elikingarciaux',
+  linkedin: 'https://www.linkedin.com/in/elkingarcia-design',
   location: { es: 'Bogotá, Colombia', en: 'Bogotá, Colombia' } satisfies L,
   role: { es: 'Design Engineer', en: 'Design Engineer' } satisfies L,
   startYear: 2011,
