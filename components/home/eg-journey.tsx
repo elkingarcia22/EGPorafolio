@@ -86,7 +86,11 @@ export function EgJourney({ graph, heroProgress, egProgress, egReveal, formedAt,
     let cleared = true
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Cambiar el tamaño borra el lienzo: si no cambió (en el teléfono, la barra del navegador
+      // avisa «resize» al esconderse aunque este panel mida lo mismo), no se toca y no titila.
+      if (canvas.clientWidth === width && canvas.clientHeight === height && nextDpr === dpr) return
+      dpr = nextDpr
       width = canvas.clientWidth
       height = canvas.clientHeight
       canvas.width = width * dpr

@@ -112,19 +112,33 @@ export function NeuralBackdrop({ className = '' }: { className?: string }) {
       promoted = []
     }
 
+    /** Hay que medir de nuevo el lienzo: se hace al empezar el siguiente cuadro, justo antes de dibujar */
+    let needsResize = false
+
+    /**
+     * Cambiar el tamaño del lienzo lo borra. Por eso se hace dentro del cuadro, antes de dibujar
+     * (si se hiciera al avisar el observador, ese cuadro se pintaría en blanco y el fondo titilaría),
+     * y solo si de verdad cambió.
+     */
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
-      width = canvas.clientWidth
-      height = canvas.clientHeight
+      needsResize = false
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2)
+      const nextWidth = canvas.clientWidth
+      const nextHeight = canvas.clientHeight
+      if (nextWidth === width && nextHeight === height && nextDpr === dpr) return
+      dpr = nextDpr
+      width = nextWidth
+      height = nextHeight
       canvas.width = width * dpr
       canvas.height = height * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      cleared = true
     }
 
     const driftCamera = (time: number): FlightCamera => ({
       x: Math.sin(time * 0.00009) * 1.2,
       y: Math.cos(time * 0.00007) * 0.8,
-      z: DRIFT.base + driftOffset + Math.sin(time * DRIFT.speed) * DRIFT.amplitude + (window.scrollY / Math.max(1, window.innerHeight)) * SCROLL_TRAVEL,
+      z: DRIFT.base + driftOffset + Math.sin(time * DRIFT.speed) * DRIFT.amplitude + (window.scrollY / Math.max(1, height)) * SCROLL_TRAVEL,
       roll: Math.sin(time * 0.00011) * 0.04,
     })
 
@@ -208,6 +222,7 @@ export function NeuralBackdrop({ className = '' }: { className?: string }) {
     }
 
     const loop = (time: number) => {
+      if (needsResize) resize()
       const now = performance.now()
       let camera: FlightCamera
       let center = { ...HOME }
@@ -263,9 +278,12 @@ export function NeuralBackdrop({ className = '' }: { className?: string }) {
     }
 
     resize()
-    // El lienzo vigila su propio tamaño: en el celular la barra del navegador
-    // cambia el alto sin avisar a la ventana, y el destino quedaría desfasado.
-    const sizeObserver = new ResizeObserver(resize)
+    // El lienzo vigila su propio tamaño (girar el teléfono, cambiar la ventana); el cambio se
+    // aplica en el siguiente cuadro. Su alto es el de la pantalla con la barra del navegador
+    // escondida (100lvh), así que al aparecer o esconderse la barra no cambia.
+    const sizeObserver = new ResizeObserver(() => {
+      needsResize = true
+    })
     sizeObserver.observe(canvas)
     frame = requestAnimationFrame(loop)
     return () => {
@@ -275,5 +293,5 @@ export function NeuralBackdrop({ className = '' }: { className?: string }) {
     }
   }, [reducedMotion])
 
-  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 h-full w-full ${className}`} />
+  return <canvas ref={ref} aria-hidden="true" className={`pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100lvh] w-full ${className}`} />
 }

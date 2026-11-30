@@ -43,7 +43,10 @@ function isOverClearSection(): boolean {
   return Array.from(document.querySelectorAll<HTMLElement>('[data-header-clear]')).some((el) => {
     const rect = el.getBoundingClientRect()
     const isUnder = rect.top <= HEADER_PROBE_PX && rect.bottom > HEADER_PROBE_PX
-    const isPinned = rect.bottom >= window.innerHeight - 1
+    // Fijo = su primer hijo (el panel sticky) sigue pegado arriba. No se compara con el alto de la
+    // ventana: en el teléfono cambia al esconderse la barra del navegador y el fondo titilaría.
+    const panel = el.firstElementChild
+    const isPinned = panel ? panel.getBoundingClientRect().top >= -1 : true
     return isUnder && (el.dataset.headerClear !== 'pinned' || isPinned)
   })
 }

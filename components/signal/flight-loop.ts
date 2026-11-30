@@ -137,6 +137,8 @@ export function createFlightLoop(ctx: CanvasRenderingContext2D, { progress, onAn
 
   return {
     resize(w, h, ratio) {
+      // Cambiar el tamaño borra el lienzo: si no cambió, no se toca (evita que titile).
+      if (w === width && h === height && ratio === dpr) return
       width = w
       height = h
       dpr = ratio

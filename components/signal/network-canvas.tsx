@@ -167,7 +167,11 @@ export function NetworkCanvas({
     }
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio, 2)
+      const nextDpr = Math.min(window.devicePixelRatio, 2)
+      // Cambiar el tamaño borra el lienzo: si no cambió (p. ej. solo se movió la barra del
+      // navegador en el teléfono), no se toca.
+      if (wrap.clientWidth === width && wrap.clientHeight === height && nextDpr === dpr) return
+      dpr = nextDpr
       width = wrap.clientWidth
       height = wrap.clientHeight
       canvas.width = width * dpr
