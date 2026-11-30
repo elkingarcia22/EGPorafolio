@@ -106,10 +106,20 @@ interface SectionFiberProps {
   narrowFromBelow?: boolean | 'always' | 'curve'
   /** Solo en el teléfono: en pantallas anchas la fibra no se dibuja (allí la conexión es otra) */
   narrowOnly?: boolean
+  /**
+   * Sale del `data-fiber-from` de este otro nombre (y no del propio): así una fibra nueva parte del
+   * mismo origen que otra, p. ej. de la portada de un caso hasta su vitrina.
+   */
+  from?: string
+  /**
+   * Sale del centro del borde inferior de la pieza de origen (la más grande que no contiene el
+   * destino, p. ej. toda la portada de un caso), en cualquier pantalla: así baja sin cruzar sus textos.
+   */
+  startBelow?: boolean
   children: React.ReactNode
 }
 
-export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrowOnly = false, children }: SectionFiberProps) {
+export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrowOnly = false, from: fromId, startBelow = false, children }: SectionFiberProps) {
   const { reducedMotion } = useA11y()
   const wrapRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
@@ -170,11 +180,21 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrow
       pulse.style.opacity = p >= 0.995 ? '1' : '0'
     }
 
+    /**
+     * El punto de donde sale la fibra. Un `data-fiber-start` tiene prioridad sobre `data-fiber-from`:
+     * permite que otra pieza (p. ej. la vitrina del producto bajo la portada) tome la salida sin tocar
+     * el origen de siempre.
+     */
+    const sourceSelector = () => {
+      if (fromId) return `[data-fiber-from="${fromId}"]`
+      return wrap.querySelector(`[data-fiber-start="${id}"]`) ? `[data-fiber-start="${id}"]` : `[data-fiber-from="${id}"]`
+    }
+
     const narrowQuery = window.matchMedia(NARROW_QUERY)
     /** En el teléfono: el borde inferior de la sección donde nace la fibra (si no contiene el destino) */
     const belowSource = (): number | null => {
       if (!narrowFromBelow || !narrowQuery.matches) return null
-      const source = wrap.querySelector(`[data-fiber-from="${id}"]`)
+      const source = wrap.querySelector(sourceSelector())
       const target = wrap.querySelector(`[data-fiber-to="${id}"]`)
       // El capítulo entero (no una sección anidada dentro de él); si no hay capítulo, la sección.
       const section = source?.closest('[data-chapter]') ?? source?.closest('section')
@@ -185,7 +205,7 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrow
     /** En el teléfono, modo 'curve': el centro del borde inferior de la sección de origen (si no contiene el destino) */
     const belowCenter = (): Point | null => {
       if (narrowFromBelow !== 'curve' || !narrowQuery.matches) return null
-      const source = wrap.querySelector(`[data-fiber-from="${id}"]`)
+      const source = wrap.querySelector(sourceSelector())
       const target = wrap.querySelector(`[data-fiber-to="${id}"]`)
       // La sección entera (no una caja anidada con <section>): la de tono, o el capítulo.
       const section = source?.closest('[data-section-tone]') ?? source?.closest('[data-chapter]') ?? source?.closest('section')
@@ -195,12 +215,27 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrow
       return { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top }
     }
 
+    /** `startBelow`: el centro del borde inferior del bloque más grande que contiene el origen pero no el destino */
+    const outerBottomCenter = (): Point | null => {
+      const source = wrap.querySelector(sourceSelector())
+      const target = wrap.querySelector(`[data-fiber-to="${id}"]`)
+      if (!source || !target) return null
+      let block: Element | null = null
+      for (let el = source.parentElement; el && el !== wrap && !el.contains(target); el = el.parentElement) {
+        if (el.matches('section, header, [data-section-tone], [data-chapter]')) block = el
+      }
+      if (!block) return null
+      const box = wrap.getBoundingClientRect()
+      const r = block.getBoundingClientRect()
+      return { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top }
+    }
+
     /** ¿La curva pasa por encima de un texto, una pantalla o un gráfico? (coordenadas del contenedor) */
     const crossesContent = (d: string, a: Point, b: Point): boolean => {
       drawn.setAttribute('d', d)
       const length = drawn.getTotalLength()
       const box = wrap.getBoundingClientRect()
-      const source = wrap.querySelector(`[data-fiber-from="${id}"]`)
+      const source = wrap.querySelector(sourceSelector())
       const target = wrap.querySelector(`[data-fiber-to="${id}"]`)
       const rects = Array.from(wrap.querySelectorAll(CONTENT_SELECTOR))
         .filter((el) => !svg.contains(el) && !(source && el.contains(source)) && !(target && el.contains(target)))
@@ -221,7 +256,7 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrow
         total = 0
         return
       }
-      const a = centerOf(`[data-fiber-from="${id}"]`, true)
+      const a = centerOf(sourceSelector(), true)
       const b = centerOf(`[data-fiber-to="${id}"]`)
       if (!a || !b) return
       from = a
@@ -237,9 +272,14 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrow
       let d = fiberPath(from, to, text, wrap.clientWidth, side)
       // En el teléfono, si la curva pisa contenido (o siempre, con 'always'): sale por debajo del
       // capítulo de origen y baja recta hasta el nodo de destino.
-      const center = belowCenter()
-      const below = center ? null : belowSource()
-      if (center && center.y < b.y) {
+      const outer = startBelow ? outerBottomCenter() : null
+      const center = outer ? null : belowCenter()
+      const below = outer || center ? null : belowSource()
+      if (outer && outer.y < b.y) {
+        // Del centro de abajo de la pieza de origen, una S hasta el nodo: no cruza sus textos.
+        from = outer
+        d = fiberPath(from, to, text, wrap.clientWidth, 'down')
+      } else if (center && center.y < b.y) {
         // Del centro de abajo de la sección, una S larga hasta el nodo.
         from = center
         d = fiberPath(from, to, text, wrap.clientWidth, 'down')
@@ -313,7 +353,7 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrow
       window.clearTimeout(pending)
       ctx.revert()
     }
-  }, [reducedMotion, id, side, narrowFromBelow, narrowOnly])
+  }, [reducedMotion, id, side, narrowFromBelow, narrowOnly, fromId, startBelow])
 
   return (
     <div ref={wrapRef} className="relative">

@@ -335,6 +335,16 @@ html[data-motion='reduced'] [style*='node-link'], html[data-motion='reduced'] [s
   }
 }
 
+/* Vitrina del producto (ver ProductShowcase): las pantallas secundarias flotan despacio */
+@keyframes showcase-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+.showcase-float { animation: showcase-float 8s ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .showcase-float { animation: none; }
+}
+
 /* Las pantallas de los productos se amplían con un clic (ver ScreenshotZoom) */
 main img[src*='cases'] {
   cursor: zoom-in;

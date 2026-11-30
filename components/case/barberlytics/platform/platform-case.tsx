@@ -6,6 +6,9 @@ import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { ScrollTrigger } from '@/lib/motion'
 import { ChapterRail } from '@/components/case/chapter-rail'
+import { BARBERLYTICS_BACK } from '../shared/back-link'
+import { ProductShowcase } from '@/components/case/product-showcase'
+import { SHOWCASES } from '@/lib/content/showcases'
 import { SectionFiber } from '@/components/home/section-fiber'
 import { CaseLead } from '@/components/case/case-lead'
 import { ToneSection } from '@/components/ui/tone-section'
@@ -180,11 +183,15 @@ export function PlatformCase() {
     <article ref={ref} className="overflow-x-clip">
       {/* La misma red de fondo del inicio, de punta a punta */}
       <NeuralBackdrop />
-      {/* De la etapa «Cobrada» de la portada sale la fibra que baja hasta «Los puntos» */}
-      <SectionFiber id="pl-puntos" side="right">
+      {/* Del pie de la portada (al centro, sin cruzar sus textos) baja una fibra hasta el nodo de la vitrina («00 · El producto») */}
+      <SectionFiber id="pl-producto" from="pl-puntos" side="down" startBelow>
+      {/* Bajo la vitrina del producto, del botón «Conoce cómo se construyó» baja la fibra en curva hasta «Los puntos» */}
+      <SectionFiber id="pl-puntos" side="down">
         <PlatformHero />
+        {/* El producto terminado, antes de contar cómo se hizo */}
+        <ProductShowcase showcase={SHOWCASES.plataforma} fiberTo="pl-producto" fiberFrom="pl-puntos" />
         <div className="px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)]">
-          <ChapterRail chapters={chapters} label={t(PLATFORM_CASE.title)} back={{ href: '/proyectos/barberlytics', label: { es: 'Proyectos de Barberlytics', en: 'Barberlytics projects' } }} />
+          <ChapterRail chapters={chapters} label={t(PLATFORM_CASE.title)} back={BARBERLYTICS_BACK} />
           {/* Del último nudo de «Lo que fallaba» a «Patrones» */}
           <SectionFiber id="pl-patrones" side="right">
           {/* De la última voz (lo que aplauden) a «La idea» */}
@@ -214,6 +221,7 @@ export function PlatformCase() {
           </SectionFiber>
           </SectionFiber>
         </div>
+      </SectionFiber>
       </SectionFiber>
       <ToneSection tone="dark" className="border-t border-fg/15 px-[var(--gutter)] py-[clamp(4rem,3rem+5vw,8rem)]">
         <TransitionLink href="/proyectos/barberlytics" transitionLabel="Barberlytics" className="group block">

@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { Chapter, type ChapterEntry, type ChapterMeta } from '@/components/case/chapter'
 import { ChapterRail } from '@/components/case/chapter-rail'
+import { BARBERLYTICS_BACK } from '../shared/back-link'
+import { ProductShowcase } from '@/components/case/product-showcase'
+import { SHOWCASES } from '@/lib/content/showcases'
 import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { SectionFiber } from '@/components/home/section-fiber'
@@ -109,11 +112,15 @@ export function BookingCase() {
   return (
     <article ref={ref} className="overflow-x-clip" style={{ ['--bk' as string]: ACCENT }}>
       <NeuralBackdrop />
-      {/* Del último nodo del recorrido de la portada (la cita lista) baja la fibra hasta «Los puntos» */}
-      <SectionFiber id="bk-puntos" side="right">
+      {/* Del pie de la portada (al centro, sin cruzar sus textos) baja una fibra hasta el nodo de la vitrina («00 · El producto») */}
+      <SectionFiber id="bk-producto" from="bk-puntos" side="down" startBelow>
+      {/* Bajo la vitrina del producto, del botón «Conoce cómo se construyó» baja la fibra en curva hasta «Los puntos» */}
+      <SectionFiber id="bk-puntos" side="down">
         <BookingHero />
+        {/* El producto terminado, antes de contar cómo se hizo */}
+        <ProductShowcase showcase={SHOWCASES.reserva} fiberTo="bk-producto" fiberFrom="bk-puntos" />
         <div className="px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)]">
-          <ChapterRail chapters={chapters} label={t(BOOKING_CASE.title)} back={{ href: '/proyectos/barberlytics', label: { es: 'Barberlytics', en: 'Barberlytics' } }} />
+          <ChapterRail chapters={chapters} label={t(BOOKING_CASE.title)} back={BARBERLYTICS_BACK} />
           {/* Del final del ritmo de «Los puntos» a «Patrones», por la derecha */}
           <SectionFiber id="bk-patrones" side="right">
             {/* Del primer comportamiento a «La idea», por la izquierda */}
@@ -143,6 +150,7 @@ export function BookingCase() {
             </SectionFiber>
           </SectionFiber>
         </div>
+      </SectionFiber>
       </SectionFiber>
       <BackToHub />
     </article>

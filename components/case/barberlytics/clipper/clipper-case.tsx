@@ -5,11 +5,14 @@ import { Chapter, type ChapterEntry, type ChapterMeta } from '@/components/case/
 import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { ChapterRail } from '@/components/case/chapter-rail'
+import { BARBERLYTICS_BACK } from '../shared/back-link'
+import { ProductShowcase } from '@/components/case/product-showcase'
+import { SHOWCASES } from '@/lib/content/showcases'
 import { SectionFiber } from '@/components/home/section-fiber'
 import { ToneSection } from '@/components/ui/tone-section'
 import { TransitionLink } from '@/components/transition/page-transition'
 import { useA11y } from '@/lib/a11y'
-import { useLocale, type L } from '@/lib/i18n'
+import { useLocale } from '@/lib/i18n'
 import { COPY } from '@/lib/content/copy'
 import { CLIPPER_CASE } from '@/lib/content/cases/barberlytics/clipper-case'
 import { useReveal } from '../use-reveal'
@@ -72,8 +75,6 @@ const CONTENT: Record<ChapterKey, React.ComponentType> = {
   demo: ClipperLiveDemo,
 }
 
-const BACK = { href: '/proyectos/barberlytics', label: { es: 'Proyectos de Barberlytics', en: 'Barberlytics projects' } satisfies L }
-
 /** Caso Clipper: portada, índice fijo, siete capítulos unidos por fibras y la vuelta a Barberlytics. */
 export function ClipperCase() {
   const { t } = useLocale()
@@ -103,11 +104,15 @@ export function ClipperCase() {
   return (
     <article ref={ref} className="overflow-x-clip">
       <NeuralBackdrop />
-      {/* De la herramienta de la portada baja una fibra hasta «Los puntos» */}
-      <SectionFiber id="clp-puntos" side="right">
+      {/* Del pie de la portada (al centro, sin cruzar sus textos) baja una fibra hasta el nodo de la vitrina («00 · El producto») */}
+      <SectionFiber id="clp-producto" from="clp-puntos" side="down" startBelow>
+      {/* Bajo la vitrina del producto, del botón «Conoce cómo se construyó» baja la fibra en curva hasta «Los puntos» */}
+      <SectionFiber id="clp-puntos" side="down">
         <ClipperCover />
+        {/* El producto terminado, antes de contar cómo se hizo */}
+        <ProductShowcase showcase={SHOWCASES.clipper} fiberTo="clp-producto" fiberFrom="clp-puntos" />
         <div className="px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)]">
-          <ChapterRail chapters={chapters} label={t(CLIPPER_CASE.title)} back={BACK} />
+          <ChapterRail chapters={chapters} label={t(CLIPPER_CASE.title)} back={BARBERLYTICS_BACK} />
           {/* Del orbe apagado de «Los puntos» a «Patrones» */}
           <SectionFiber id="clp-patrones" side="left">
             {/* De la frase del dueño a Clipper, a «La idea» */}
@@ -137,6 +142,7 @@ export function ClipperCase() {
             </SectionFiber>
           </SectionFiber>
         </div>
+      </SectionFiber>
       </SectionFiber>
       <ToneSection tone="dark" className="border-t border-fg/15 px-[var(--gutter)] py-[clamp(4rem,3rem+5vw,8rem)]">
         <TransitionLink href="/proyectos/barberlytics" transitionLabel="Barberlytics" className="group block">

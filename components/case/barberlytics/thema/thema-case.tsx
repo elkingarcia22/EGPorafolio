@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { Chapter, type ChapterEntry, type ChapterMeta } from '@/components/case/chapter'
 import { ChapterRail } from '@/components/case/chapter-rail'
+import { BARBERLYTICS_BACK } from '../shared/back-link'
+import { ProductShowcase } from '@/components/case/product-showcase'
+import { SHOWCASES } from '@/lib/content/showcases'
 import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { SectionFiber } from '@/components/home/section-fiber'
@@ -63,14 +66,12 @@ const CONTENT: Record<ChapterKey, React.ComponentType> = {
   demo: ThemaDemo,
 }
 
-const BACK = { href: '/proyectos/barberlytics', label: { es: 'Proyectos de Barberlytics', en: 'Barberlytics projects' } }
-
 /** Al final, el hilo baja hasta el nodo de Barberlytics: de vuelta a los otros proyectos. */
 function BackToBarberlytics() {
   const { t } = useLocale()
   return (
     <ToneSection tone="dark" className="px-[var(--gutter)] pb-[clamp(5rem,3rem+8vw,10rem)] pt-[clamp(3rem,2rem+4vw,6rem)]">
-      <TransitionLink href={BACK.href} transitionLabel="Barberlytics" className="group mx-auto flex max-w-[760px] flex-col items-center text-center outline-none">
+      <TransitionLink href={BARBERLYTICS_BACK.href} transitionLabel="Barberlytics" className="group mx-auto flex max-w-[760px] flex-col items-center text-center outline-none">
         <span aria-hidden="true" className="h-[clamp(4rem,3rem+4vw,7rem)] w-px bg-gradient-to-b from-white/0 via-white/25 to-white/60" />
         <span className="relative mt-2 grid h-20 w-20 place-items-center">
           <span aria-hidden="true" className="absolute inset-[-30%] rounded-full opacity-60 blur-2xl transition-opacity duration-700 group-hover:opacity-100" style={{ background: 'radial-gradient(circle, rgba(217,179,106,0.45), transparent 70%)' }} />
@@ -124,11 +125,15 @@ export function ThemaCase() {
   return (
     <article ref={ref} className="overflow-x-clip">
       <NeuralBackdrop />
-      {/* Del tema que sale en la cinta de la portada baja la fibra hasta «Los puntos» */}
-      <SectionFiber id="th-puntos" side="right">
+      {/* Del pie de la portada (al centro, sin cruzar sus textos) baja una fibra hasta el nodo de la vitrina («00 · El producto») */}
+      <SectionFiber id="th-producto" from="th-puntos" side="down" startBelow>
+      {/* Bajo la vitrina del producto, del botón «Conoce cómo se construyó» baja la fibra en curva hasta «Los puntos» */}
+      <SectionFiber id="th-puntos" side="down">
       <ThemaHero />
+      {/* El producto terminado, antes de contar cómo se hizo */}
+      <ProductShowcase showcase={SHOWCASES.thema} fiberTo="th-producto" fiberFrom="th-puntos" />
       <div className="px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)]">
-        <ChapterRail chapters={chapters} label={t(THEMA_CASE.title)} back={BACK} />
+        <ChapterRail chapters={chapters} label={t(THEMA_CASE.title)} back={BARBERLYTICS_BACK} />
         {/* De la última cifra de «Los puntos» a «Patrones» */}
         <SectionFiber id="th-patrones" side="right">
         {/* De lo prohibido a «La idea» */}
@@ -158,6 +163,7 @@ export function ThemaCase() {
         </SectionFiber>
         </SectionFiber>
       </div>
+      </SectionFiber>
       </SectionFiber>
       <BackToBarberlytics />
     </article>

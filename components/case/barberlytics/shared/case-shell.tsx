@@ -3,6 +3,7 @@
 import { useMemo, useRef } from 'react'
 import { Chapter, type ChapterMeta } from '@/components/case/chapter'
 import { ChapterNav } from '@/components/case/chapter-nav'
+import { BARBERLYTICS_BACK } from './back-link'
 import { ToneSection } from '@/components/ui/tone-section'
 import { TransitionLink } from '@/components/transition/page-transition'
 import { useA11y } from '@/lib/a11y'
@@ -61,7 +62,7 @@ export function CaseShell({ title, hero, content }: CaseShellProps) {
       {/* En tablet el índice se oculta: el contenido usa todo el ancho en vez de apretarse a 9 columnas. */}
       <div className="grid gap-10 px-[var(--gutter)] lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
-          <ChapterNav chapters={chapters} label={title} back={{ href: '/proyectos/barberlytics', label: { es: 'Proyectos de Barberlytics', en: 'Barberlytics projects' } }} />
+          <ChapterNav chapters={chapters} label={title} back={BARBERLYTICS_BACK} />
         </aside>
         <div className="min-w-0 lg:col-span-9">
           {chapters.map((meta) => {

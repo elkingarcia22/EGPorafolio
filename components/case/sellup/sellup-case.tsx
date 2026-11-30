@@ -6,6 +6,8 @@ import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { ScrollTrigger } from '@/lib/motion'
 import { ChapterRail } from '@/components/case/chapter-rail'
+import { ProductShowcase } from '@/components/case/product-showcase'
+import { SHOWCASES } from '@/lib/content/showcases'
 import { SectionFiber } from '@/components/home/section-fiber'
 import { NextProject } from '@/components/case/next-project'
 import { useReveal } from '@/components/case/barberlytics/use-reveal'
@@ -113,9 +115,13 @@ export function SellUpCase({ next }: { next: NextLink }) {
   return (
     <article ref={ref} className="overflow-x-clip">
       <NeuralBackdrop />
-      {/* La cadena de la portada sigue con el scroll y baja, como una fibra, hasta «Los puntos» */}
-      <SectionFiber id="su-puntos" side="right">
+      {/* Del pie de la portada (al centro, sin cruzar sus textos) baja una fibra hasta el nodo de la vitrina («00 · El producto») */}
+      <SectionFiber id="su-producto" from="su-puntos" side="down" startBelow>
+      {/* Bajo la vitrina del producto, del botón «Conoce cómo se construyó» baja la fibra en curva hasta «Los puntos» */}
+      <SectionFiber id="su-puntos" side="down">
       <SellUpHero />
+      {/* El producto terminado, antes de contar cómo se hizo */}
+      <ProductShowcase showcase={SHOWCASES.sellup} fiberTo="su-producto" fiberFrom="su-puntos" />
       <div className="px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)]">
         <ChapterRail chapters={chapters} label={t(SELLUP_CASE.title)} />
         {/* De la empresa elegida entre las 206.000 sale la fibra hasta «Patrones» */}
@@ -147,6 +153,7 @@ export function SellUpCase({ next }: { next: NextLink }) {
         </SectionFiber>
         </SectionFiber>
       </div>
+      </SectionFiber>
       </SectionFiber>
       {nextProject && <NextProject project={nextProject} />}
     </article>

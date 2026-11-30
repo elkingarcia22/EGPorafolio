@@ -6,6 +6,8 @@ import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { ScrollTrigger } from '@/lib/motion'
 import { ChapterRail } from '@/components/case/chapter-rail'
+import { ProductShowcase } from '@/components/case/product-showcase'
+import { SHOWCASES } from '@/lib/content/showcases'
 import { SectionFiber } from '@/components/home/section-fiber'
 import { CaseLead } from '@/components/case/case-lead'
 import { NextProject } from '@/components/case/next-project'
@@ -132,9 +134,13 @@ export function EncuestasCase({ next }: { next: Project }) {
   return (
     <article ref={ref} className="overflow-x-clip">
       <NeuralBackdrop />
-      {/* De la «Lectura» de la portada baja la fibra hasta «Los puntos» */}
-      <SectionFiber id="enc-puntos" side="right">
+      {/* Del pie de la portada (al centro, sin cruzar sus textos) baja una fibra hasta el nodo de la vitrina («00 · El producto») */}
+      <SectionFiber id="enc-producto" from="enc-puntos" side="down" startBelow>
+      {/* Bajo la vitrina del producto, del botón «Conoce cómo se construyó» baja la fibra en curva hasta «Los puntos» */}
+      <SectionFiber id="enc-puntos" side="down">
       <EncHero />
+      {/* El producto terminado, antes de contar cómo se hizo */}
+      <ProductShowcase showcase={SHOWCASES.encuestas} fiberTo="enc-producto" fiberFrom="enc-puntos" />
       <div className="px-[var(--gutter)] lg:pl-[calc(var(--gutter)+88px)]">
         <ChapterRail chapters={chapters} label={t(ENCUESTAS_CASE.title)} />
         {/* De «Actuar», el último momento del anillo (arriba a la izquierda), hasta «Patrones» */}
@@ -166,6 +172,7 @@ export function EncuestasCase({ next }: { next: Project }) {
         </SectionFiber>
         </SectionFiber>
       </div>
+      </SectionFiber>
       </SectionFiber>
       <NextProject project={next} />
     </article>
