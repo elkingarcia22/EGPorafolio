@@ -57,10 +57,16 @@ const HEADER_DROP_PX = 16
 /** Si al terminar la entrada la firma no avisó que terminó de leerse, el header aparece igual tras esto (ms) */
 const HEADER_FALLBACK_MS = 3000
 
+/**
+ * Al quedar en su sitio, el header suelta el transform: si no, aunque sea `translate(0)`, encierra a
+ * lo que vive fijo dentro de él (la hoja de vida) en su propia altura y la hoja no se ve.
+ */
+const HEADER_SETTLED = 'transform'
+
 /** El header (con el menú) aparece: en la primera entrada, solo cuando la firma terminó de salir. */
 function showHeader(): void {
   const header = document.querySelector<HTMLElement>('[data-site-header]')
-  if (header) gsap.to(header, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', overwrite: true })
+  if (header) gsap.to(header, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', overwrite: true, clearProps: HEADER_SETTLED })
 }
 
 /** ¿Red lenta o modo de ahorro de datos? (cuando el navegador lo informa) */
@@ -206,7 +212,7 @@ function useBoot(
         HEADLINE_AT,
       )
     // Sin entrada automática, el header llega con el titular; con ella, cuando termina de salir la firma.
-    if (!autoplay && header) tl.to(header, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out' }, HEADLINE_AT + 0.9)
+    if (!autoplay && header) tl.to(header, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', clearProps: HEADER_SETTLED }, HEADLINE_AT + 0.9)
     // Con entrada automática, «Desliza para conectar» aparece solo cuando termina
     // (o cuando la persona toma el control): mientras tanto no hay nada que deslizar.
     if (!autoplay) {
@@ -242,7 +248,7 @@ function useBoot(
       window.removeEventListener('scroll', finishIfScrolled)
       window.clearTimeout(fallback)
       tl.kill()
-      if (header) gsap.set(header, { autoAlpha: 1, y: 0 })
+      if (header) gsap.set(header, { autoAlpha: 1, clearProps: HEADER_SETTLED })
     }
   }, [root, headline, loaderProgress, reducedMotion, skipLoading, onIntroRead, autoplay])
 }

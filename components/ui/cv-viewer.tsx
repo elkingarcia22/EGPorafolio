@@ -1,6 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { homePaletteVars } from '@/lib/palettes'
 import { gsap, getLenis } from '@/lib/motion'
 import { useLocale } from '@/lib/i18n'
 import { useA11y } from '@/lib/a11y'
@@ -124,6 +126,9 @@ function copyWithSelection(text: string): boolean {
  * teclado o pellizco), versión light o dark, y enlace para compartir y
  * descarga del PDF de la versión que se está viendo.
  */
+/** La paleta del header (el visor vive fuera de él, en <body>) */
+const CV_PALETTE = homePaletteVars() as React.CSSProperties
+
 export function CvViewer({ open, onClose, initialMode = 'light' }: CvViewerProps) {
   const { t } = useLocale()
   const { reducedMotion } = useA11y()
@@ -271,12 +276,16 @@ export function CvViewer({ open, onClose, initialMode = 'light' }: CvViewerProps
   if (!open) return null
 
   const zoomed = zoom > 1
-  return (
+  // Se monta en <body>, fuera del header: si el header se está moviendo (al aparecer en el inicio
+  // lleva un transform), encerraría al visor en su altura y la hoja no se vería. Lleva la paleta
+  // del header para verse igual.
+  return createPortal(
     <div
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="cv-title"
+      style={CV_PALETTE}
       className="fixed inset-0 z-[90] flex flex-col bg-[rgb(var(--void)/0.94)] text-paper backdrop-blur-md"
     >
       <div className="relative z-10 flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.02] px-[var(--gutter)] py-3 backdrop-blur-xl">
@@ -446,6 +455,7 @@ export function CvViewer({ open, onClose, initialMode = 'light' }: CvViewerProps
           <svg viewBox="0 0 24 24" className={icon} {...stroke}><path d="M5 12h14M12 5v14" /></svg>
         </ToolButton>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
