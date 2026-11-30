@@ -4,13 +4,12 @@ import { useEffect, useMemo, useRef } from 'react'
 import { Chapter, type ChapterEntry, type ChapterMeta } from '@/components/case/chapter'
 import { ChapterRail } from '@/components/case/chapter-rail'
 import { BARBERLYTICS_BACK } from '../shared/back-link'
+import { BackToBarberlytics } from '../shared/back-to-barberlytics'
 import { ProductShowcase } from '@/components/case/product-showcase'
 import { SHOWCASES } from '@/lib/content/showcases'
 import { NeuralBackdrop } from '@/components/home/neural-backdrop'
 import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { SectionFiber } from '@/components/home/section-fiber'
-import { ToneSection } from '@/components/ui/tone-section'
-import { TransitionLink } from '@/components/transition/page-transition'
 import { ScrollTrigger } from '@/lib/motion'
 import { useA11y } from '@/lib/a11y'
 import { useLocale } from '@/lib/i18n'
@@ -64,30 +63,6 @@ const CONTENT: Record<ChapterKey, React.ComponentType> = {
   ia: AiGate,
   impacto: ThemaImpact,
   demo: ThemaDemo,
-}
-
-/** Al final, el hilo baja hasta el nodo de Barberlytics: de vuelta a los otros proyectos. */
-function BackToBarberlytics() {
-  const { t } = useLocale()
-  return (
-    <ToneSection tone="dark" className="px-[var(--gutter)] pb-[clamp(5rem,3rem+8vw,10rem)] pt-[clamp(3rem,2rem+4vw,6rem)]">
-      <TransitionLink href={BARBERLYTICS_BACK.href} transitionLabel="Barberlytics" className="group mx-auto flex max-w-[760px] flex-col items-center text-center outline-none">
-        <span aria-hidden="true" className="h-[clamp(4rem,3rem+4vw,7rem)] w-px bg-gradient-to-b from-white/0 via-white/25 to-white/60" />
-        <span className="relative mt-2 grid h-20 w-20 place-items-center">
-          <span aria-hidden="true" className="absolute inset-[-30%] rounded-full opacity-60 blur-2xl transition-opacity duration-700 group-hover:opacity-100" style={{ background: 'radial-gradient(circle, rgba(217,179,106,0.45), transparent 70%)' }} />
-          <span aria-hidden="true" className="absolute inset-0 rounded-full border border-[#D9B36A]/50 animate-[nav-node-ping_2.8s_cubic-bezier(0,0,.2,1)_infinite]" />
-          <span className="relative h-5 w-5 rounded-full border border-white bg-[#fffaf0] shadow-[0_0_0_6px_rgba(217,179,106,0.2),0_0_30px_6px_rgba(217,179,106,0.55)] transition-transform duration-700 ease-expo group-hover:scale-110" />
-        </span>
-        <p className="mono-label mt-8 text-paper/55">{t({ es: 'Volver a Barberlytics', en: 'Back to Barberlytics' })}</p>
-        <p className="mt-4 text-balance text-[clamp(2.2rem,1rem+4.4vw,5rem)] font-light leading-[0.95] tracking-tight transition-transform duration-700 ease-expo group-hover:-translate-y-1">
-          {t({ es: 'Ver los otros proyectos', en: 'See the other projects' })}
-        </p>
-        <span aria-hidden="true" className="mt-8 grid h-12 w-12 place-items-center rounded-full border border-white/15 text-lg transition-[transform,border-color,background-color] duration-500 ease-expo group-hover:rotate-45 group-hover:border-white/40 group-hover:bg-white/[0.06]">
-          ↗
-        </span>
-      </TransitionLink>
-    </ToneSection>
-  )
 }
 
 /**

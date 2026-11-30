@@ -25,7 +25,7 @@ import { SurfaceSwitch } from './surface-switch'
 import { PhraseParse } from './phrase-parse'
 import { ReturnCurve } from './return-curve'
 import { BookingDemo } from './booking-demo'
-import { BackToHub } from './back-to-hub'
+import { BackToBarberlytics } from '../shared/back-to-barberlytics'
 import './booking.css'
 
 type ChapterKey = 'puntos' | 'patrones' | 'idea' | 'bocetos' | 'ia' | 'impacto' | 'demo'
@@ -152,7 +152,7 @@ export function BookingCase() {
         </div>
       </SectionFiber>
       </SectionFiber>
-      <BackToHub />
+      <BackToBarberlytics />
     </article>
   )
 }

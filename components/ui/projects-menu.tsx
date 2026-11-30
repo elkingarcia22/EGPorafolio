@@ -165,7 +165,9 @@ function PartsFlyout({ open, onNavigate }: { open: boolean; onNavigate: () => vo
     <div
       className={`absolute left-full top-[-0.5rem] z-10 w-[19rem] pl-3 transition-[opacity,transform] duration-300 ease-expo ${open ? 'pointer-events-auto translate-x-0 opacity-100' : 'pointer-events-none -translate-x-2 opacity-0'}`}
     >
-      <div className="rounded-2xl border border-white/12 bg-[rgb(var(--void)/0.92)] p-2 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8),0_0_50px_-20px_rgb(var(--signal)/0.35)] backdrop-blur-xl">
+      {/* Fondo casi opaco: dentro del panel principal el desenfoque no alcanza a lo de atrás (el
+          navegador solo desenfoca una vez), así que el color tapa lo que queda detrás */}
+      <div className="rounded-2xl border border-white/12 bg-[rgb(var(--void)/0.97)] p-2 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8),0_0_50px_-20px_rgb(var(--signal)/0.35)]">
         <p className="mono-label px-3 pb-1 pt-2 text-paper/45">{t({ es: 'Proyectos de Barberlytics', en: 'Barberlytics projects' })}</p>
         <ul>
           {BARBERLYTICS_PARTS.map((part, i) => (

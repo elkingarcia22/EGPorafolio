@@ -100,8 +100,8 @@ interface SectionFiberProps {
   /**
    * En el teléfono, la fibra sale del borde inferior de la sección de origen y baja recta al nodo
    * de destino, sin pasar sobre gráficos ni textos (por defecto, sí, cuando la curva pisaría
-   * contenido; con 'always', siempre). Con 'curve', sale del centro del borde inferior de la
-   * sección de origen y baja en una S hasta el nodo (como en los casos). En pantallas anchas no cambia.
+   * contenido; con 'always', siempre). Con 'curve' (por defecto), sale del centro del borde inferior
+   * de la sección de origen y baja en una S hasta el nodo. En pantallas anchas no cambia.
    */
   narrowFromBelow?: boolean | 'always' | 'curve'
   /** Solo en el teléfono: en pantallas anchas la fibra no se dibuja (allí la conexión es otra) */
@@ -119,7 +119,7 @@ interface SectionFiberProps {
   children: React.ReactNode
 }
 
-export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrowOnly = false, from: fromId, startBelow = false, children }: SectionFiberProps) {
+export function SectionFiber({ id, side = 'left', narrowFromBelow = 'curve', narrowOnly = false, from: fromId, startBelow = false, children }: SectionFiberProps) {
   const { reducedMotion } = useA11y()
   const wrapRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
@@ -207,9 +207,13 @@ export function SectionFiber({ id, side = 'left', narrowFromBelow = true, narrow
       if (narrowFromBelow !== 'curve' || !narrowQuery.matches) return null
       const source = wrap.querySelector(sourceSelector())
       const target = wrap.querySelector(`[data-fiber-to="${id}"]`)
-      // La sección entera (no una caja anidada con <section>): la de tono, o el capítulo.
-      const section = source?.closest('[data-section-tone]') ?? source?.closest('[data-chapter]') ?? source?.closest('section')
-      if (!section || !target || section.contains(target)) return null
+      if (!source || !target) return null
+      // La pieza entera de donde sale (no una caja anidada): el capítulo, la sección de tono o la
+      // sección; la primera que no contenga también el destino.
+      const section = [source.closest('[data-chapter]'), source.closest('[data-section-tone]'), source.closest('section')].find(
+        (el): el is Element => !!el && !el.contains(target),
+      )
+      if (!section) return null
       const box = wrap.getBoundingClientRect()
       const r = section.getBoundingClientRect()
       return { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top }

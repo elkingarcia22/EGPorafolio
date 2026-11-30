@@ -7,12 +7,11 @@ import { backdropQuiet } from '@/components/home/backdrop-journey'
 import { ScrollTrigger } from '@/lib/motion'
 import { ChapterRail } from '@/components/case/chapter-rail'
 import { BARBERLYTICS_BACK } from '../shared/back-link'
+import { BackToBarberlytics } from '../shared/back-to-barberlytics'
 import { ProductShowcase } from '@/components/case/product-showcase'
 import { SHOWCASES } from '@/lib/content/showcases'
 import { SectionFiber } from '@/components/home/section-fiber'
 import { CaseLead } from '@/components/case/case-lead'
-import { ToneSection } from '@/components/ui/tone-section'
-import { TransitionLink } from '@/components/transition/page-transition'
 import { useA11y } from '@/lib/a11y'
 import { useLocale, type L } from '@/lib/i18n'
 import { COPY } from '@/lib/content/copy'
@@ -223,14 +222,7 @@ export function PlatformCase() {
         </div>
       </SectionFiber>
       </SectionFiber>
-      <ToneSection tone="dark" className="border-t border-fg/15 px-[var(--gutter)] py-[clamp(4rem,3rem+5vw,8rem)]">
-        <TransitionLink href="/proyectos/barberlytics" transitionLabel="Barberlytics" className="group block">
-          <p className="mono-label mb-4 opacity-60">{t({ es: 'Volver a Barberlytics', en: 'Back to Barberlytics' })}</p>
-          <p className="text-[clamp(2.4rem,1rem+5vw,6rem)] font-light leading-[0.95] tracking-tight transition-transform duration-700 ease-expo group-hover:translate-x-3">
-            {t({ es: 'Ver los otros proyectos', en: 'See the other projects' })} <span className="text-signal">↗</span>
-          </p>
-        </TransitionLink>
-      </ToneSection>
+      <BackToBarberlytics />
     </article>
   )
 }

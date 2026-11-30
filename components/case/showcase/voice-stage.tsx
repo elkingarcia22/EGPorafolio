@@ -214,7 +214,8 @@ export function VoiceStage({ screens, narrow, reducedMotion }: StageProps) {
 
   const text = talk.line === 'reply' ? reply : greeting
   return (
-    <div ref={rootRef} className="relative mx-auto flex flex-col items-center justify-center" style={{ minHeight: stageHeight(narrow) }}>
+    // Arriba deja sitio a las ondas, que son más anchas y altas que el orbe: así no tapan la etiqueta
+    <div ref={rootRef} className="relative mx-auto flex flex-col items-center justify-center pt-[clamp(4rem,2.5rem+5vw,6rem)]" style={{ minHeight: stageHeight(narrow) }}>
       {/* De fondo, a los lados, Clipper en el teléfono (escritorio) */}
       {!narrow &&
         phones.map((screen, i) => (
