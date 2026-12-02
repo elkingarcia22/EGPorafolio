@@ -229,7 +229,11 @@ export function SellUpSketches() {
         }}
         onPointerCancel={() => setDragging(false)}
       >
-        <Image src={pair.shot} alt={t(pair.shotName)} fill sizes="(min-width: 1024px) 1100px, 100vw" className="pointer-events-none object-cover transition-[object-position] duration-1000 ease-out" style={{ objectPosition: compact ? `${(col / (COMPACT_COLS - 1)) * 100}% top` : 'center top' }} />
+        {/* En teléfono y tableta la captura (horizontal) va entera, sin recortar, sobre un fondo difuminado de sí misma */}
+        {compact && (
+          <Image src={pair.shot} alt="" aria-hidden="true" fill sizes="100vw" className="pointer-events-none scale-125 object-cover opacity-40 blur-2xl" />
+        )}
+        <Image src={pair.shot} alt={t(pair.shotName)} fill sizes="(min-width: 1024px) 1100px, 100vw" className={`pointer-events-none ${compact ? 'object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]' : 'object-cover'}`} style={{ objectPosition: compact ? 'center' : 'center top' }} />
         <div className="pointer-events-none absolute inset-0 overflow-hidden bg-[#f6f1e6]" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden="true">
           {/* En teléfono el tablero va a tamaño legible y la cortina enfoca una columna por vuelta; sin sus controles de deslizar */}
           <div className="w-full [&_.swipe-board>div:last-child]:hidden">
