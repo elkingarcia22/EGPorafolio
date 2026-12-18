@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-/** Por debajo de este ancho (px) las piezas de Thema cambian a su versión de teléfono */
+/** Por debajo de este ancho (px) las piezas de Vaho cambian a su versión de teléfono */
 const NARROW_MAX = 767
 
 /** ¿La pantalla es de teléfono? Arranca en false (escritorio) y se corrige al montar. */

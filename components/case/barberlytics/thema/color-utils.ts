@@ -18,7 +18,7 @@ export function toHsl(hex: string): [number, number, number] {
 }
 
 /**
- * Parejas reales primario → fin del gradiente de IA en Thema (ver THEMA_CASE.themes):
+ * Parejas reales primario → fin del gradiente de IA en Vaho (ver THEMA_CASE.themes):
  * dorado → azul, azul → rosa, verde → índigo, rojo → ámbar, violeta → naranja, jade → lila.
  */
 const AI_PAIRS: readonly (readonly [string, string])[] = [

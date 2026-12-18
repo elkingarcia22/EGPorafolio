@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useA11y } from '@/lib/a11y'
 
 /**
- * Componentes de Thema recreados en vivo (tema Premium) para el collage:
+ * Componentes de Vaho recreados en vivo (tema Premium) para el collage:
  * cada uno se anima solo, como si alguien lo estuviera usando.
  */
 

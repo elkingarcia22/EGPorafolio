@@ -30,7 +30,7 @@ const ROWS: readonly Row[] = [
   { token: 'Brand Hover', values: ['#0a4dcc', '#1E4ABF', null, null], decision: '#1E4ABF', premium: '#8A6420', why: { es: 'La lógica más probada', en: 'The most proven logic' } },
   { token: 'Positive', values: ['#10b981', '#17B16D', '#328e2c', '#17B16D'], decision: '#17B16D', premium: null, why: { es: 'Verde fuerte del oficial', en: 'The official strong green' } },
   { token: 'Negative', values: ['#ef4444', '#CF0E34', '#e9343c', '#CF0E34'], decision: '#CF0E34', premium: null, why: { es: 'Rojo fuerte del oficial', en: 'The official strong red' } },
-  { token: 'Radius lg', values: ['8px', '16px', null, '16px'], decision: '16px', premium: '16px', why: { es: 'Thema prefiere radios amplios', en: 'Thema prefers generous radii' }, kind: 'radius' },
+  { token: 'Radius lg', values: ['8px', '16px', null, '16px'], decision: '16px', premium: '16px', why: { es: 'Vaho prefiere radios amplios', en: 'Vaho prefers generous radii' }, kind: 'radius' },
 ]
 
 const GOLD = '#D9B36A'
@@ -55,7 +55,7 @@ function Swatch({ value, kind, state }: { value: string | null; kind?: Row['kind
 }
 
 /**
- * 02 · Patrones de Thema: la matriz de decisión de tokens como un tablero que
+ * 02 · Patrones de Vaho: la matriz de decisión de tokens como un tablero que
  * se resuelve solo al entrar. Cada fila muestra lo que decía cada una de las
  * cuatro fuentes; al resolverse, las que coinciden se marcan, las demás se
  * apagan y llega la decisión. Tocar un token muestra el motivo y cómo queda en

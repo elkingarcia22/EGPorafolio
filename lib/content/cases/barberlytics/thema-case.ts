@@ -16,12 +16,13 @@ export interface ThemeShot {
   image: CaseImage
 }
 
-const theme = (id: string, name: string, primary: string, aiEnd: string): ThemeShot => ({
+/** Cada tema se ve en una página distinta de la documentación: la portada, un componente, una página… */
+const theme = (id: string, name: string, primary: string, aiEnd: string, page: L): ThemeShot => ({
   id,
   name,
   primary,
   aiEnd,
-  image: img(`theme-${id}`, 1400, 817, { es: `La documentación de Thema con el tema ${name}.`, en: `Thema’s docs in the ${name} theme.` }),
+  image: img(`vaho-${id}`, 1400, 817, { es: `${page.es} de la documentación de Vaho, con el tema ${name}.`, en: `${page.en} of Vaho’s docs, in the ${name} theme.` }),
 })
 
 /** Componente real del sistema (captura del playground de su ficha). */
@@ -29,14 +30,14 @@ const comp = (id: string, name: string, family: string, width: number, height: n
   id,
   name,
   family,
-  image: img(`comp-${id}`, width, height, { es: `${name}, componente de Thema.`, en: `${name}, a Thema component.` }),
+  image: img(`comp-${id}`, width, height, { es: `${name}, componente de Vaho.`, en: `${name}, a Vaho component.` }),
 })
 
-/** Caso «Thema»: el sistema de diseño de Barberlytics. */
+/** Caso «Vaho»: el sistema de diseño de Barberlytics. */
 export const THEMA_CASE = {
   slug: 'thema',
   index: '01',
-  title: { es: 'Thema', en: 'Thema' },
+  title: { es: 'Vaho', en: 'Vaho' },
   eyebrow: { es: 'Sistema de diseño', en: 'Design system' },
   tagline: {
     es: 'Un sistema de diseño donde un color basta para cambiar de identidad, y cuyas reglas siguen igual las personas que la IA.',
@@ -44,7 +45,7 @@ export const THEMA_CASE = {
   },
   meta: [
     { label: { es: 'Rol', en: 'Role' }, value: { es: 'Diseño del sistema, marca y gobernanza', en: 'System design, brand and governance' } },
-    { label: { es: 'Alcance', en: 'Scope' }, value: { es: 'Tokens, temas, 218 componentes y documentación', en: 'Tokens, themes, 218 components and docs' } },
+    { label: { es: 'Alcance', en: 'Scope' }, value: { es: 'Tokens, temas, 231 componentes y documentación', en: 'Tokens, themes, 231 components and docs' } },
     { label: { es: 'Base', en: 'Base' }, value: { es: 'shadcn + Radix, con identidad propia', en: 'shadcn + Radix, with its own identity' } },
     { label: { es: 'Año', en: 'Year' }, value: { es: '2026', en: '2026' } },
   ] satisfies { label: L; value: L }[],
@@ -67,8 +68,8 @@ export const THEMA_CASE = {
       lead: { es: 'Cuatro principios, cada uno probándose con el mismo color. Toca uno para leerlo.', en: 'Four principles, each one tested with the same color. Tap one to read it.' },
     },
     bocetos: {
-      phrase: { es: 'Barbería más métricas: un solo signo.', en: 'Barbershop plus metrics: a single sign.' },
-      lead: { es: 'Seis direcciones con el mismo ADN —carbón, oro y crecimiento— y lo que se queda: la flecha que sube.', en: 'Six directions with the same DNA —charcoal, gold and growth— and what stays: the rising arrow.' },
+      phrase: { es: 'El vaho del espejo, reducido a un solo trazo.', en: 'The mirror’s steam, reduced to a single stroke.' },
+      lead: { es: 'Siete rondas buscando el vapor de la barbería —espejo, retícula, capas, nodos— y lo que se queda: la V con voluta.', en: 'Seven rounds chasing the barbershop’s steam —mirror, grid, layers, nodes— and what stays: the V with a curl.' },
     },
     forma: {
       phrase: { es: 'Un color, y la app cambia de identidad.', en: 'One color, and the app changes identity.' },
@@ -80,21 +81,21 @@ export const THEMA_CASE = {
     },
     impacto: {
       phrase: { es: 'Una pantalla nueva se arma en lugar de dibujarse.', en: 'A new screen is assembled instead of drawn.' },
-      lead: { es: 'De 27 componentes aprobados a 218 documentados: las personas y la IA usan las mismas piezas.', en: 'From 27 approved components to 218 documented: people and AI use the same pieces.' },
+      lead: { es: 'De 27 componentes aprobados a 231 documentados: las personas y la IA usan las mismas piezas.', en: 'From 27 approved components to 231 documented: people and AI use the same pieces.' },
     },
     demo: {
-      phrase: { es: 'Explora Thema, el sistema de diseño.', en: 'Explore Thema, the design system.' },
+      phrase: { es: 'Explora Vaho, el sistema de diseño.', en: 'Explore Vaho, the design system.' },
       lead: { es: 'Es la documentación real, funcionando. Cambia el tema y mira cómo cambia todo.', en: 'It’s the real documentation, running. Switch the theme and watch everything change.' },
     },
   },
 
   themes: [
-    theme('premium', 'Premium', '#D9B36A', '#3F72D8'),
-    theme('thema', 'Azul', '#0C5BEF', '#E11D48'),
-    theme('emerald', 'Esmeralda', '#059669', '#4F46E5'),
-    theme('crimson', 'Rojo', '#F87171', '#F59E0B'),
-    theme('violet', 'Violeta', '#7C3AED', '#F97316'),
-    theme('premium-jade', 'Premium Jade', '#7FD8AF', '#7C6CF0'),
+    theme('premium', 'Premium', '#D9B36A', '#3F72D8', { es: 'La portada', en: 'The home' }),
+    theme('thema', 'Azul', '#0C5BEF', '#E11D48', { es: 'El componente KpiCard', en: 'The KpiCard component' }),
+    theme('emerald', 'Esmeralda', '#059669', '#4F46E5', { es: 'La página de colores y tokens', en: 'The colors and tokens page' }),
+    theme('crimson', 'Rojo', '#F87171', '#F59E0B', { es: 'El componente MetricCard', en: 'The MetricCard component' }),
+    theme('violet', 'Violeta', '#7C3AED', '#F97316', { es: 'La página de la marca Vaho', en: 'The Vaho brand page' }),
+    theme('premium-jade', 'Premium Jade', '#7FD8AF', '#7C6CF0', { es: 'La página de temas', en: 'The themes page' }),
   ] satisfies ThemeShot[],
 
   /** 01 · Los puntos: la personalización como punto de partida */
@@ -215,17 +216,17 @@ export const THEMA_CASE = {
       comp('metric-card', 'MetricCard', 'data-display', 1400, 1085),
     ],
     familiesNote: {
-      es: '218 componentes en 22 familias. Dos le dan carácter: «ai», todo lo de Clipper, y «atmosphere», la capa de barbería: el poste, el pelo que cae, la línea de corte.',
-      en: '218 components in 22 families. Two give it character: “ai”, everything Clipper, and “atmosphere”, the barbershop layer: the pole, falling hair, the cut line.',
+      es: '231 componentes en 22 familias. Dos le dan carácter: «ai», todo lo de Clipper, y «atmosphere», la capa de barbería: el poste, el pelo que cae, la línea de corte.',
+      en: '231 components in 22 families. Two give it character: “ai”, everything Clipper, and “atmosphere”, the barbershop layer: the pole, falling hair, the cut line.',
     },
     docs: {
       title: { es: 'La documentación, también el producto', en: 'The docs, also the product' },
-      image: img('thema-home', 1140, 620, { es: 'Portada de la documentación de Thema.', en: 'Thema docs home.' }),
+      image: img('thema-home', 1140, 620, { es: 'Portada de la documentación de Vaho.', en: 'Vaho docs home.' }),
       callouts: [
         { x: 5, y: 17, w: 41, h: 33, title: { es: 'Una promesa clara', en: 'A clear promise' }, body: { es: '«Un solo sistema. Los temas que necesites.» Con el gradiente del tema activo.', en: '“One system. The themes you need.” In the active theme’s gradient.' } },
         { x: 59.6, y: 16, w: 35.4, h: 52, title: { es: 'El tema se cambia en vivo', en: 'Themes switch live' }, body: { es: 'Diez temas, radio, densidad y tipografía; todo se puede exportar como CSS.', en: 'Ten themes, radius, density and typography; all exportable as CSS.' } },
         { x: 5, y: 70, w: 31, h: 6, title: { es: 'Empezar por las piezas', en: 'Start from the pieces' }, body: { es: 'Cada componente con su zona de pruebas, ejemplos, props y guías de uso.', en: 'Each component with its sandbox, examples, props and usage guides.' } },
-        { x: 0, y: 84, w: 100, h: 16, title: { es: 'El sistema en cifras', en: 'The system in numbers' }, body: { es: '218 componentes, 22 familias, 10 temas y 103 tokens por tema.', en: '218 components, 22 families, 10 themes and 103 tokens per theme.' } },
+        { x: 0, y: 84, w: 100, h: 16, title: { es: 'El sistema en cifras', en: 'The system in numbers' }, body: { es: '231 componentes, 22 familias, 10 temas y 114 tokens por tema.', en: '231 components, 22 families, 10 themes and 114 tokens per theme.' } },
       ] satisfies Callout[],
     },
     foundations: [
@@ -248,7 +249,7 @@ export const THEMA_CASE = {
       { es: 'Se cierra validando, nunca silenciando una regla.', en: 'Work closes by validating, never by silencing a rule.' },
     ] satisfies L[],
     catalogLines: [
-      '**218 componentes** en 22 familias · 101 iconos en el registro · 113 tokens.',
+      '**231 componentes** en 22 familias · 115 iconos en el registro · 114 tokens.',
       '- **KpiCard** [kpi-card] — Tarjeta de indicador para dashboards: título, valor grande…',
       '- **DayStrip** [day-strip] — La tira de días de la reserva: el día arriba y el número grande…',
       '- **ClipperOrb** [clipper-orb] — El símbolo de la IA en todo el sistema…',
@@ -279,11 +280,11 @@ export const THEMA_CASE = {
    */
   impact: {
     lead: {
-      es: 'Con Thema, una pantalla nueva se arma en lugar de dibujarse: las personas y la IA usan las mismas piezas y las mismas reglas, y lo que se sale del sistema no llega al código.',
-      en: 'With Thema, a new screen is assembled instead of drawn: people and AI use the same pieces and rules, and anything off-system never reaches the code.',
+      es: 'Con Vaho, una pantalla nueva se arma en lugar de dibujarse: las personas y la IA usan las mismas piezas y las mismas reglas, y lo que se sale del sistema no llega al código.',
+      en: 'With Vaho, a new screen is assembled instead of drawn: people and AI use the same pieces and rules, and anything off-system never reaches the code.',
     },
     kpis: [
-      { label: { es: 'Componentes documentados', en: 'Documented components' }, value: 218, unit: '', note: { es: 'antes 27 aprobados', en: 'from 27 approved' } },
+      { label: { es: 'Componentes documentados', en: 'Documented components' }, value: 231, unit: '', note: { es: 'antes 27 aprobados', en: 'from 27 approved' } },
       { label: { es: 'Para armar una pantalla nueva', en: 'To build a new screen' }, value: 3, unit: '×', note: { es: 'más rápido que antes', en: 'faster than before' } },
       { label: { es: 'Ajustes visuales en revisión', en: 'Visual fixes in review' }, value: 70, unit: '%', note: { es: 'menos', en: 'fewer' } },
       { label: { es: 'Colores a mano en pantallas nuevas', en: 'Hand-set colors in new screens' }, value: 0, unit: '', note: { es: 'los bloquea el sistema', en: 'blocked by the system' } },
@@ -293,7 +294,7 @@ export const THEMA_CASE = {
       bars: [
         { label: { es: 'Auditoría', en: 'Audit' }, value: 27 },
         { label: { es: 'Primera versión', en: 'First version' }, value: 159 },
-        { label: { es: 'Hoy', en: 'Today' }, value: 218 },
+        { label: { es: 'Hoy', en: 'Today' }, value: 231 },
       ],
     },
     quality: [
@@ -311,8 +312,8 @@ export const THEMA_CASE = {
   /** 08 · Demo: la documentación real */
   demo: {
     lead: {
-      es: 'Es la documentación real de Thema, funcionando aquí: la portada, la marca y una muestra de componentes. Cambia el tema arriba a la derecha y mira cómo cambia todo.',
-      en: 'It’s Thema’s real documentation, running here: the home, the brand and a sample of components. Switch the theme at the top right and watch everything change.',
+      es: 'Es la documentación real de Vaho, funcionando aquí: la portada, la marca y una muestra de componentes. Cambia el tema arriba a la derecha y mira cómo cambia todo.',
+      en: 'It’s Vaho’s real documentation, running here: the home, the brand and a sample of components. Switch the theme at the top right and watch everything change.',
     },
     /** `vitrina=1`: la doc muestra solo la portada, la marca y una muestra de componentes, también en pestaña nueva. */
     open: 'https://barberlytics.vercel.app/docs?vitrina=1',

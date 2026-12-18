@@ -9,7 +9,7 @@ interface ChapterHeadProps {
   lead?: string
 }
 
-/** Arriba de cada capítulo de Thema: una sola frase y, debajo, el texto de apoyo. */
+/** Arriba de cada capítulo de Vaho: una sola frase y, debajo, el texto de apoyo. */
 export function ChapterHead({ phrase, lead }: ChapterHeadProps) {
   return (
     <div className="mb-[clamp(2.5rem,2rem+2vw,4rem)]">

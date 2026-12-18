@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useA11y } from '@/lib/a11y'
 
 /*
- * Modelo del calendario en vivo: una réplica del día de Barberlytics (Thema · Premium oscuro).
+ * Modelo del calendario en vivo: una réplica del día de Barberlytics (Vaho · Premium oscuro).
  * La hora avanza y cada cita pasa por sus etapas reales —Agendada, Tarde, En espera, En silla,
  * Por cobrar, Cobrada— con el botón del siguiente paso que muestra la plataforma.
  */

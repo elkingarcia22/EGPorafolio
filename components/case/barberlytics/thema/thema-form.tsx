@@ -11,7 +11,7 @@ import { ChapterHead } from './chapter-head'
 const REEL_H = 170
 
 /**
- * El carrete de componentes: las capturas reales de los playgrounds de Thema
+ * El carrete de componentes: las capturas reales de los playgrounds de Vaho
  * pasan solas en bucle (se detienen con el cursor encima). Tocar una dice
  * cuál es y a qué familia pertenece.
  */
@@ -52,7 +52,7 @@ function ComponentReel() {
               <span className="text-paper/45"> · {t({ es: 'familia', en: 'family' })} «{current.family}»</span>
             </span>
           ) : (
-            <span className="case-hint">{t({ es: '218 componentes en 22 familias · toca uno', en: '218 components in 22 families · tap one' })}</span>
+            <span className="case-hint">{t({ es: '231 componentes en 22 familias · toca uno', en: '231 components in 22 families · tap one' })}</span>
           )}
         </p>
         <span aria-hidden="true" className="relative mt-5 h-2.5 w-2.5 rounded-full border border-white/60 bg-signal shadow-[0_0_12px_2px_rgb(var(--signal)/0.6)]">
@@ -63,7 +63,7 @@ function ComponentReel() {
   )
 }
 
-/** 05 · Forma de Thema: del logo de la barbería a su app, y las piezas reales del sistema. */
+/** 05 · Forma de Vaho: del logo de la barbería a su app, y las piezas reales del sistema. */
 export function ThemaForm() {
   const { t } = useLocale()
   const { chapters } = THEMA_CASE

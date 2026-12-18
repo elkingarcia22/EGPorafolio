@@ -42,7 +42,7 @@ const ROWS: readonly Row[] = [
     title: COMPONENTS.label,
     plain: { es: 'Piezas listas para usar, cada una con su ficha y su ejemplo. Al revisar lo que había, solo 27 estaban aprobadas.', en: 'Pieces ready to use, each with its sheet and example. When I reviewed what existed, only 27 were approved.' },
     bars: STAGES.map((s, i) => ({
-      label: i === 0 ? { es: 'Al revisar lo que había', en: 'Reviewing what existed' } : i === 1 ? { es: 'Primera versión de Thema', en: 'Thema’s first version' } : { es: 'Hoy', en: 'Today' },
+      label: i === 0 ? { es: 'Al revisar lo que había', en: 'Reviewing what existed' } : i === 1 ? { es: 'Primera versión de Vaho', en: 'Vaho’s first version' } : { es: 'Hoy', en: 'Today' },
       size: s.value / TOTAL,
       value: { es: String(s.value), en: String(s.value) },
       now: i === STAGES.length - 1,
@@ -55,7 +55,7 @@ const ROWS: readonly Row[] = [
     plain: { es: 'Se arma con piezas que ya existen en vez de dibujarla desde cero: toma un tercio del tiempo.', en: 'It’s assembled from pieces that already exist instead of drawn from scratch: it takes a third of the time.' },
     bars: [
       { label: { es: 'Antes', en: 'Before' }, size: 1, value: ({ es: 'tiempo completo', en: 'full time' }) },
-      { label: { es: 'Con Thema', en: 'With Thema' }, size: 1 / SPEED.value, value: ({ es: '⅓ del tiempo', en: '⅓ of the time' }), now: true },
+      { label: { es: 'Con Vaho', en: 'With Vaho' }, size: 1 / SPEED.value, value: ({ es: '⅓ del tiempo', en: '⅓ of the time' }), now: true },
     ],
     reference: true,
   },
@@ -66,7 +66,7 @@ const ROWS: readonly Row[] = [
     plain: { es: 'Cada pantalla se revisa antes de publicarse. Por cada 10 arreglos de color, espacio o tamaño que se pedían antes, ahora se piden 3: las piezas ya vienen bien desde el sistema.', en: 'Every screen is reviewed before shipping. For every 10 color, spacing or size fixes requested before, now 3 are: pieces already come right from the system.' },
     bars: [
       { label: { es: 'Antes', en: 'Before' }, size: 1, value: ({ es: '10 arreglos', en: '10 fixes' }) },
-      { label: { es: 'Con Thema', en: 'With Thema' }, size: 1 - REVIEW.value / 100, value: ({ es: '3 arreglos', en: '3 fixes' }), now: true },
+      { label: { es: 'Con Vaho', en: 'With Vaho' }, size: 1 - REVIEW.value / 100, value: ({ es: '3 arreglos', en: '3 fixes' }), now: true },
     ],
     reference: true,
   },
@@ -75,12 +75,12 @@ const ROWS: readonly Row[] = [
     unit: '',
     title: COLORS.label,
     plain: { es: 'Un color escrito directo en el código (como #ff3b30) en lugar del color del tema. El sistema lo bloquea antes de que llegue al código, venga de una persona o de la IA.', en: 'A color written straight into the code (like #ff3b30) instead of the theme’s color. The system blocks it before it reaches the code, from a person or from AI.' },
-    bars: [{ label: { es: 'Con Thema', en: 'With Thema' }, size: 0, value: ({ es: 'ninguno: se bloquean', en: 'none: they’re blocked' }), now: true }],
+    bars: [{ label: { es: 'Con Vaho', en: 'With Vaho' }, size: 0, value: ({ es: 'ninguno: se bloquean', en: 'none: they’re blocked' }), now: true }],
   },
 ]
 
 /**
- * 07 · Impacto de Thema: cuatro cambios, cada uno con su número, qué significa
+ * 07 · Impacto de Vaho: cuatro cambios, cada uno con su número, qué significa
  * en palabras simples y su antes y ahora en barras que se dibujan al entrar.
  * Las cifras de velocidad y revisión se marcan como de referencia del equipo.
  * Debajo, la calidad que respalda las piezas; de ahí sale la fibra hacia «Demo».

@@ -19,7 +19,7 @@ const THEMES = THEMA_CASE.themes
 const DEMOS: readonly ((props: ThemeDemoProps) => JSX.Element)[] = [DeriveDemo, MeaningDemo, PiecesDemo, AiDemo]
 
 /**
- * 03 · La idea de Thema: la pregunta, con el color que cambia, y los cuatro
+ * 03 · La idea de Vaho: la pregunta, con el color que cambia, y los cuatro
  * principios en un carrusel que avanza solo; cada carta se prueba con el mismo
  * tema. Tocar una la trae al centro y muestra su explicación. De la línea de
  * nodos de abajo sale la fibra hacia «Bocetos».

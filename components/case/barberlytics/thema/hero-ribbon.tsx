@@ -51,7 +51,7 @@ interface HeroRibbonProps {
 }
 
 /**
- * La portada de Thema en una sola cinta horizontal: entra el color primario de
+ * La portada de Vaho en una sola cinta horizontal: entra el color primario de
  * un tema real, la señal viaja por la fibra, el sistema deriva su escala y al
  * final sale el tema armado (botón y gradiente de la IA). Y vuelve a empezar
  * con el siguiente tema.
@@ -157,7 +157,7 @@ export function HeroRibbon({ running, reducedMotion }: HeroRibbonProps) {
         ))}
       </svg>
       <figcaption className="mt-5 mx-auto max-w-[46ch] text-balance text-center text-[15px] leading-relaxed md:text-base text-white/60">
-        {t({ es: 'Los seis temas reales de Thema · el gradiente de la IA también se deriva', en: 'Thema’s six real themes · the AI gradient is derived too' })}
+        {t({ es: 'Los seis temas reales de Vaho · el gradiente de la IA también se deriva', en: 'Vaho’s six real themes · the AI gradient is derived too' })}
       </figcaption>
     </figure>
   )
@@ -227,7 +227,7 @@ function RibbonTall({ input, tokens, out, step, reducedMotion }: RibbonTallProps
         ))}
       </ol>
       <figcaption className="mt-5 mx-auto max-w-[46ch] text-balance text-center text-[15px] leading-relaxed md:text-base text-white/60">
-        {t({ es: 'Los seis temas reales de Thema · el gradiente de la IA también se deriva', en: 'Thema’s six real themes · the AI gradient is derived too' })}
+        {t({ es: 'Los seis temas reales de Vaho · el gradiente de la IA también se deriva', en: 'Vaho’s six real themes · the AI gradient is derived too' })}
       </figcaption>
     </figure>
   )

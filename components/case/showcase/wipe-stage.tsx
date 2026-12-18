@@ -7,7 +7,7 @@ import { ShowcaseFrame, stageBoxHeight, StageGlow, useStageTimeline, type StageP
 const ASPECT = '16 / 10'
 
 /**
- * Cortina de temas (Thema): una sola pantalla en la que, con el scroll, una línea de luz barre de
+ * Cortina de temas (Vaho): una sola pantalla en la que, con el scroll, una línea de luz barre de
  * derecha a izquierda y deja ver el tema siguiente, uno tras otro, hasta volver al principal.
  */
 export function WipeStage({ screens, narrow, reducedMotion, height, lazy = false }: StageProps) {

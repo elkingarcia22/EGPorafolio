@@ -105,7 +105,7 @@ function casesBlock(locale: Locale): string {
   const cases: readonly [string, unknown][] = [
     ['Caso Objetivos (UBITS) · slug objetivos', [PROJECTS.find((p) => p.slug === 'objetivos'), OBJ_CASE]],
     ['Caso Barberlytics (producto completo) · slug barberlytics', [PROJECTS.find((p) => p.slug === 'barberlytics'), OVERVIEW]],
-    ['Barberlytics · Thema, el sistema de diseño', THEMA_CASE],
+    ['Barberlytics · Vaho, el sistema de diseño', THEMA_CASE],
     ['Barberlytics · Reserva en línea (booking flow)', BOOKING_CASE],
     ['Barberlytics · Calendario', PLATFORM_CASE],
     ['Barberlytics · Clipper, la IA', CLIPPER_CASE],
@@ -132,7 +132,7 @@ function sellupImpactBlock(): string {
 function buildBlock(): string {
   return section('Cómo construyo (tecnología real de cada proyecto)', [
     '- Este portafolio: Next.js (React), animaciones con GSAP y Lenis, proyectos guardados en Supabase con respaldo local si la base no responde, desplegado en Vercel, código en GitHub con ramas y commits pequeños. El agente es una ruta del servidor que llama a Claude con la clave en variables de entorno, valida las preguntas y limita cuántas hace cada visitante.',
-    '- Barberlytics: React + Vite con TypeScript; Thema parte de shadcn + Radix con identidad propia; la reserva usa datos simulados con MSW para que la demo pública no toque datos reales; voz con Gemini TTS; desplegado en Vercel; pruebas con Vitest y Playwright; «npm run check» valida 9 reglas del sistema.',
+    '- Barberlytics: React + Vite con TypeScript; Vaho parte de shadcn + Radix con identidad propia; la reserva usa datos simulados con MSW para que la demo pública no toque datos reales; voz con Gemini TTS; desplegado en Vercel; pruebas con Vitest y Playwright; «npm run check» valida 9 reglas del sistema.',
     '- SellUp: Next.js con TypeScript, Tailwind, shadcn y Radix, Supabase como base de datos, desplegado en Vercel; integra HubSpot, Apollo y búsqueda web.',
     '- Objetivos y Encuestas (producto construido en UBITS): React + Vite con TypeScript, react-router, Tailwind y shadcn; archivos de contexto para agentes (AGENTS.md, CLAUDE.md); pruebas con Playwright en Objetivos.',
     '- Forma de explicarlo: el frontend es lo que la persona ve y toca; el backend es donde viven los datos y las reglas (quién puede ver qué); Vercel publica cada cambio con una URL de vista previa; GitHub guarda el historial con ramas, commits y pull requests cuando hay equipo.',
@@ -145,7 +145,7 @@ function buildBlock(): string {
  */
 function practiceBlock(): string {
   return section('Herramientas y metodologías: dónde y cómo las usé (con evidencia de los casos)', [
-    '- Claude Code (construir con IA): con él construí este portafolio; en Barberlytics, el sistema de diseño Thema, la reserva, el calendario y Clipper («cada pieza nueva se creó documentada» dentro de las reglas de Thema, con «npm run check» que frena lo que se sale del sistema); en SellUp, «diseño por agente, construcción por partes, auditoría al cerrar» → 3 agentes en producción; en Encuestas documenté el recorrido y la anatomía de una encuesta → dos guías, una de experiencia y una técnica; en Objetivos y Encuestas el código lleva archivos de contexto para agentes (AGENTS.md, CLAUDE.md).',
+    '- Claude Code (construir con IA): con él construí este portafolio; en Barberlytics, el sistema de diseño Vaho, la reserva, el calendario y Clipper («cada pieza nueva se creó documentada» dentro de las reglas de Vaho, con «npm run check» que frena lo que se sale del sistema); en SellUp, «diseño por agente, construcción por partes, auditoría al cerrar» → 3 agentes en producción; en Encuestas documenté el recorrido y la anatomía de una encuesta → dos guías, una de experiencia y una técnica; en Objetivos y Encuestas el código lleva archivos de contexto para agentes (AGENTS.md, CLAUDE.md).',
     '- Claude API (IA dentro del producto): Clipper, el asistente de Barberlytics, usa un modelo de Anthropic con herramientas (tool calling) y temperatura 0,2, 18 herramientas (13 consultan, 5 proponen), 60 preguntas de evaluación y cada 👍/👎 alimenta la evaluación; SellUp usa Claude para juzgar y redactar mientras reglas verifican; el agente de este portafolio también llama a Claude desde el servidor.',
     '- Claude (conversación y análisis): en Objetivos cruzo cada cambio del producto con los casos de uso y salen propuestas con pantallazo para aprobación humana.',
     '- Cursor: en Barberlytics, prototipo del flujo de reserva con datos de una barbería real, validado con 20 clientes.',

@@ -14,8 +14,8 @@ export const barberlytics: Project = {
   accent: '232 140 48',
   mock: 'mobile',
   tagline: {
-    es: 'Software para barberías de punta a punta: sistema de diseño de 218 componentes, reserva en cuatro versiones, plataforma por roles y Clipper, su IA.',
-    en: 'End-to-end barbershop software: a 218-component design system, booking in four versions, a role-based platform and Clipper, its AI.',
+    es: 'Software para barberías de punta a punta: sistema de diseño de 231 componentes, reserva en cuatro versiones, plataforma por roles y Clipper, su IA.',
+    en: 'End-to-end barbershop software: a 231-component design system, booking in four versions, a role-based platform and Clipper, its AI.',
   },
   role: { es: 'Lead UX/UI · diseño y construcción con IA', en: 'UX/UI Lead · design and build with AI' },
   team: { es: 'Equipo de Barberlytics', en: 'Barberlytics team' },

@@ -66,7 +66,7 @@ const CONTENT: Record<ChapterKey, React.ComponentType> = {
 }
 
 /**
- * Caso Thema: portada con la cinta «un color → un tema», índice fijo y siete
+ * Caso Vaho: portada con la cinta «un color → un tema», índice fijo y siete
  * capítulos sobre la misma red de fondo, unidos por fibras que se tienden con
  * el scroll; al final, de vuelta a Barberlytics.
  */

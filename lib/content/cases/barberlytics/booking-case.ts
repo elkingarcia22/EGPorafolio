@@ -217,7 +217,7 @@ export const BOOKING_CASE = {
       title: { es: 'IA en cómo lo construí', en: 'AI in how I built it' },
       steps: [
         { title: { es: 'Investigar con método', en: 'Research with method' }, body: { es: 'Quince productos comparados con fuentes, separando lo confirmado de lo dudoso.', en: 'Fifteen products compared with sources, separating confirmed from doubtful.' } },
-        { title: { es: 'Diseñar dentro del sistema', en: 'Design inside the system' }, body: { es: 'Con Claude Code y las reglas de Thema: cada pieza nueva se creó documentada (selector, tira de días, horas por franja, recibo).', en: 'With Claude Code and Thema’s rules: every new piece was created documented (selector, day strip, time bands, receipt).' } },
+        { title: { es: 'Diseñar dentro del sistema', en: 'Design inside the system' }, body: { es: 'Con Claude Code y las reglas de Vaho: cada pieza nueva se creó documentada (selector, tira de días, horas por franja, recibo).', en: 'With Claude Code and Vaho’s rules: every new piece was created documented (selector, day strip, time bands, receipt).' } },
         { title: { es: 'Probar con un backend simulado', en: 'Test with a simulated backend' }, body: { es: '30 rutas que se comportan como el servidor real, con el mismo cálculo de precios.', en: '30 routes that behave like the real server, with the same pricing logic.' } },
         { title: { es: 'Exportar con un comando', en: 'Export with one command' }, body: { es: 'La reserva sale del sistema a su propio repositorio, lista para publicar.', en: 'Booking leaves the system for its own repository, ready to publish.' } },
       ] satisfies TitledText[],

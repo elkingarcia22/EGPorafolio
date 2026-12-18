@@ -28,7 +28,7 @@ export const OVERVIEW = {
   } satisfies CaseImage,
   /** Lo que se cuenta en el caso: cuatro piezas de un mismo producto */
   pieces: [
-    { id: 'thema', title: { es: 'Thema', en: 'Thema' }, what: { es: 'Sistema de diseño', en: 'Design system' }, stat: { es: '218 componentes', en: '218 components' } },
+    { id: 'thema', title: { es: 'Vaho', en: 'Vaho' }, what: { es: 'Sistema de diseño', en: 'Design system' }, stat: { es: '231 componentes', en: '231 components' } },
     { id: 'reserva', title: { es: 'Reserva', en: 'Booking' }, what: { es: 'Booking flow del cliente', en: 'Client booking flow' }, stat: { es: '4 versiones', en: '4 versions' } },
     { id: 'plataforma', title: { es: 'Calendario', en: 'Calendar' }, what: { es: 'El negocio por dentro', en: 'The business inside' }, stat: { es: '5 roles · 17 módulos', en: '5 roles · 17 modules' } },
     { id: 'clipper', title: { es: 'Clipper', en: 'Clipper' }, what: { es: 'La IA y su identidad', en: 'The AI and its identity' }, stat: { es: '18 herramientas', en: '18 tools' } },
@@ -42,7 +42,7 @@ export const OVERVIEW = {
     en: 'Each project tells its whole process —from research to impact— and ends with a demo you can try.',
   },
   stats: [
-    { value: '218', label: { es: 'componentes documentados', en: 'documented components' } },
+    { value: '231', label: { es: 'componentes documentados', en: 'documented components' } },
     { value: '17', label: { es: 'investigaciones por módulo', en: 'module research reports' } },
     { value: '692', label: { es: 'acciones mapeadas por rol', en: 'actions mapped by role' } },
     { value: '60', label: { es: 'preguntas para evaluar a Clipper', en: 'questions to evaluate Clipper' } },

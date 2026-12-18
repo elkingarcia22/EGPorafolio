@@ -32,7 +32,7 @@ interface HubProject {
 const IMG = '/cases/barberlytics'
 
 /** Tres temas de la documentación en abanico: un sistema, varias identidades. */
-function ThemaFan() {
+function VahoFan() {
   const fan = [
     { id: 'thema', cls: 'left-[5%] top-[24%] z-10', rest: 'rotateY(26deg) rotateZ(-6deg)', open: 'rotateY(18deg) rotateZ(-9deg) translateX(-8%)' },
     { id: 'emerald', cls: 'right-[5%] top-[24%] z-10', rest: 'rotateY(-26deg) rotateZ(6deg)', open: 'rotateY(-18deg) rotateZ(9deg) translateX(8%)' },
@@ -47,7 +47,7 @@ function ThemaFan() {
             className="overflow-hidden rounded-lg shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] ring-1 ring-white/10 transition-transform duration-700 ease-expo [transform:var(--rest)] group-hover:[transform:var(--open)]"
             style={{ '--rest': f.rest, '--open': f.open } as React.CSSProperties}
           >
-            <Image src={`${IMG}/theme-${f.id}.webp`} width={1400} height={817} alt="" sizes="(min-width: 768px) 25vw, 55vw" className="block h-auto w-full" />
+            <Image src={`${IMG}/vaho-${f.id}.webp`} width={1400} height={817} alt="" sizes="(min-width: 768px) 25vw, 55vw" className="block h-auto w-full" />
           </div>
         </div>
       ))}
@@ -61,10 +61,10 @@ function ThemaFan() {
 const PROJECTS: readonly HubProject[] = [
   {
     ...BARBERLYTICS_PARTS[0],
-    body: { es: 'De un legado con cuatro fuentes de tokens a 218 componentes, 10 temas y reglas que la IA también sigue.', en: 'From a legacy with four token sources to 218 components, 10 themes and rules the AI follows too.' },
-    stat: { es: '218 componentes · 22 familias', en: '218 components · 22 families' },
+    body: { es: 'De un legado con cuatro fuentes de tokens a 231 componentes, 10 temas y reglas que la IA también sigue.', en: 'From a legacy with four token sources to 231 components, 10 themes and rules the AI follows too.' },
+    stat: { es: '231 componentes · 22 familias', en: '231 components · 22 families' },
     ready: true,
-    visual: <ThemaFan />,
+    visual: <VahoFan />,
   },
   {
     ...BARBERLYTICS_PARTS[1],

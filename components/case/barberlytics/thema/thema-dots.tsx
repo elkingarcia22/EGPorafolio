@@ -92,7 +92,7 @@ function TruthsVisual() {
 const VISUALS = [BrandVisual, SafeVisual, TruthsVisual] as const
 
 /**
- * 01 · Los puntos de Thema: tres cartas que se reparten en abanico al entrar
+ * 01 · Los puntos de Vaho: tres cartas que se reparten en abanico al entrar
  * (cada una con su prueba visual: la marca de cada barbería, el contraste que no
  * se rompe y las cuatro verdades del token «Positive»). Tocar una la levanta y
  * muestra el porqué. Debajo, las cuatro cifras; de la última sale la fibra hacia «Patrones».

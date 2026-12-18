@@ -48,7 +48,7 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
 }
 
 /**
- * Versión del portafolio del `RecordModal` de Thema: un modal casi a pantalla completa, con aire alrededor,
+ * Versión del portafolio del `RecordModal` de Vaho: un modal casi a pantalla completa, con aire alrededor,
  * cabecera fija (marca, título, acciones, «1 de 3», X) y cuerpo propio. Se pasa al anterior o al siguiente
  * con las flechas o con ← →, y se cierra con Esc o con el velo.
  */

@@ -11,7 +11,7 @@ interface PartPageProps {
 
 /** Proyectos de Barberlytics con caso propio (los demás se suman al terminarlos). */
 const PARTS = {
-  thema: { title: 'Thema, sistema de diseño · Barberlytics — Elkin Garcia', Case: ThemaCase },
+  thema: { title: 'Vaho, sistema de diseño · Barberlytics — Elkin Garcia', Case: ThemaCase },
   reserva: { title: 'Reserva en línea · Barberlytics — Elkin Garcia', Case: BookingCase },
   plataforma: { title: 'Calendario · Barberlytics — Elkin Garcia', Case: PlatformCase },
   clipper: { title: 'Clipper · Barberlytics — Elkin Garcia', Case: ClipperCase },

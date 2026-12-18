@@ -11,23 +11,23 @@ const shot = (name: string, width: number, height: number, alt: L, caption?: L):
 })
 
 export const THEMA = {
-  title: { es: 'Thema · el sistema de diseño', en: 'Thema · the design system' },
+  title: { es: 'Vaho · el sistema de diseño', en: 'Vaho · the design system' },
   intro: {
     kicker: { es: '¿Cómo diseñar rápido sin que cada pantalla invente sus reglas?', en: 'How do you design fast without every screen inventing its own rules?' },
     lead: {
-      es: 'Thema nació de un legado de pantallas HTML con cuatro fuentes de tokens en conflicto. Lo convertí en un sistema estilo shadcn con temas intercambiables, documentación interactiva de cada pieza y algo que casi ningún sistema tiene: reglas escritas para que la IA también las siga.',
-      en: 'Thema started from a legacy of HTML screens with four conflicting token sources. I turned it into a shadcn-style system with swappable themes, interactive docs for every piece and something almost no system has: rules written so the AI follows them too.',
+      es: 'Vaho nació de un legado de pantallas HTML con cuatro fuentes de tokens en conflicto. Lo convertí en un sistema estilo shadcn con temas intercambiables, documentación interactiva de cada pieza y algo que casi ningún sistema tiene: reglas escritas para que la IA también las siga.',
+      en: 'Vaho started from a legacy of HTML screens with four conflicting token sources. I turned it into a shadcn-style system with swappable themes, interactive docs for every piece and something almost no system has: rules written so the AI follows them too.',
     },
     stats: [
-      { value: '218', label: { es: 'componentes en 22 familias', en: 'components in 22 families' } },
+      { value: '231', label: { es: 'componentes en 22 familias', en: 'components in 22 families' } },
       { value: '10', label: { es: 'temas + uno que sale del logo', en: 'themes + one taken from the logo' } },
       { value: '113', label: { es: 'tokens', en: 'tokens' } },
       { value: '630', label: { es: 'ejemplos documentados', en: 'documented examples' } },
     ],
   } satisfies ChapterIntro,
   hero: shot('thema-home', 1140, 620, {
-    es: 'Portada de la documentación de Thema: «Un solo sistema. Los temas que necesites.» con el selector de temas.',
-    en: 'Thema docs home: “One system. The themes you need.” with the theme picker.',
+    es: 'Portada de la documentación de Vaho: «Un solo sistema. Los temas que necesites.» con el selector de temas.',
+    en: 'Vaho docs home: “One system. The themes you need.” with the theme picker.',
   }),
   /** Un tema = un color primario; todo lo demás se deriva */
   themeModel: {
@@ -42,8 +42,8 @@ export const THEMA = {
       ['Violeta', '#7C3AED'], ['Esmeralda', '#059669'], ['Teal', '#0D9488'], ['Cian', '#0891B2'], ['Rojo', '#DC2626'],
     ] as const,
     image: shot('thema-themes', 2000, 1567, {
-      es: 'Página de temas de Thema: cada tema aplicado a la misma tarjeta, con su botón «Copiar CSS».',
-      en: 'Thema themes page: every theme applied to the same card, with its “Copy CSS” button.',
+      es: 'Página de temas de Vaho: cada tema aplicado a la misma tarjeta, con su botón «Copiar CSS».',
+      en: 'Vaho themes page: every theme applied to the same card, with its “Copy CSS” button.',
     }),
   },
   foundations: [

@@ -6,7 +6,7 @@ import './clipper-orb.css'
 export type ClipperOrbState = 'idle' | 'listening' | 'thinking'
 
 /*
- * El orbe de Clipper tal como vive en Barberlytics (ClipperOrb del sistema Thema), con el
+ * El orbe de Clipper tal como vive en Barberlytics (ClipperOrb del sistema Vaho), con el
  * gradiente de IA del tema Premium. Las franjas del poste: rectas, a 45°, en un lienzo de 100×100;
  * `STRIPE_PERIOD` es lo que se desplaza la animación para que el ciclo empalme sin salto.
  */

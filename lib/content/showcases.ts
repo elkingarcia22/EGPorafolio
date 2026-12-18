@@ -51,13 +51,13 @@ export const SHOWCASES = {
     ],
   },
   thema: {
-    // Cortina que cambia de tema
+    // Cortina que cambia de tema y, con él, de página: portada, un componente, la marca y los colores
     variant: 'wipe',
     screens: [
-      { src: `${C}/barberlytics/theme-premium.webp`, w: 1400, h: 817, alt: { es: 'Thema con el tema Premium', en: 'Thema with the Premium theme' } },
-      { src: `${C}/barberlytics/thema-themes.webp`, w: 2000, h: 1567, alt: { es: 'Catálogo de temas', en: 'Theme catalogue' } },
-      { src: `${C}/barberlytics/theme-emerald.webp`, w: 1400, h: 817, alt: { es: 'Thema con el tema Esmeralda', en: 'Thema with the Emerald theme' } },
-      { src: `${C}/barberlytics/thema-colors.webp`, w: 2000, h: 1567, alt: { es: 'Colores y tokens', en: 'Colours and tokens' } },
+      { src: `${C}/barberlytics/vaho-premium.webp`, w: 1400, h: 817, alt: { es: 'Portada de Vaho con el tema Premium', en: 'Vaho home in the Premium theme' } },
+      { src: `${C}/barberlytics/vaho-thema.webp`, w: 1400, h: 817, alt: { es: 'El componente KpiCard con el tema Azul', en: 'The KpiCard component in the Blue theme' } },
+      { src: `${C}/barberlytics/vaho-violet.webp`, w: 1400, h: 817, alt: { es: 'La página de la marca Vaho con el tema Violeta', en: 'The Vaho brand page in the Violet theme' } },
+      { src: `${C}/barberlytics/vaho-emerald.webp`, w: 1400, h: 817, alt: { es: 'Colores y tokens con el tema Esmeralda', en: 'Colours and tokens in the Emerald theme' } },
     ],
   },
   plataforma: {
