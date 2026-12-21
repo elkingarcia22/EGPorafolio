@@ -30,8 +30,18 @@ const LOAD_HOLD_S = 0
 const HEADLINE_IN_WARP = 0.2
 /** Paso entre palabras al aparecer un texto (titular y puente) */
 const WORD_STAGGER_S = 0.1
-/** Tiempo para leer el titular antes de que la entrada siga sola (desde que empieza a aparecer) */
+/** Tiempo mínimo para leer el titular antes de que la entrada siga sola (desde que empieza a aparecer) */
 const INTRO_READ_S = 2.9
+/** Lo que tarda una palabra en asentarse al aparecer (s) */
+const WORD_SETTLE_S = 0.9
+/** Pausa para terminar de leer el titular una vez está completo (s) */
+const HEADLINE_LINGER_S = 2.4
+
+/** Cuánto esperar antes de seguir: el titular aparece palabra por palabra y luego se deja leer completo */
+const headlineReadTime = (headline: string): number => {
+  const words = headline.trim().split(/\s+/).length
+  return Math.max(INTRO_READ_S, words * WORD_STAGGER_S + WORD_SETTLE_S + HEADLINE_LINGER_S)
+}
 /** El puente nunca se lee más rápido que esto (s), aunque el EG ya esté casi armado */
 const MIN_BRIDGE_READ_S = 1.6
 /** Duración del salto final hacia el titular */
@@ -220,7 +230,7 @@ function useBoot(
     }
     tl
       // 4 · Leído el titular, la entrada sigue sola hasta el EG y la firma.
-      .call(() => onIntroRead.current(), undefined, HEADLINE_AT + INTRO_READ_S)
+      .call(() => onIntroRead.current(), undefined, HEADLINE_AT + headlineReadTime(headline))
 
     // Espera a las fuentes para que el titular aparezca ya con su tipografía.
     let started = false

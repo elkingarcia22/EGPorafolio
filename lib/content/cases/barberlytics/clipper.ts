@@ -114,7 +114,7 @@ export const CLIPPER = {
   },
   /** 5 · Cómo se construyó */
   build: {
-    title: { es: 'Cómo se construyó', en: 'How it was built' },
+    title: { es: 'Cómo lo construí', en: 'How I built it' },
     phases: [
       { title: { es: 'Fase 1 · Honesto y seguro', en: 'Phase 1 · Honest and safe' }, body: { es: 'Quitar el demo con cifras inventadas, modelo con herramientas de solo lectura, evaluaciones y registro.', en: 'Remove the demo with made-up figures, a model with read-only tools, evaluations and logging.' } },
       { title: { es: 'Fase 2 · Actúa con vista previa', en: 'Phase 2 · Acts with preview' }, body: { es: 'Propuestas con antes y después, Aplicar y Deshacer; foco en una cita; voz conversacional.', en: 'Proposals with before and after, Apply and Undo; focus on an appointment; conversational voice.' } },

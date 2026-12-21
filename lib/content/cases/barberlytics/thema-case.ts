@@ -102,8 +102,8 @@ export const THEMA_CASE = {
   dots: {
     kicker: { es: 'Una barbería no quiere usar un software: quiere sentir que es suyo.', en: 'A barbershop doesn’t want to use software: it wants to feel it’s theirs.' },
     lead: {
-      es: 'Barberlytics lo usan barberías con identidades muy distintas: la clásica de oro y carbón, la de barrio en rojo, la moderna en verde. Un producto genérico se sentía prestado. Buscábamos que cada barbería pudiera personalizarlo —elegir su tema o sacarlo de su propio logo— para que lo sintiera parte de su negocio, le diera más pertenencia y lo usara más. Y eso tenía que funcionar sin que nadie, ni una persona ni una IA, pudiera romperlo.',
-      en: 'Barberlytics is used by shops with very different identities: the classic gold-and-charcoal one, the neighborhood one in red, the modern one in green. A generic product felt borrowed. We wanted each shop to personalize it —pick its theme or pull it from its own logo— so it felt part of their business, gave them more belonging and got used more. And it had to work without anyone, person or AI, being able to break it.',
+      es: 'Barberlytics lo usan barberías con identidades muy distintas: la clásica de oro y carbón, la de barrio en rojo, la moderna en verde. Un producto genérico se sentía prestado. Buscábamos que cada barbería pudiera personalizarlo —elegir su tema o sacarlo de su propio logo— para que lo sintiera parte de su negocio y, por eso, lo usara más. Y eso tenía que funcionar sin que nadie, ni una persona ni una IA, pudiera romperlo.',
+      en: 'Barberlytics is used by shops with very different identities: the classic gold-and-charcoal one, the neighborhood one in red, the modern one in green. A generic product felt borrowed. We wanted each shop to personalize it —pick its theme or pull it from its own logo— so it felt part of their business and, because of that, got used more. And it had to work without anyone, person or AI, being able to break it.',
     },
     seen: [
       { title: { es: 'Cada barbería tiene su marca', en: 'Every shop has its brand' }, body: { es: 'Colores, logo y estilo propios. Con la app de otro color, el dueño la sentía ajena y sus clientes también.', en: 'Its own colors, logo and style. With an app in someone else’s color, owners felt it foreign, and so did their clients.' } },
@@ -121,8 +121,8 @@ export const THEMA_CASE = {
   /** 02 · Patrones: inventario, matriz de tokens, lo prohibido y la auditoría */
   patterns: {
     lead: {
-      es: 'El patrón que más se repetía: cada barbería quería verse a sí misma en la app. La respuesta fue un sistema de temas donde basta un color —elegido o sacado del logo— para que todo el producto cambie de identidad. Pruébalo: elige un tema o tu propio color.',
-      en: 'The most repeated pattern: every shop wanted to see itself in the app. The answer was a theme system where one color —picked or pulled from the logo— is enough for the whole product to change identity. Try it: pick a theme or your own color.',
+      es: 'El patrón que más se repetía: cada barbería quería verse a sí misma en la app. Mi respuesta fue un sistema de temas donde basta un color —elegido o sacado del logo— para que todo el producto cambie de identidad. Pruébalo: elige un tema o tu propio color.',
+      en: 'The most repeated pattern: every shop wanted to see itself in the app. My answer was a theme system where one color —picked or pulled from the logo— is enough for the whole product to change identity. Try it: pick a theme or your own color.',
     },
     matrixLead: {
       es: 'Por dentro, antes de diseñar una sola pieza, puse todo sobre la mesa: qué decía cada fuente de tokens y qué no queríamos nunca. De cada token salió una decisión con su motivo.',
@@ -238,15 +238,15 @@ export const THEMA_CASE = {
   /** 06 · IA en el proceso */
   ai: {
     lead: {
-      es: 'Diseño y construyo con agentes de IA. Para que no se salieran del sistema, el sistema se volvió algo que la IA puede leer, seguir y que la frena cuando se equivoca.',
-      en: 'I design and build with AI agents. To keep them inside the system, the system became something the AI can read and follow, and that stops it when it’s wrong.',
+      es: 'Diseño y construyo con agentes de IA. Para que no se salieran del sistema, lo convertí en algo que la IA puede leer y seguir, y que la frena cuando se equivoca.',
+      en: 'I design and build with AI agents. To keep them inside the system, I turned it into something the AI can read and follow, and that stops it when it’s wrong.',
     },
     rules: [
-      { es: 'Todo sale del sistema. Antes de escribir se consulta el catálogo; si falta una pieza, se crea documentada, nunca como un «div» en la pantalla.', en: 'Everything comes from the system. Check the catalog first; a missing piece gets created, documented, never as a “div” on the screen.' },
+      { es: 'Todo sale del sistema. Antes de escribir, consulta el catálogo; si falta una pieza, créala documentada, nunca como un «div» en la pantalla.', en: 'Everything comes from the system. Check the catalog first; if a piece is missing, build it, documented, never as a “div” on the screen.' },
       { es: 'Iconos solo del registro.', en: 'Icons only from the registry.' },
       { es: 'Colores y letra del tema. Cero HEX a mano.', en: 'Theme colors and type. Zero hand-written HEX.' },
       { es: 'Las piezas se ven como vienen; el marco pone el ancho de página.', en: 'Pieces look as they ship; the frame sets page width.' },
-      { es: 'Se cierra validando, nunca silenciando una regla.', en: 'Work closes by validating, never by silencing a rule.' },
+      { es: 'Cierra validando, nunca silenciando una regla.', en: 'Close by validating, never by silencing a rule.' },
     ] satisfies L[],
     catalogLines: [
       '**231 componentes** en 22 familias · 115 iconos en el registro · 114 tokens.',

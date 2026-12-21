@@ -7,8 +7,8 @@ export const OVERVIEW = {
   eyebrow: { es: 'Caso 01 · Producto completo', en: 'Case 01 · Whole product' },
   title: { es: 'Barberlytics', en: 'Barberlytics' },
   tagline: {
-    es: 'Un software para barberías, diseñado de punta a punta: el sistema de diseño, la reserva del cliente, la plataforma del negocio y su IA, Clipper.',
-    en: 'Software for barbershops, designed end to end: the design system, the client booking, the business platform and its AI, Clipper.',
+    es: 'Diseñé de punta a punta un software para barberías: el sistema de diseño, la reserva del cliente, la plataforma del negocio y su IA, Clipper.',
+    en: 'I designed software for barbershops end to end: the design system, the client booking, the business platform and its AI, Clipper.',
   },
   meta: [
     { label: { es: 'Rol', en: 'Role' }, value: { es: 'Lead UX/UI · diseño y construcción con IA', en: 'UX/UI Lead · design and build with AI' } },
@@ -29,7 +29,7 @@ export const OVERVIEW = {
   /** Lo que se cuenta en el caso: cuatro piezas de un mismo producto */
   pieces: [
     { id: 'thema', title: { es: 'Vaho', en: 'Vaho' }, what: { es: 'Sistema de diseño', en: 'Design system' }, stat: { es: '231 componentes', en: '231 components' } },
-    { id: 'reserva', title: { es: 'Reserva', en: 'Booking' }, what: { es: 'Booking flow del cliente', en: 'Client booking flow' }, stat: { es: '4 versiones', en: '4 versions' } },
+    { id: 'reserva', title: { es: 'Reserva', en: 'Booking' }, what: { es: 'El flujo del cliente', en: 'Client booking flow' }, stat: { es: '4 versiones', en: '4 versions' } },
     { id: 'plataforma', title: { es: 'Calendario', en: 'Calendar' }, what: { es: 'El negocio por dentro', en: 'The business inside' }, stat: { es: '5 roles · 17 módulos', en: '5 roles · 17 modules' } },
     { id: 'clipper', title: { es: 'Clipper', en: 'Clipper' }, what: { es: 'La IA y su identidad', en: 'The AI and its identity' }, stat: { es: '18 herramientas', en: '18 tools' } },
   ] as const,
@@ -38,8 +38,8 @@ export const OVERVIEW = {
     en: 'A barbershop lives on what repeats —the usual cut, every three weeks— and on what frees up at the last minute. Until recently all of that went through the owner’s WhatsApp. Barberlytics brings the schedule, the till, commission or chair-rent payroll, clients and online booking into one product, plus an assistant that answers with the business’s own data.',
   },
   honesty: {
-    es: 'Cada proyecto cuenta su proceso completo —de la investigación al impacto— y termina con una demo para probarlo.',
-    en: 'Each project tells its whole process —from research to impact— and ends with a demo you can try.',
+    es: 'Cada proyecto cuenta su proceso completo —de la investigación al impacto— y termina con una demo para que lo pruebes.',
+    en: 'Each project tells its whole process —from research to impact— and ends with a demo for you to try.',
   },
   stats: [
     { value: '231', label: { es: 'componentes documentados', en: 'documented components' } },

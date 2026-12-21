@@ -64,8 +64,8 @@ export const SELLUP_CASE = {
   /** 02 · Patrones: la misma cascada en los tres agentes */
   patterns: {
     lead: {
-      es: 'Al documentar cada agente apareció la misma forma tres veces: una escalera que baja de lo gratis a lo de pago y se detiene apenas se cumple la meta. Elige un agente y mira dónde se para.',
-      en: 'Documenting each agent, the same shape showed up three times: a staircase that steps down from free to paid and stops as soon as the goal is met. Pick an agent and see where it stops.',
+      es: 'Al documentar cada agente vi la misma forma tres veces: una escalera que baja de lo gratis a lo de pago y se detiene apenas se cumple la meta. Elige un agente y mira dónde se para.',
+      en: 'Documenting each agent, I kept seeing the same shape: a staircase that steps down from free to paid and stops as soon as the goal is met. Pick an agent and see where it stops.',
     },
     cascades: [
       {
@@ -125,7 +125,7 @@ export const SELLUP_CASE = {
       en: 'How might we give every rep the right company, the right person and the right words, without spending an extra credit or writing to HubSpot without permission?',
     },
     principles: [
-      { title: { es: 'El modelo propone, las herramientas verifican, la persona decide', en: 'The model proposes, tools verify, the person decides' }, body: { es: 'Ningún agente aprueba solo. Todo llega a una bandeja de revisión o queda marcado para revisar.', en: 'No agent approves on its own. Everything lands in a review queue or gets flagged for review.' } },
+      { title: { es: 'El modelo propone, las herramientas verifican, la persona decide', en: 'The model proposes, tools verify, the person decides' }, body: { es: 'Ningún agente aprueba solo. Todo llega a una bandeja de revisión o queda marcado como pendiente.', en: 'No agent approves on its own. Everything lands in a review queue or gets flagged as pending.' } },
       { title: { es: 'Primero lo gratis', en: 'Free first' }, body: { es: 'HubSpot, los registros oficiales y lo ya guardado antes que cualquier proveedor de pago.', en: 'HubSpot, official registries and what’s already stored before any paid provider.' } },
       { title: { es: 'HubSpot se escribe solo cuando una persona actúa', en: 'HubSpot is written only when a person acts' }, body: { es: 'Buscar e investigar solo leen. Al aprobar se escribe, y nunca se pisa un campo lleno.', en: 'Searching and researching only read. Approving writes, and a filled field is never overwritten.' } },
       { title: { es: 'Todo deja rastro', en: 'Everything leaves a trace' }, body: { es: 'Cada corrida registra fuente, créditos y costo. Si un proveedor no reporta el costo, queda «desconocido», nunca cero.', en: 'Every run records source, credits and cost. If a provider doesn’t report cost, it stays “unknown”, never zero.' } },

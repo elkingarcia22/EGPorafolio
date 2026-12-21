@@ -29,7 +29,7 @@ export const SHOTS = {
   comentarios: shot('res-comentarios', 1403, { es: 'Resultados: comentarios con sentimiento y tema', en: 'Results: comments with sentiment and topic' }),
   enps: shot('res-enps', 1403, { es: 'Resultados: eNPS por secciones', en: 'Results: eNPS by section' }),
   ia: shot('res-ia', 1403, { es: 'Resultados: análisis con IA, cada lectura con su confiabilidad', en: 'Results: AI analysis, each reading with its confidence' }),
-  accionables: shot('res-accionables', 1403, { es: 'Resultados: accionables que salen de la medición', en: 'Results: actions derived from the measurement' }),
+  accionables: shot('res-accionables', 1403, { es: 'Resultados: las acciones que salen de la medición', en: 'Results: actions derived from the measurement' }),
   descargas: shot('res-descargas', 1440, { es: 'Reportes de resultados: cinco formatos', en: 'Result reports: five formats' }),
   comparativo: shot('comparativo', 1403, { es: 'Comparativo entre mediciones', en: 'Comparison across measurements' }),
 } as const
@@ -37,15 +37,15 @@ export const SHOTS = {
 export type ShotKey = keyof typeof SHOTS
 
 export const ENCUESTAS_CASE = {
-  title: { es: 'Encuestas en accionables', en: 'Surveys into actions' } satisfies L,
+  title: { es: 'Encuestas que dicen qué hacer', en: 'Surveys that tell you what to do' } satisfies L,
   eyebrow: { es: 'UBITS · Desempeño y cultura', en: 'UBITS · Performance & culture' } satisfies L,
   headline: { es: 'De preguntar a entender.', en: 'From asking to understanding.' } satisfies L,
   lead: {
-    es: 'Rediseño del producto completo de encuestas de clima, cultura, eNPS y NOM 035: crearlas, ordenarlas en secciones, traer las que se hicieron por fuera, responderlas y convertir los resultados en acciones, sin romper la promesa de anonimato.',
-    en: 'Redesign of the whole climate, culture, eNPS and NOM 035 survey product: create them, organize them in sections, bring in the ones run elsewhere, answer them and turn results into actions, without breaking the anonymity promise.',
+    es: 'Rediseñé el producto completo de encuestas de clima, cultura, eNPS y NOM 035: crearlas, ordenarlas en secciones, traer las que se hicieron por fuera, responderlas y convertir los resultados en acciones, sin romper la promesa de anonimato.',
+    en: 'I redesigned the whole climate, culture, eNPS and NOM 035 survey product: create them, organize them in sections, bring in the ones run elsewhere, answer them and turn results into actions, without breaking the anonymity promise.',
   } satisfies L,
   meta: [
-    { label: { es: 'Rol', en: 'Role' }, value: { es: 'Diseño de producto end-to-end', en: 'End-to-end product design' } },
+    { label: { es: 'Rol', en: 'Role' }, value: { es: 'Diseño de producto de punta a punta', en: 'End-to-end product design' } },
     { label: { es: 'Alcance', en: 'Scope' }, value: { es: '99 funcionalidades · 6 superficies', en: '99 features · 6 surfaces' } },
     { label: { es: 'Periodo', en: 'Period' }, value: { es: 'May – nov 2026', en: 'May – Nov 2026' } },
     { label: { es: 'Herramientas', en: 'Tools' }, value: { es: 'React, Flux UI, Claude Code', en: 'React, Flux UI, Claude Code' } },
@@ -64,7 +64,7 @@ export const ENCUESTAS_CASE = {
       { id: 'historico', name: { es: 'Traer el histórico', en: 'Bring history' }, who: { es: 'Consultor de implementación', en: 'Implementation consultant' }, before: { es: 'No había importación: la historia de cada cliente se quedaba fuera, o había que reconstruirla a mano.', en: 'There was no import: each customer’s history stayed out, or had to be rebuilt by hand.' }, after: { es: 'Subir el archivo, confirmar lo detectado y cargarlo en segundo plano.', en: 'Upload the file, confirm what was detected, load it in the background.' } },
       { id: 'responder', name: { es: 'Responder', en: 'Answer' }, who: { es: 'Colaborador', en: 'Employee' }, before: { es: 'Sin historia de usuario: la experiencia de quien responde estaba por definir.', en: 'No user story: the respondent’s experience was undefined.' }, after: { es: 'Una página por tema, avance visible y la promesa de privacidad dicha al empezar.', en: 'One page per topic, visible progress and the privacy promise stated up front.' } },
       { id: 'leer', name: { es: 'Leer', en: 'Read' }, who: { es: 'RR. HH. y líderes', en: 'HR and leaders' }, before: { es: 'Un puntaje global no dice dónde actuar, y cortar por grupo puede señalar a alguien.', en: 'A global score doesn’t say where to act, and cutting by group can single someone out.' }, after: { es: 'Seis pestañas, cada una responde una pregunta distinta.', en: 'Six tabs, each answering a different question.' } },
-      { id: 'actuar', name: { es: 'Actuar', en: 'Act' }, who: { es: 'Líderes', en: 'Leaders' }, before: { es: 'Que la medición termine en una decisión con dueño, no en un archivo.', en: 'Make the measurement end in a decision with an owner, not a file.' }, after: { es: 'Accionables con dueño, plazo y recordatorio, conectados a otros módulos.', en: 'Actions with owner, deadline and reminder, linked to other modules.' } },
+      { id: 'actuar', name: { es: 'Actuar', en: 'Act' }, who: { es: 'Líderes', en: 'Leaders' }, before: { es: 'Que la medición termine en una decisión con dueño, no en un archivo.', en: 'Make the measurement end in a decision with an owner, not a file.' }, after: { es: 'Acciones con dueño, plazo y recordatorio, conectadas a otros módulos.', en: 'Actions with owner, deadline and reminder, linked to other modules.' } },
     ] satisfies readonly Station[],
     facts: [
       { value: '83', label: { es: 'encuestas en una sola lista, en la cuenta real que recorrimos', en: 'surveys in a single list, in the real account we audited' } },
@@ -84,7 +84,7 @@ export const ENCUESTAS_CASE = {
       { area: 'lista', text: { es: '83 encuestas en una lista con filtros por estado y tipo, pero nada que diga cuál necesita atención hoy.', en: '83 surveys in a list with status and type filters, but nothing saying which needs attention today.' } },
       { area: 'lista', text: { es: 'En un prototipo, la tarjeta «por cerrar» y el filtro de la tabla contaban cosas distintas: enseñaba a desconfiar de las dos.', en: 'In a prototype, the “closing soon” card and the table filter disagreed: it taught people to distrust both.' } },
       { area: 'constructor', text: { es: 'Con el contenido primero, elegir participantes al final se volvía un trámite.', en: 'With content first, picking participants at the end became a formality.' } },
-      { area: 'constructor', text: { es: 'Encuestas no tenía historias de usuario: el diseño también tenía que escribir la especificación.', en: 'Surveys had no user stories: design also had to write the spec.' } },
+      { area: 'constructor', text: { es: 'Encuestas no tenía historias de usuario: además de diseñar, me tocó escribir la especificación.', en: 'Surveys had no user stories: besides designing, I had to write the spec.' } },
       { area: 'carga', text: { es: 'Los archivos por gerencia se trataban como encuestas distintas cuando eran cortes del mismo ciclo.', en: 'Per-department files were treated as separate surveys when they were cuts of the same cycle.' } },
       { area: 'carga', text: { es: 'Un archivo con 718 columnas terminaba en «0 preguntas» sin explicar por qué.', en: 'A 718-column file ended in “0 questions” with no explanation.' } },
       { area: 'resultados', text: { es: 'El puntaje global no dice dónde actuar: sin el mapa por secciones, el corte por grupo es adivinar.', en: 'The global score doesn’t say where to act: without the section map, cutting by group is guessing.' } },
@@ -105,8 +105,8 @@ export const ENCUESTAS_CASE = {
     axis: {
       title: { es: 'El eje: tan personalizable que cabe cualquier caso de uso', en: 'The axis: customizable enough to fit any use case' } satisfies L,
       body: {
-        es: 'La idea central fue no hacer una encuesta para cada caso, sino un modelo que se adapta: secciones de hasta tres niveles, tipos de pregunta, visibilidad, participantes y reglas que se encienden según lo que se mide. Con eso la misma pieza arma desde una encuesta sencilla hasta una robusta, e incluso una normativa como la NOM 035 de México, sin construir un módulo aparte. Eso fue lo que más nos apalancó: cada plantilla nueva es contenido y reglas, no pantallas nuevas.',
-        en: 'The core idea was not to build a survey per use case but a model that adapts: sections up to three levels deep, question types, visibility, participants and rules that switch on depending on what is measured. That lets the same piece build anything from a simple survey to a robust one, even a regulatory one like Mexico’s NOM 035, without a separate module. That was our biggest lever: each new template is content and rules, not new screens.',
+        es: 'La idea central fue no hacer una encuesta para cada caso, sino un modelo que se adapta: secciones de hasta tres niveles, tipos de pregunta, visibilidad, participantes y reglas que se encienden según lo que se mide. Con eso la misma pieza arma desde una encuesta sencilla hasta una robusta, e incluso una normativa como la NOM 035 de México, sin construir un módulo aparte. Eso fue lo que más nos rindió: cada plantilla nueva es contenido y reglas, no pantallas nuevas.',
+        en: 'The core idea was not to build a survey per use case but a model that adapts: sections up to three levels deep, question types, visibility, participants and rules that switch on depending on what is measured. That lets the same piece build anything from a simple survey to a robust one, even a regulatory one like Mexico’s NOM 035, without a separate module. That’s what paid off the most: each new template is content and rules, not new screens.',
       } satisfies L,
     },
     principles: [
@@ -128,8 +128,8 @@ export const ENCUESTAS_CASE = {
   /* 07 · Impacto */
   impact: {
     lead: {
-      es: 'El módulo ya lo usan las empresas cliente de UBITS. Estas son las métricas con las que se sigue su uso: cuántas miden, cuántas responden y cuántas convierten resultados en acciones.',
-      en: 'UBITS customer companies already use the module. These are the metrics that track its use: how many measure, how many answer and how many turn results into actions.',
+      es: 'El módulo ya lo usan las empresas cliente de UBITS. Así seguimos su uso: cuántas miden, cuántas responden y cuántas convierten los resultados en acciones.',
+      en: 'UBITS customer companies already use the module. This is how we follow its use: how many measure, how many answer and how many turn results into actions.',
     } satisfies L,
     scope: [
       { value: '99', label: { es: 'funcionalidades con fecha: 74 en Q4 2026, 24 en Q1 2027 y 1 en backlog', en: 'features with a date: 74 in Q4 2026, 24 in Q1 2027, 1 in backlog' } },

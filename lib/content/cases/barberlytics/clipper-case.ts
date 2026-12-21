@@ -211,7 +211,7 @@ export const CLIPPER_CASE = {
     ],
     clipperAt: 0.6,
     insights: [
-      { es: 'El valor está en el medio: responder con los datos del negocio y proponer cambios que una persona aplica. Ni un FAQ con forma de chat, ni un agente que mueve citas solo.', en: 'The value is in the middle: answering with the business’s data and proposing changes a person applies. Neither an FAQ shaped like a chat, nor an agent moving visits on its own.' },
+      { es: 'El valor está en el medio: responder con los datos del negocio y proponer cambios que una persona aplica. Ni preguntas frecuentes con forma de chat, ni un agente que mueve citas solo.', en: 'The value is in the middle: answering with the business’s data and proposing changes a person applies. Neither help docs dressed up as a chat, nor an agent moving visits on its own.' },
       { es: 'La confianza se rompe con una cifra inventada. Cada número de una respuesta tiene que salir de una consulta.', en: 'Trust breaks with one made-up figure. Every number in an answer has to come from a lookup.' },
       { es: 'La IA tiene que verse igual en todas partes y solo donde de verdad hay un modelo: un único símbolo, no destellos sueltos.', en: 'AI has to look the same everywhere and only where there truly is a model: one symbol, not scattered sparkles.' },
     ] satisfies L[],

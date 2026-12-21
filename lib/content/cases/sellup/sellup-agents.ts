@@ -85,7 +85,7 @@ export const CONTACT_FIX = {
 /** Agente 3: los tipos de mensaje y cuándo se recomiendan. */
 export const MESSAGE_TYPES: readonly { name: L; when: L; off?: boolean }[] = [
   { name: { es: 'Por un evento reciente', en: 'A recent event' }, when: { es: 'Noticia de la empresa en los últimos 90 días', en: 'Company news in the last 90 days' } },
-  { name: { es: 'Por un dato', en: 'A data point' }, when: { es: 'Se le escribe a un CHRO o a un CEO', en: 'Writing to a CHRO or CEO' } },
+  { name: { es: 'Por un dato', en: 'A data point' }, when: { es: 'El mensaje va a un CHRO o a un CEO', en: 'The message goes to a CHRO or CEO' } },
   { name: { es: 'Por el problema', en: 'The problem' }, when: { es: 'El caso general', en: 'The general case' } },
   { name: { es: 'Directo y con permiso', en: 'Direct, with permission' }, when: { es: 'En Perú es el único permitido', en: 'The only one allowed in Peru' } },
   { name: { es: 'Pedir a quién dirigirse', en: 'Ask who to address' }, when: { es: 'No hay decisor identificado', en: 'No decision-maker identified' } },

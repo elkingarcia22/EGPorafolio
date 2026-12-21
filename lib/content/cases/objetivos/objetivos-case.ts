@@ -24,8 +24,8 @@ export const OBJ_CASE = {
   title: { es: 'Objetivos', en: 'Goals' } as L,
   eyebrow: { es: 'UBITS · Desempeño y cultura', en: 'UBITS · Performance & culture' } as L,
   tagline: {
-    es: 'El producto completo de objetivos: del ciclo que configura RR. HH. al avance que reporta cada persona, con la empresa, las áreas y la gente conectadas en una sola cascada.',
-    en: 'The whole goals product: from the cycle HR sets up to the progress each person reports, with company, areas and people connected in a single cascade.',
+    es: 'Diseñé el producto completo de objetivos: del ciclo que configura RR. HH. al avance que reporta cada persona, con la empresa, las áreas y la gente conectadas en una sola cascada.',
+    en: 'I designed the whole goals product: from the cycle HR sets up to the progress each person reports, with company, areas and people connected in a single cascade.',
   } as L,
   meta: [
     { label: { es: 'Rol', en: 'Role' }, value: { es: 'Diseño de producto · de la investigación al producto en código', en: 'Product design · from research to coded product' } },
@@ -65,8 +65,8 @@ export const OBJ_CASE = {
 
   patterns: {
     lead: {
-      es: 'Entrevistas, métricas de uso y el análisis de cómo escriben objetivos cinco tipos de empresa mostraron lo que se repite.',
-      en: 'Interviews, usage metrics and an analysis of how five kinds of companies write goals showed what repeats.',
+      es: 'Crucé entrevistas, métricas de uso y el análisis de cómo escriben objetivos cinco tipos de empresa. Esto es lo que se repetía.',
+      en: 'I put interviews, usage metrics and an analysis of how five kinds of companies write goals side by side. This is what kept repeating.',
     } as L,
     insights: [
       { es: 'Premiar la constancia de reportar, no el % crudo: el % castiga a quien se pone metas ambiciosas.', en: 'Reward the habit of reporting, not the raw %: raw % punishes ambitious goals.' },
@@ -85,14 +85,14 @@ export const OBJ_CASE = {
 
   form: {
     lead: {
-      es: 'El rediseño se construyó en React, sobre el sistema de diseño de UBITS: estos son sus bloques reales, con datos de prueba.',
-      en: 'The redesign was built in React on the UBITS design system: these are its real blocks, with test data.',
+      es: 'Construimos el rediseño en React, sobre el sistema de diseño de UBITS. Lo que ves son sus bloques reales, con datos de prueba.',
+      en: 'We built the redesign in React on the UBITS design system. What you see are its real blocks, with test data.',
     } as L,
     steps: [
       { id: 'general', label: { es: 'Parametrización', en: 'Setup' }, shot: { src: img('crear'), alt: { es: 'Paso 1 del constructor: nombre, duración y fechas', en: 'Builder step 1: name, duration and dates' }, caption: { es: 'Nombre, duración y quién redacta. «Así va el ciclo» dice qué falta.', en: 'Name, duration and who writes. “How the cycle is going” says what’s missing.' } } },
       { id: 'company', label: { es: 'Objetivos de la empresa', en: 'Company goals' }, shot: { src: img('empresa'), alt: { es: 'Paso de objetivos de la empresa con Crear con IA', en: 'Company goals step with Create with AI' } , caption: { es: 'El norte primero: cada objetivo con qué se quiere lograr y cómo se mide.', en: 'North first: each goal with what to achieve and how it’s measured.' } } },
       { id: 'objectives', label: { es: 'Objetivos asignados', en: 'Assigned goals' }, shot: { src: img('asignados'), alt: { es: 'Paso de objetivos asignados por grupo', en: 'Assigned goals by group step' }, caption: { es: 'Se reparten por grupo o persona, con su peso; el resumen confirma que todo está listo.', en: 'Split by group or person, with weight; the summary confirms all is ready.' } } },
-      { id: 'carga', label: { es: 'Carga masiva', en: 'Bulk upload' }, shot: { src: img('carga'), alt: { es: 'Panel de carga masiva de objetivos', en: 'Bulk goal upload panel' }, caption: { es: 'La operación se elige antes de subir el archivo: crear, editar o actualizar avance.', en: 'The operation is chosen before uploading: create, edit or update progress.' } } },
+      { id: 'carga', label: { es: 'Carga masiva', en: 'Bulk upload' }, shot: { src: img('carga'), alt: { es: 'Panel de carga masiva de objetivos', en: 'Bulk goal upload panel' }, caption: { es: 'Ahora eliges la operación antes de subir el archivo: crear, editar o actualizar avance.', en: 'Now you pick the operation before uploading: create, edit or update progress.' } } },
     ] as readonly { id: string; label: L; shot: Shot }[],
     tabs: [
       { id: 'resumen', label: { es: 'Resumen', en: 'Summary' }, shot: { src: img('resumen-limpia'), alt: { es: 'Resumen de un ciclo finalizado', en: 'Summary of a closed cycle' }, caption: { es: 'Cómo cerró: avance frente al calendario y ritmo de reportes.', en: 'How it closed: progress vs. calendar and reporting rhythm.' } } },
@@ -101,7 +101,7 @@ export const OBJ_CASE = {
       { id: 'participantes', label: { es: 'Participantes', en: 'People' }, shot: { src: img('ficha-limpia'), alt: { es: 'Ficha de un colaborador con sus objetivos', en: 'Employee profile with their goals' }, caption: { es: 'La ficha de cada persona: peso, objetivos en meta y «Actualizar avance».', en: 'Each person’s profile: weight, goals on target and “Update progress”.' } } },
       { id: 'ranking', label: { es: 'Ranking', en: 'Ranking' }, shot: { src: img('ranking-limpia'), alt: { es: 'Pulso de reporte con podio por área', en: 'Reporting pulse with podium by area' }, caption: { es: 'Pulso de reporte: rachas y podio por área, con «Felicitar».', en: 'Reporting pulse: streaks and area podium, with “Congratulate”.' } } },
       { id: 'ia', label: { es: 'Análisis con IA', en: 'AI analysis' }, shot: { src: img('ia-limpia'), alt: { es: 'Lectura de la IA del ciclo', en: 'AI reading of the cycle' }, caption: { es: 'Hallazgos, riesgos y acciones, cada uno con su evidencia y su confiabilidad.', en: 'Findings, risks and actions, each with evidence and confidence.' } } },
-      { id: 'accionables', label: { es: 'Accionables', en: 'Actions' }, shot: { src: img('accionables-limpia'), alt: { es: 'Accionables sugeridos del ciclo', en: 'Suggested cycle actions' }, caption: { es: 'Cada accionable crea una tarea con responsable y entregable.', en: 'Each action creates a task with an owner and a deliverable.' } } },
+      { id: 'accionables', label: { es: 'Accionables', en: 'Actions' }, shot: { src: img('accionables-limpia'), alt: { es: 'Accionables sugeridos del ciclo', en: 'Suggested cycle actions' }, caption: { es: 'Cada acción sugerida se vuelve una tarea con responsable y entregable.', en: 'Each suggested action becomes a task with an owner and a deliverable.' } } },
     ] as readonly { id: string; label: L; shot: Shot }[],
     home: { src: img('inicio'), alt: { es: 'Inicio de Objetivos con Para atender y pulso', en: 'Goals home with To attend and pulse' }, caption: { es: 'El inicio: lo que hay que atender, el pulso de todos los ciclos y la lista.', en: 'Home: what needs attention, the pulse of every cycle and the list.' } } as Shot,
     noGoals: { src: img('sin-objetivos'), alt: { es: 'Usuarios sin objetivos', en: 'Users without goals' }, caption: { es: '«Usuarios sin objetivos»: quién quedó por fuera, con «Agregar a ciclo».', en: '“Users without goals”: who was left out, with “Add to cycle”.' } } as Shot,
@@ -117,8 +117,8 @@ export const OBJ_CASE = {
 
   impact: {
     lead: {
-      es: 'El rediseño ya está en uso en las empresas cliente. Estas son las cuatro métricas con las que se sigue su impacto.',
-      en: 'The redesign is already in use at customer companies. These are the four metrics that track its impact.',
+      es: 'El rediseño ya está en uso en las empresas cliente. Estas son las cuatro métricas con las que medimos su impacto.',
+      en: 'The redesign is already in use at customer companies. These are the four metrics we track its impact with.',
     } as L,
     built: [
       { value: '926', label: { es: 'casos de uso, cada uno con su subtarea en Jira', en: 'use cases, each with its Jira subtask' } },

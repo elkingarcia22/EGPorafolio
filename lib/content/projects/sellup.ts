@@ -14,8 +14,8 @@ export const sellup: Project = {
   accent: '91 126 255',
   mock: 'table',
   tagline: {
-    es: 'La plataforma comercial con IA de UBITS: tres agentes que encuentran la empresa, la persona que decide y las palabras del primer contacto, con una persona aprobando cada paso.',
-    en: 'UBITS’s AI sales platform: three agents that find the company, the decision-maker and the words for the first contact, with a person approving every step.',
+    es: 'El equipo comercial buscaba a ciegas en bases de pago. Diseñé tres agentes que encuentran la empresa, a quien decide y las primeras palabras, con una persona aprobando cada paso.',
+    en: 'The sales team searched blind in paid databases. I designed three agents that find the company, the decision-maker and the first words, with a person approving every step.',
   },
   role: { es: 'Producto, UX/UI y construcción con IA', en: 'Product, UX/UI and AI-assisted build' },
   team: { es: 'Equipo comercial de UBITS', en: 'UBITS sales team' },

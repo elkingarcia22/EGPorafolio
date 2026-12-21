@@ -11,7 +11,7 @@ const shot = (name: string, width: number, height: number, alt: L, caption?: L):
 })
 
 export const BOOKING = {
-  title: { es: 'Reserva · el booking flow', en: 'Booking · the client flow' },
+  title: { es: 'Reserva · el flujo del cliente', en: 'Booking · the client flow' },
   intro: {
     kicker: { es: '¿Cómo se reserva «lo de siempre» en un toque?', en: 'How do you book “the usual” in one tap?' },
     lead: {
@@ -47,8 +47,8 @@ export const BOOKING = {
     {
       title: { es: 'Riesgos en lo nuestro', en: 'Risks in our own flow' },
       body: {
-        es: 'El celular revelaba el perfil a cualquiera, la casilla de marketing venía marcada y no había límite de intentos. Se corrigieron antes que cualquier pantalla nueva.',
-        en: 'The phone number exposed the profile to anyone, the marketing box came pre-checked and attempts were unlimited. They were fixed before any new screen.',
+        es: 'El celular revelaba el perfil a cualquiera, la casilla de marketing venía marcada y no había límite de intentos. Los corregí antes que cualquier pantalla nueva.',
+        en: 'The phone number exposed the profile to anyone, the marketing box came pre-checked and attempts were unlimited. I fixed them before any new screen.',
       },
     },
   ] satisfies TitledText[],

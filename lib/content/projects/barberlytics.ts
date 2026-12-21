@@ -8,14 +8,14 @@ import type { Project } from './types'
 export const barberlytics: Project = {
   slug: 'barberlytics',
   frequency: '02.23',
-  title: { es: 'Potencia tu barbería', en: 'Power up your barbershop' },
+  title: { es: 'Sillas llenas, sin soltar las tijeras', en: 'Full chairs, scissors in hand' },
   client: 'Barberlytics',
   year: '2022 — 2026',
   accent: '232 140 48',
   mock: 'mobile',
   tagline: {
-    es: 'Software para barberías de punta a punta: sistema de diseño de 231 componentes, reserva en cuatro versiones, plataforma por roles y Clipper, su IA.',
-    en: 'End-to-end barbershop software: a 231-component design system, booking in four versions, a role-based platform and Clipper, its AI.',
+    es: 'Las barberías vivían entre chats y libretas. Diseñé y construí con IA el software completo: reserva, agenda, equipo y Clipper, una IA que atiende a los clientes por voz.',
+    en: 'Barbershops lived between chats and notebooks. I designed and built the whole software with AI: booking, schedule, team and Clipper, an AI that serves clients by voice.',
   },
   role: { es: 'Lead UX/UI · diseño y construcción con IA', en: 'UX/UI Lead · design and build with AI' },
   team: { es: 'Equipo de Barberlytics', en: 'Barberlytics team' },
@@ -77,7 +77,7 @@ export const barberlytics: Project = {
       en: 'How might we fill every chair without the owner touching the phone?',
     },
     principles: [
-      { title: { es: 'Agenda viva', en: 'Living schedule' }, body: { es: 'Huecos visibles y accionables al instante.', en: 'Gaps visible and actionable instantly.' } },
+      { title: { es: 'Agenda viva', en: 'Living schedule' }, body: { es: 'Ves los huecos y los llenas al instante.', en: 'See the gaps and fill them instantly.' } },
       { title: { es: 'Reservar en 3 toques', en: 'Book in 3 taps' }, body: { es: 'Barbero, servicio, hora. Nada más.', en: 'Barber, service, time. Nothing else.' } },
       { title: { es: 'IA de negocio', en: 'Business AI' }, body: { es: 'Sugiere promociones para las horas valle.', en: 'Suggests promos for slow hours.' } },
     ],

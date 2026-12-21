@@ -76,15 +76,15 @@ export const THEMA = {
   aiRules: {
     title: { es: 'Un sistema que la IA también sigue', en: 'A system the AI follows too' },
     lead: {
-      es: 'Diseño y construyo con agentes de IA. Para que no se salieran del sistema, el sistema se volvió legible y verificable por ellos:',
-      en: 'I design and build with AI agents. To keep them inside the system, the system became readable and checkable by them:',
+      es: 'Diseño y construyo con agentes de IA. Para que no se salieran del sistema, lo hice legible y verificable para ellos:',
+      en: 'I design and build with AI agents. To keep them inside the system, I made it something they can read and check:',
     },
     rules: [
-      { es: 'Todo sale del sistema: antes de escribir, se consulta el catálogo; si falta una pieza, se crea documentada.', en: 'Everything comes from the system: check the catalog before writing; a missing piece gets created, documented.' },
+      { es: 'Todo sale del sistema: antes de escribir, consulta el catálogo; si falta una pieza, créala documentada.', en: 'Everything comes from the system: check the catalog before writing; if a piece is missing, build it, documented.' },
       { es: 'Iconos solo del registro.', en: 'Icons only from the registry.' },
       { es: 'Solo colores y letra del tema: cero HEX a mano.', en: 'Only theme colors and type: zero hand-written HEX.' },
       { es: 'Las piezas se ven como vienen; el marco pone el ancho de página.', en: 'Pieces look as they ship; the frame sets page width.' },
-      { es: 'Se cierra validando, nunca silenciando una regla.', en: 'Work closes by validating, never by silencing a rule.' },
+      { es: 'Cierra validando, nunca silenciando una regla.', en: 'Close by validating, never by silencing a rule.' },
     ] satisfies L[],
     enforcement: [
       { title: { es: 'Catálogo generado', en: 'Generated catalog' }, body: { es: 'Una ficha por componente y un mapa del código que la IA lee antes de buscar.', en: 'One sheet per component and a code map the AI reads before searching.' } },

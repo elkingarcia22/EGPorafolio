@@ -48,8 +48,8 @@ export const PLATFORM = {
       { role: { es: 'Barbero de renta', en: 'Chair-rent barber' }, scope: { es: 'Lo suyo, con vista de negocio · «Mi negocio»', en: 'Their own, with a business view · “My business”' }, lands: { es: 'Calendario', en: 'Calendar' } },
     ] satisfies { role: L; scope: L; lands: L }[],
     insight: {
-      es: 'El hallazgo más fuerte: el barbero que alquila la silla es «su propio negocio dentro de la barbería», pero la versión anterior no le mostraba ni sus ventas ni lo que debía de renta. La decisión fue darle lo mismo que a un dueño, recortado a él: ventas, propinas, renta, deducciones y su neto, aunque sea negativo.',
-      en: 'The strongest finding: the barber who rents the chair is “their own business inside the shop”, but the old version showed them neither their sales nor the rent they owed. The decision was to give them what an owner sees, cut down to them: sales, tips, rent, deductions and their net, even when it’s negative.',
+      es: 'El hallazgo más fuerte: el barbero que alquila la silla es «su propio negocio dentro de la barbería», pero la versión anterior no le mostraba ni sus ventas ni lo que debía de renta. Decidí darle lo mismo que a un dueño, recortado a él: ventas, propinas, renta, deducciones y su neto, aunque sea negativo.',
+      en: 'The strongest finding: the barber who rents the chair is “their own business inside the shop”, but the old version showed them neither their sales nor the rent they owed. I chose to give them what an owner sees, cut down to them: sales, tips, rent, deductions and their net, even when it’s negative.',
     },
   },
   after: {
@@ -69,13 +69,13 @@ export const PLATFORM = {
     { title: { es: 'En el calendario la IA propone en la rejilla', en: 'In the calendar, AI proposes on the grid' }, why: { es: 'Nada se mueve solo y todo se deshace: las reseñas castigan a los calendarios que mueven sin preguntar.', en: 'Nothing moves on its own and everything can be undone: reviews punish calendars that move things without asking.' } },
     { title: { es: 'Nómina de lo variable, no de lo legal', en: 'Payroll for the variable part' }, why: { es: 'La nómina legal ya la hacen otros; lo que nadie hace bien es comisión, propinas y renta, con periodos que se aprueban y quedan fijos.', en: 'Legal payroll is already covered; what nobody does well is commission, tips and rent, with periods that get approved and locked.' } },
     { title: { es: 'Al cambiar un horario, ves a quién afecta', en: 'Changing hours shows who it affects' }, why: { es: 'Ninguno de los competidores revisados muestra las citas que quedan fuera antes de guardar.', en: 'None of the competitors reviewed shows the appointments left out before saving.' } },
-    { title: { es: 'Nada de «IA» decorativa', en: 'No decorative “AI”' }, why: { es: 'Donde era una regla, el badge de IA se quitó y se llama «Sugerencia»: la marca de IA es solo para lo que pasa por un modelo.', en: 'Where it was just a rule, the AI badge was removed and renamed “Suggestion”: the AI mark is only for what goes through a model.' } },
+    { title: { es: 'Nada de «IA» decorativa', en: 'No decorative “AI”' }, why: { es: 'Donde era solo una regla, quité la marca de IA y la llamé «Sugerencia»: esa marca queda para lo que pasa por un modelo.', en: 'Where it was just a rule, I dropped the AI badge and called it “Suggestion”: that mark is kept for what goes through a model.' } },
   ] satisfies Decision[],
   calendarAi: {
     title: { es: 'Un calendario que propone', en: 'A calendar that proposes' },
     body: {
-      es: 'Comparé 22 calendarios —de Google y Notion a los de barbería— y ninguno del sector era «inteligente» de verdad. La propuesta: cinco capacidades en orden, del hueco sugerido al reacomodo por retraso con vista previa y deshacer.',
-      en: 'I compared 22 calendars —from Google and Notion to barbershop ones— and none in the industry was truly “smart”. The proposal: five capabilities in order, from suggested gaps to delay reflow with preview and undo.',
+      es: 'Comparé 22 calendarios —de Google y Notion a los de barbería— y ninguno del sector era «inteligente» de verdad. Propuse cinco capacidades, en orden: del hueco sugerido al reacomodo por retraso, con vista previa y deshacer.',
+      en: 'I compared 22 calendars —from Google and Notion to barbershop ones— and none in the industry was truly “smart”. I proposed five capabilities, in order: from suggested gaps to delay reflow, with preview and undo.',
     },
     steps: [
       { es: 'Huecos sugeridos', en: 'Suggested gaps' },

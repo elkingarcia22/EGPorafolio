@@ -58,8 +58,8 @@ export const PROFILE = {
   startYear: 2011,
   currentYear: 2026,
   summary: {
-    es: 'Llevo más de 10 años liderando el diseño de productos digitales de principio a fin. Investigo, diseño interfaces y sistemas de diseño, y uso IA para idear, validar y probar más rápido. Hoy también construyo lo que diseño: productos que usan miles de personas.',
-    en: 'I’ve spent 10+ years leading the design of digital products from start to finish. I research, design interfaces and design systems, and use AI to ideate, validate and test faster. Today I also build what I design: products used by thousands of people.',
+    es: 'Empecé en el diseño gráfico, pasé por la dirección de arte y el e-learning, y desde hace más de 10 años diseño productos digitales de punta a punta. Hoy también construyo lo que diseño, y la IA me ayuda a llegar antes a algo que se puede probar.',
+    en: 'I started in graphic design, moved through art direction and e-learning, and for more than 10 years I’ve designed digital products end to end. Today I also build what I design, and AI helps me get sooner to something people can try.',
   } satisfies L,
 } as const
 
@@ -74,8 +74,8 @@ export const JOBS: readonly Job[] = [
       { title: { es: 'Diseñador UX/UI Senior', en: 'Senior UX/UI Designer' }, period: 'jun 2021 — 2023' },
     ],
     summary: {
-      es: 'Lidero proyectos digitales de principio a fin en software de Recursos Humanos: objetivos, encuestas y matriz de talento. Combino investigación, diseño visual y sistemas de diseño, y uso IA para acelerar la ideación y la validación; cada decisión se conecta con adopción, engagement y outcomes de producto.',
-      en: 'I lead digital projects end to end in HR software: goals, surveys and talent matrix. I combine research, visual design and design systems, and use AI to speed up ideation and validation; every decision ties back to adoption, engagement and product outcomes.',
+      es: 'Lidero proyectos digitales de principio a fin en software de Recursos Humanos: objetivos, encuestas y matriz de talento. Combino investigación, diseño visual y sistemas de diseño, y uso IA para acelerar la ideación y la validación. Cada decisión la conecto con lo que se puede medir: adopción, uso y resultados.',
+      en: 'I lead digital projects end to end in HR software: goals, surveys and talent matrix. I combine research, visual design and design systems, and use AI to speed up ideation and validation. I tie every decision to what can be measured: adoption, usage and outcomes.',
     },
     highlights: [
       { es: 'Objetivos', en: 'Goals' },

@@ -14,8 +14,8 @@ export const objetivos: Project = {
   accent: '64 96 255',
   mock: 'dashboard',
   tagline: {
-    es: 'El producto completo de objetivos de UBITS: configurar, crear, alinear en cascada, aprobar, reportar avance y leer resultados, para admin, líder y colaborador.',
-    en: 'UBITS’ whole goals product: set up, create, cascade alignment, approve, report progress and read results, for admin, lead and employee.',
+    es: 'En UBITS, Objetivos terminaba al crear el ciclo. Lo convertí en un producto completo para admin, líder y colaborador: alinear, aprobar, reportar y leer resultados.',
+    en: 'At UBITS, Goals ended once the cycle was created. I turned it into a complete product for admin, lead and employee: align, approve, report and read results.',
   },
   role: { es: 'Diseño de producto · de la investigación al producto en código', en: 'Product design · from research to coded product' },
   team: { es: 'PM, diseño, front y QA del rediseño del admin', en: 'PM, design, front-end and QA of the admin redesign' },
@@ -23,8 +23,8 @@ export const objetivos: Project = {
   tools: ['Figma', 'React + Vite', 'Claude', 'Jira', 'Playwright'],
   problem: {
     context: {
-      es: 'En la plataforma, Objetivos era una sola pantalla para configurar ciclos. El producto terminaba al crear el ciclo: no había aprobación, seguimiento ni lectura de resultados.',
-      en: 'On the platform, Goals was a single screen to set up cycles. The product ended when the cycle was created: no approval, tracking or reading of results.',
+      es: 'En la plataforma, Objetivos era una sola pantalla para configurar ciclos. Ahí se acababa: líderes y colaboradores no tenían cómo aprobar, seguir el avance ni leer resultados.',
+      en: 'On the platform, Goals was a single screen to set up cycles. That was it: leads and employees had no way to approve, track progress or read results.',
     },
     quotes: [
       { text: { es: '«Estas métricas no me hacen sentido… para incentivar que pongan el progreso.»', en: '“These metrics don’t make sense to me… to encourage people to log progress.”' }, who: { es: 'Revisión de diseño, 30-oct', en: 'Design review, Oct 30' } },
@@ -37,8 +37,8 @@ export const objetivos: Project = {
   },
   research: {
     method: {
-      es: 'Revisión de producto: Lattice, Viva Goals, Geekbot, Duolingo, Strava, Ambition y Spinify, más el prototipo anterior de configuración.',
-      en: 'Product review: Lattice, Viva Goals, Geekbot, Duolingo, Strava, Ambition and Spinify, plus the previous setup prototype.',
+      es: 'Revisé cómo lo resuelven Lattice, Viva Goals, Geekbot, Duolingo, Strava, Ambition y Spinify, y el prototipo anterior de configuración.',
+      en: 'I looked at how Lattice, Viva Goals, Geekbot, Duolingo, Strava, Ambition and Spinify handle it, plus the previous setup prototype.',
     },
     clusters: [
       { title: { es: 'Constancia', en: 'Habit' }, notes: [{ es: 'Premiar reportar, no el % crudo', en: 'Reward reporting, not raw %' }, { es: 'Rachas semanales', en: 'Weekly streaks' }] },

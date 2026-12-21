@@ -10,7 +10,7 @@ export const BOOKING_CASE = {
   slug: 'reserva',
   index: '02',
   title: { es: 'Reserva en línea', en: 'Online booking' },
-  eyebrow: { es: 'Booking flow', en: 'Booking flow' },
+  eyebrow: { es: 'Flujo de reserva', en: 'Booking flow' },
   tagline: {
     es: 'Que quien vuelve reserve «lo de siempre» en un toque, y que quien llega por primera vez no sienta que llena un formulario.',
     en: 'Let returning clients book “the usual” in one tap, and let first-timers never feel they’re filling in a form.',
@@ -141,7 +141,7 @@ export const BOOKING_CASE = {
         title: { es: 'Quien llega: conozcámonos', en: 'New: let’s meet' },
         image: img('booking-new', 780, 1688, { es: 'Cliente nuevo: «Conozcámonos», perfil corto y consentimiento sin marcar.', en: 'New client: “Let’s meet”, a short profile and unchecked consent.' }),
         callouts: [
-          { x: 5.1, y: 9.6, w: 89.7, h: 9.2, title: { es: 'Un tono, no un trámite', en: 'A tone, not paperwork' }, body: { es: '«La próxima vez solo pondrás tu celular»: se explica por qué se pide.', en: '“Next time you’ll just enter your phone”: it says why it asks.' } },
+          { x: 5.1, y: 9.6, w: 89.7, h: 9.2, title: { es: 'Un tono, no un trámite', en: 'A tone, not paperwork' }, body: { es: '«La próxima vez solo pondrás tu celular»: dice por qué lo pide.', en: '“Next time you’ll just enter your phone”: it says why it asks.' } },
           { x: 5.1, y: 21.6, w: 89.7, h: 42.4, title: { es: 'Solo lo necesario', en: 'Only what’s needed' }, body: { es: 'Nombre, apellido, correo para el recibo y el celular que ya escribió.', en: 'First name, last name, email for the receipt and the phone already typed.' } },
           { x: 5.1, y: 66.9, w: 89.7, h: 16.1, title: { es: 'Consentimiento sin marcar', en: 'Consent left unchecked' }, body: { es: 'Era uno de los riesgos: ahora la casilla de promociones llega vacía y con fecha.', en: 'It was one of the risks: the promotions box now arrives empty and dated.' } },
         ] satisfies Callout[],
@@ -217,7 +217,7 @@ export const BOOKING_CASE = {
       title: { es: 'IA en cómo lo construí', en: 'AI in how I built it' },
       steps: [
         { title: { es: 'Investigar con método', en: 'Research with method' }, body: { es: 'Quince productos comparados con fuentes, separando lo confirmado de lo dudoso.', en: 'Fifteen products compared with sources, separating confirmed from doubtful.' } },
-        { title: { es: 'Diseñar dentro del sistema', en: 'Design inside the system' }, body: { es: 'Con Claude Code y las reglas de Vaho: cada pieza nueva se creó documentada (selector, tira de días, horas por franja, recibo).', en: 'With Claude Code and Vaho’s rules: every new piece was created documented (selector, day strip, time bands, receipt).' } },
+        { title: { es: 'Diseñar dentro del sistema', en: 'Design inside the system' }, body: { es: 'Con Claude Code y las reglas de Vaho: cada pieza nueva nació documentada (selector, tira de días, horas por franja, recibo).', en: 'With Claude Code and Vaho’s rules: every new piece was born documented (selector, day strip, time bands, receipt).' } },
         { title: { es: 'Probar con un backend simulado', en: 'Test with a simulated backend' }, body: { es: '30 rutas que se comportan como el servidor real, con el mismo cálculo de precios.', en: '30 routes that behave like the real server, with the same pricing logic.' } },
         { title: { es: 'Exportar con un comando', en: 'Export with one command' }, body: { es: 'La reserva sale del sistema a su propio repositorio, lista para publicar.', en: 'Booking leaves the system for its own repository, ready to publish.' } },
       ] satisfies TitledText[],
@@ -232,8 +232,8 @@ export const BOOKING_CASE = {
    */
   impact: {
     lead: {
-      es: 'Con la nueva reserva en uso, las barberías reciben más citas en línea, pierden menos por inasistencias y ven volver a más clientes. Lo que más pesó fue que quien vuelve encuentre «lo de siempre» ya armado.',
-      en: 'With the new booking in use, shops get more online appointments, lose less to no-shows and see more clients come back. What mattered most was returning clients finding “the usual” already set.',
+      es: 'Con la nueva reserva en uso, las barberías reciben más citas en línea, pierden menos por inasistencias y ven volver a más clientes. Lo que más pesó: que quien vuelve encuentre «lo de siempre» ya armado. Cifras de referencia.',
+      en: 'With the new booking in use, shops get more online appointments, lose less to no-shows and see more clients come back. What mattered most: returning clients finding “the usual” already set. Reference figures.',
     },
     kpis: [
       { label: { es: 'Clientes que vuelven (90 días)', en: 'Returning clients (90 days)' }, before: 61, after: 72, unit: '%', delta: { es: '+11 pts', en: '+11 pts' } },
