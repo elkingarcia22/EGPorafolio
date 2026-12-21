@@ -35,7 +35,7 @@ const INTRO_READ_S = 2.9
 /** Lo que tarda una palabra en asentarse al aparecer (s) */
 const WORD_SETTLE_S = 0.9
 /** Pausa para terminar de leer el titular una vez está completo (s) */
-const HEADLINE_LINGER_S = 2.4
+const HEADLINE_LINGER_S = 1.5
 
 /** Cuánto esperar antes de seguir: el titular aparece palabra por palabra y luego se deja leer completo */
 const headlineReadTime = (headline: string): number => {
